@@ -83,6 +83,30 @@ export async function createSessionToken(
   return `${payload}.${signature}`;
 }
 
+const RENEW_AFTER_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * 슬라이딩 세션: 발급 후 하루가 지난 유효 세션이면 만료를 지금부터 다시 MAX_AGE 로
+ * 늘린 새 토큰을 돌려준다(아니면 null). 쓰는 동안엔 끊기지 않고, MAX_AGE 동안
+ * 아예 안 쓰면 만료된다 — 2026-12-01 블로그 발행 중 7일 고정 만료로 끊긴 사고 대응.
+ */
+export async function renewSessionToken(
+  session: AdminSession,
+  now: number = Date.now()
+): Promise<string | null> {
+  if (now - session.issuedAt < RENEW_AFTER_MS) return null;
+  const body: AdminSession = {
+    email: session.email,
+    role: session.role,
+    ...(session.name ? { name: session.name } : {}),
+    issuedAt: now,
+    expiresAt: now + SESSION_MAX_AGE_SECONDS * 1000,
+  };
+  const payload = stringToBase64Url(JSON.stringify(body));
+  const signature = await hmacSign(payload);
+  return `${payload}.${signature}`;
+}
+
 export async function verifySessionToken(
   token: string | undefined | null
 ): Promise<AdminSession | null> {

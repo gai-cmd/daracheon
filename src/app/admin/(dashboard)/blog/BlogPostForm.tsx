@@ -467,7 +467,13 @@ export default function BlogPostForm({ initial, categories, mode }: BlogPostForm
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { success?: boolean; post?: BlogPost; message?: string };
+      // 세션 만료는 조용히 실패하지 않게 명확히 알린다 (자동저장으로 작성 내용은 보존됨).
+      if (res.status === 401) {
+        throw new Error(
+          '로그인이 만료되어 저장되지 않았습니다. 새 탭에서 다시 로그인한 뒤 이 화면에서 다시 눌러 주세요. (작성 내용은 이 브라우저에 자동저장돼 있습니다)'
+        );
+      }
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; post?: BlogPost; message?: string };
       if (!res.ok || !data.success) {
         throw new Error(data.message || '저장에 실패했습니다.');
       }

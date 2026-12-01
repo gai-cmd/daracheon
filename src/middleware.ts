@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SESSION_COOKIE, verifySessionToken } from '@/lib/auth';
+import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, renewSessionToken, verifySessionToken, type AdminSession } from '@/lib/auth';
 import { PARTNER_COOKIE, verifyPartnerToken } from '@/lib/partner-auth';
 import { isConsoleConfigured } from '@/lib/console/config';
 import { CONSOLE_SESSION_COOKIE, verifyConsoleSessionToken } from '@/lib/console/session';
@@ -70,6 +70,25 @@ async function consoleGate(request: NextRequest, pathname: string): Promise<Next
   }
   return withConsoleHeaders(NextResponse.next());
 }
+
+
+/** 사용 중인 관리자 세션을 연장해 응답 쿠키에 싣는다 (슬라이딩 만료). */
+async function withRenewedSession(res: NextResponse, session: AdminSession): Promise<NextResponse> {
+  const renewed = await renewSessionToken(session);
+  if (renewed) {
+    res.cookies.set(SESSION_COOKIE, renewed, {
+      httpOnly: true,
+      // SSO 진입(top-level GET)과 같은 Lax — 비밀번호 로그인(Strict)보다 넓지만 기존 SSO 쿠키와 동일.
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: SESSION_MAX_AGE_SECONDS,
+    });
+  }
+  return res;
+}
+
+
 
 export async function middleware(request: NextRequest) {
   // www → apex 정규화. 네이버 지도 Web 서비스 URL 등록이 apex 만 허용해서
@@ -173,7 +192,7 @@ button{width:100%;padding:11px;background:#4493f8;color:#fff;border:0;border-rad
     const aiResponse = NextResponse.next();
     aiResponse.headers.set('x-admin-email', aiSession.email);
     aiResponse.headers.set('x-admin-role', aiSession.role);
-    return aiResponse;
+    return withRenewedSession(aiResponse, aiSession);
   }
 
   const isAdminPage = pathname.startsWith('/admin');
@@ -200,7 +219,7 @@ button{width:100%;padding:11px;background:#4493f8;color:#fff;border:0;border-rad
   const response = NextResponse.next();
   response.headers.set('x-admin-email', session.email);
   response.headers.set('x-admin-role', session.role);
-  return response;
+  return withRenewedSession(response, session);
 }
 
 export const config = {
