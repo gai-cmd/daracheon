@@ -77,6 +77,16 @@ export default function AdminSidebar() {
     async function fetchCounts() {
       try {
         const res = await fetch('/api/admin/notifications', { cache: 'no-store' });
+        // 세션이 끊기면 열려 있던 화면에서 계속 작업하지 못하게 즉시 로그인 화면으로 보낸다
+        // (2026-12-01 만료된 세션으로 블로그 검수·발행이 조용히 실패한 사고). 블로그 편집
+        // 내용은 브라우저 자동저장으로 보존되어 재로그인 후 복원된다.
+        if (res.status === 401) {
+          if (!cancelled) {
+            const next = `${window.location.pathname}${window.location.search}`;
+            window.location.assign(`/admin/login?next=${encodeURIComponent(next)}`);
+          }
+          return;
+        }
         if (!res.ok) return;
         const data = await res.json();
         if (!cancelled && data?.counts) setCounts(data.counts);
