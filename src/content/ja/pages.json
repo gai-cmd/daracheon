@@ -1,0 +1,2732 @@
+{
+ "brandStory": {
+  "hero": {
+   "sectionTag": "브랜드 스토리 · Brand Story",
+   "titleKr": "100%  베트남산,",
+   "subtitle": "조엘라이프의 대라천 '참'침향은 단순한 제품이 아닙니다. 수천 년의 시간을 지나며 검증된 침향의 신뢰를 담았습니다. 25년 이상을 오직 침향 한 길만 연구하고 지켜온 정직과 성실, 그리고 자연이 오랜 시간에 걸쳐 빚어낸 기다림의 결실을 여러분께 온전히 전해 드립니다. ",
+   "heroBg": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/brand-story-hero.jpg",
+   "titleEn": "아갈로차 침향만 고집"
+  },
+  "brandStoryTab": {
+   "headlineTitle": "베트남에서 오직 침향 한 길만\n고집했습니다!",
+   "headlineSubtitle": "200헥타르 부지에 400만 그루 이상의 침향나무가 자라는 생명의 터전",
+   "sourceTag": "THE SOURCE",
+   "sourceTitle": "25년의 기다림이 시작되는 곳",
+   "sourceBody": "조엘라이프는 \"자연의 진실된 가치\"를 모토로 한 프리미엄 침향 브랜드 [대라천 '참'침향]을 소개합니다. 침향은 수천 년 전부터 귀하게 여겨져 온 천연의 선물로, 침향나무가 스스로 상처를 치유하며 만들어내는 고귀한 수지입니다. 조엘라이프는 이 고귀한 가치를 현대 과학과 결합하여 인류의 건강과 행복에 기여하고자 합니다.\n\n대라천 '참'침향은 세계적으로 인정받은 침향의 최고 산지인 베트남에서 생산된 침향만 100% 사용합니다. 직접 운영하는 침향농장에서 생산된 침향을 사용하는 제품은 오직 대라천 '참'침향뿐입니다. 또한, 베트남 식약청에서 '*아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)*' 학명 사용을 인정한 제품은 대라천 '참'침향 제품뿐입니다.\n\n대라천 '참'침향은 식목에서 침향을 얻기까지 20~30년 동안 유기농법으로 재배합니다. 20년 이상 된 침향나무에서 2~10년에 걸쳐 열대과일 발효액으로 수지 내림을 해, 벌목 후 사람 손으로 하나하나 침향을 채취하고 국가 공인 유기농 인증을 통해 더욱 안전하고 신뢰할 수 있습니다.\n\n베트남 하띤성의 침향농장에서는 모든 *아갈로차(Agallocha)* 침향나무에 개별적으로 고유번호를 부여해 이력을 관리하며 동나이 직영공장에서 전통 증기 증류법으로 침향오일을 생산합니다. 침향나무 재배나 수지 추출 과정을 고려하면 당연히 비쌀 수밖에 없지만 비싼 만큼 최선을 다하고 있습니다."
+  },
+  "farms": [
+   {
+    "name": "하띤",
+    "nameVi": "Ha Tinh",
+    "desc": "자연 침향의 전통 산지",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1xedUAtI2JRIwwjyLKmHRV_laaOApjEbf.jpg"
+   },
+   {
+    "name": "동나이",
+    "nameVi": "Dong Nai",
+    "desc": "현무암 토양, 깊은 오일향",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1t02AQvPDeUsqjOv-NcUpwiDWrXwZ6mgA.jpg"
+   },
+   {
+    "name": "냐짱",
+    "nameVi": "Nha Trang",
+    "desc": "굵은 침향, 오랜 관리",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1pCKsRdo3kix6XDUeFgdYHHomS3UJkLDX.jpg"
+   },
+   {
+    "name": "푸꾸옥",
+    "nameVi": "Phu Quoc",
+    "desc": "고수령 침향목·체험농장",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1fUdQAd2aHuIWpom_EaFqdtjC0YyLz9Ir.jpg"
+   },
+   {
+    "name": "람동",
+    "nameVi": "Lam Dong",
+    "desc": "158헥타르 (478,000평)",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/lam-dong-aquilaria-cc0-1778166302982.jpg"
+   }
+  ],
+  "sceneTab": {
+   "tag": "THE FIELD",
+   "title": "5개 지역의 대라천 '참'침향 현장",
+   "subtitle": "하띤, 냐짱, 람동, 동나이, 푸꾸옥의 200ha 부지에 400만 그루",
+   "body": "베트남 5대 핵심 산지에 조성된 약 200헥타르 규모의 대라천 침향 직영 농장은 ‘진정한 침향’이 태어나는 심장부입니다. 약 400만 그루의 침향나무가 자라는 이곳은, 단순한 재배지를 넘어 생명과 시간이 빚어내는 가치의 원천입니다.\n\n하띤, 나짱, 람동, 동나이, 푸꾸옥 등 베트남을 대표하는 침향 산지에 구축된 대라천의 대규모 농장은 철저한 관리와 체계적인 시스템을 기반으로 운영됩니다.\n\n이곳에서 생산되고 모든 아갈로차(Agallocha) 침향나무에는 개별 고유번호가 부여되어 전 생육 이력이 정밀하게 관리되며, 특허받은 수지 유도 기술을 통해 최상의 품질을 구현합니다.\n\n또한 생산부터 가공, 출시까지 전 과정을 투명하게 공개하며, CITES 국제 인증, 유기농(Organic), HACCP 품질 인증, 베트남 정부 OCOP 품질 보증 등 다양한 국제 및 공인 인증, 특허들을 통해 대라천 '참'침향의 가치를 객관적으로 증명하고 있습니다.",
+   "images": [
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/13tVS4hk6RF6BbMEddB0TcWsCP2RF_Zrc.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1Cb_a1JSUJe5RHgSPs6vjyn1Mr3G_rlQ0.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1jF9DcPGhLe1-lsMDYX8ntkwyrTioAeCH.jpg"
+   ]
+  },
+  "historyTab": {
+   "tag": "HISTORY",
+   "title": "한눈에 보는 대라천 침향 역사",
+   "eras": [
+    {
+     "era": "1998~2001년",
+     "items": [
+      "1998 침향 사업 및 연구 시작",
+      "2000 베트남 하띤성 일대 13만 그루 규모의 침향농장 조성",
+      "2001 동나이성 대규모 식재 진행"
+     ],
+     "description": "대라천 '참'침향은 2000년 베트남 하띤성에 13만 그루 규모의 농장을 조성하며 본격적인 침향 재배를 시작했고, 2001년 동나이성에 대규모 식재를 진행하며 미래를 준비했습니다."
+    },
+    {
+     "era": "2014~2019년",
+     "items": [
+      "2014 노니발효 시스템 개발",
+      "2015 띠엔장성 일대 5헥타르 규모의 노니농장 조성",
+      "2018 NTV VIETNAM CO.LTD 통합 법인 설립",
+      "2018 노니발효 가공 공장 준공",
+      "2018 천연 침향 수지유도제 개발 및 생산",
+      "2018 동나이성 일대 5ha 규모의 침향오일 생산용 농장 조성",
+      "2018 침향농장·노니농장 Organic 인증 및 완제품 생산 공장 HACCP 인증",
+      "2019 노니·침향 OCOP(베트남 인민위원회 품질보증) 인증",
+      "2019 닥터노니 제품 생산 - 이슬 외 8종 (롯데·신세계·갤러리아 백화점 입점)"
+     ],
+     "description": "2014년 노니발효 시스템 개발을 시작으로, 2018년 NTV Vietnam 통합법인 출범과 함께 Organic·HACCP 인증을 획득하고 식용 가능 수지유도제를 자체 개발했습니다. 2019년에는 베트남 정부 OCOP 품질보증과 국내 백화점 입점으로 신뢰의 영역을 넓혔습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/history-2014-2019-haccp-cleanroom-v2.png",
+     "imageCaption": ""
+    },
+    {
+     "era": "2020~2022년",
+     "items": [
+      "2020 베트남 농공산품 엑스포 경진대회 우수상 입상",
+      "2020 면세점·7대마트 입점권 획득",
+      "2021 하띤성 침향농장의 침향목(20년산) 분양 사업 시작"
+     ],
+     "description": "2020년 베트남 농공산품 엑스포 우수상 입상과 함께 면세점 및 주요 마트 입점권을 확보했으며, 2021년부터는 하띤성 침향농장의 20년산 침향목 분양 사업을 시작했습니다."
+    },
+    {
+     "era": "2023~2026년",
+     "items": [
+      "2023 대라천침향 오일캡슐 베트남 건강기능식품(GMP) 인증",
+      "2023 침향 오일 캡슐 외 18품목의 침향제품 생산",
+      "2023 한경국립대학교·베트남 농람대학교와 기술 연구 제휴(MOU)",
+      "2023 하노이·호찌민 쇼룸 개장",
+      "2024 한국법인 The NTV Korea 설립 및 침향제품 한국 수출",
+      "2024 캄보디아 프놈펜·씨엠립 판매점 오픈",
+      "2025 아시아 10대 선도 브랜드 선정 및 유기 바나듐·셀레늄·게르마늄 특허 출원",
+      "2026 조엘라이프의 대라천 '참'침향 브랜드 한국 시장 본격 진출"
+     ],
+     "description": "2023년 베트남 건강기능식품 GMP 인증과 18품목의 침향제품 생산 체계를 확립하고, 한경국립대학교·베트남 농람대학교와의 기술 제휴, 하노이·호찌민 쇼룸 개장으로 글로벌 거점을 다졌습니다. 2024년 한국법인 The NTV Korea 설립과 캄보디아 판매점 오픈을 거쳐 2026년 조엘라이프의 대라천 '참'침향 브랜드로 한국 시장에 본격 진출합니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/history-2023-2026-korea-launch-v2.png",
+     "imageCaption": "2026 한국 시장 진출 - 대라천 침향(大羅天 沈香) 캡슐 라인업"
+    }
+   ]
+  },
+  "certificationsTab": {
+   "tag": "CERTIFICATIONS",
+   "title": "신뢰의 지표 — 국제가 인정하는 품질",
+   "subtitle": "CITES 재배시설 등록부터 TSL ISO/IEC 17025:2017 안전성 시험, 중금속 8종 전부 불검출까지. 대라천의 모든 제품은 Lot 번호로 이력을 조회할 수 있습니다.",
+   "certs": [
+    {
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1780279563612-59247ee23ddcda1b944f.webp",
+     "name": "멸종위기·희귀 산림식물 및 CITES 부속서 야생식물 재배시설 관리대장",
+     "nameEn": "THEO DÕI CƠ SỞ TRỒNG THỰC VẬT RỪNG NGUY CẤP, QUÝ, HIẾM VÀ THỰC VẬT HOANG DÃ THUỘC PHỤ LỤC CITES",
+     "category": "국제인증",
+     "viewUrl": "",
+     "certNumber": " DNI 007",
+     "issuer": "동나이 산림청 (Chi cục Kiểm lâm Tỉnh Đồng Nai)"
+    },
+    {
+     "name": "유기농 제품 인증서",
+     "nameEn": "Organic Product Certification",
+     "category": "유기농인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1S2u4KwYtRvoafIznbwBEf_JX_lNB0HRq.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1S2u4KwYtRvoafIznbwBEf_JX_lNB0HRq.jpg",
+     "certNumber": "TQC.19.1082-B · 판본 02",
+     "issuer": "TQC GLOBAL — TQC GLOBAL 시험·인증센터 / 베트남 과학기술협회연합회",
+     "validity": ""
+    },
+    {
+     "name": "유기농 원료 생산지역 인증서",
+     "nameEn": "Organic Raw Material Area",
+     "category": "유기농인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/136xmgMvuaxhaqEJGvzm7GXqh9IzS3YvR.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/136xmgMvuaxhaqEJGvzm7GXqh9IzS3YvR.jpg",
+     "certNumber": "TQC.19.1082-A · 판본 02",
+     "issuer": "TQC GLOBAL — TQC GLOBAL 시험·인증센터 / 베트남 과학기술협회연합회",
+     "validity": ""
+    },
+    {
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1779201772390-75834b9363617b85a72d.webp",
+     "name": "유전자 검사 보고서",
+     "nameEn": "Aquilaria agallocha Roxburgh",
+     "category": "품질인증",
+     "viewUrl": "",
+     "certNumber": "DA-260507-1 (DNA 테스트 결과, 아퀼라리아 아갈로차 유전자형과 100% 일치)",
+     "issuer": "DowGene DNA Testing Company",
+     "validity": ""
+    },
+    {
+     "name": "수지유도제 특허 인증서",
+     "nameEn": "Resin Inducer Patent #12835",
+     "category": "특허",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1MUoMBCcX4ZZNNtLOH2fwgUv5pul1_Pgw.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1MUoMBCcX4ZZNNtLOH2fwgUv5pul1_Pgw.jpg",
+     "certNumber": "특허번호 12835",
+     "issuer": "지식재산권청 — 과학기술부 (등록 결정 21889/QĐ-SHTT, 2014/04/08) (베트남)",
+     "validity": ""
+    },
+    {
+     "name": "야생동·식물 식재시설 인증서",
+     "nameEn": "Wild Plant Cultivation Facility Registration",
+     "category": "품질인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1Qmq5y3WmvMt-8QbD-IRbQ3l757Px8HGT.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1Qmq5y3WmvMt-8QbD-IRbQ3l757Px8HGT.jpg",
+     "certNumber": "00.38/2016/GCN-QLBV&TTN",
+     "issuer": "동나이성 산림보호청 — 동나이성 농업·농촌개발국 (베트남)",
+     "validity": ""
+    },
+    {
+     "name": "HACCP 인증서",
+     "nameEn": "HACCP Codex Alimentarius",
+     "category": "품질인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1_58va33_QyYOIH_wD0BDTpxCNEyrqiT5.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1_58va33_QyYOIH_wD0BDTpxCNEyrqiT5.jpg",
+     "certNumber": "TQC.05.1082 · 판본 01 (발급: 최초 인증)",
+     "issuer": "TQC GLOBAL — TQC GLOBAL 시험·인증센터 / 베트남 과학기술협회연합회",
+     "validity": ""
+    },
+    {
+     "name": "VN OCOP 품질보증서",
+     "nameEn": "OCOP 4-Star Certificate",
+     "category": "품질인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1iv8RgnBL5Xdt_qxzpgRcdxXtdH6vFRta.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1iv8RgnBL5Xdt_qxzpgRcdxXtdH6vFRta.jpg",
+     "certNumber": "결정번호 68/QĐ-UBND",
+     "issuer": "동나이성 인민위원회 — OCOP(1코뮌1제품) 프로그램 2025 (베트남)",
+     "validity": ""
+    },
+    {
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777298375658-04e70813406b8d69b9d0.webp",
+     "name": "FDA 등록 인증",
+     "nameEn": "U.S. FDA Food Facility Registration",
+     "category": "품질인증",
+     "viewUrl": "",
+     "certNumber": "US FDA 등록번호 12466836220 · DUNS 556939963 · Willow Glen 번호 WG.2872762",
+     "issuer": "Willow Glen Consultancy 발행",
+     "validity": ""
+    },
+    {
+     "name": "ISO 식품안전 경영시스템",
+     "nameEn": "ISO 22000:2018 Food Safety Management System",
+     "category": "ISO인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1GYua-DQynYN5kR_r_rrwDFWsYg5g57t0.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1GYua-DQynYN5kR_r_rrwDFWsYg5g57t0.jpg",
+     "certNumber": "HA 616 · 부호 616-23-01/02",
+     "issuer": "ISSQ 품질표준개발연구원 (인증서에 IAF · VICAS 083-FSMS · ISSQ 로고 표기)",
+     "validity": ""
+    },
+    {
+     "name": "ISO 품질경영시스템 인증서",
+     "nameEn": "ISO 13485:2016 Medical Device QMS",
+     "category": "ISO인증",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1nj020odeHZHfwdE_PCsQk4xT6rARu4EG.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1nj020odeHZHfwdE_PCsQk4xT6rARu4EG.jpg",
+     "certNumber": "YT 562 · 부호 562-23-01/01",
+     "issuer": "ISSQ 품질표준개발연구원 / 인증위원회 (베트남)",
+     "validity": ""
+    },
+    {
+     "name": "VN 농업총국 황금브랜드",
+     "nameEn": "Vietnam Golden Brand Award 2025",
+     "category": "수상",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1xpiojAGQAFwMOBoiudCNIwV_1ArK6a6A.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1xpiojAGQAFwMOBoiudCNIwV_1ArK6a6A.jpg",
+     "certNumber": "2025년 베트남 농업 황금브랜드 수상 (수상 브랜드: TRẦM HƯƠNG ĐẠI LA THIÊN)",
+     "issuer": "베트남 농업·농촌개발 총회 — 상무위원회 / 회장 Hồ Xuân Hùng",
+     "validity": ""
+    },
+    {
+     "name": "아시아 선도기업 10대 브랜드",
+     "nameEn": "Asia Excellent Brand 2025 — Top 10",
+     "category": "수상",
+     "thumb": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/12W4V2LVy0Fj4biFyIyOu-GdkqEEbHhC_.jpg",
+     "viewUrl": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/12W4V2LVy0Fj4biFyIyOu-GdkqEEbHhC_.jpg",
+     "certNumber": "ASIA EXCELLENT BRAND No. XI · 2025",
+     "issuer": "협력실행기관: VECI · VEDSU",
+     "validity": ""
+    }
+   ],
+   "sections": [
+    {
+     "title": "국제 거래 및 기술 특허",
+     "items": [
+      "CITES IIA-DNI-007",
+      "수지유도 특허 #12835"
+     ],
+     "body": "대라천 '참'침향은 엄격한 품질 관리와 인증을 통해 고객에게 신뢰를 드립니다. CITES 재배시설 등록은 멸종위기종인 침향을 정식 허가 아래 재배·관리하고 있음을 보여 줍니다. 수지유도 특허는 2011년 출원하여 2014년 등록되었으며, 20년 유효한 식용가능 침향수지 생산 기술입니다."
+    },
+    {
+     "title": "품질 보증",
+     "items": [
+      "Organic, HACCP, OCOP",
+      "유전자 검사 보고서"
+     ],
+     "body": "Organic 유기농 재배 인증과 HACCP 식품안전관리 인증을 통해 안전성과 신뢰성을 확보했으며, 베트남 정부의 OCOP 품질보증으로 우수한 품질을 공식 인정받았습니다. 또한 유전자 검사 결과 Aquilaria agallocha 유전자형과 100% 일치함이 확인됐습니다."
+    },
+    {
+     "title": "안전성 시험",
+     "items": [
+      "TSL ISO/IEC 17025:2017",
+      "중금속 8종 전부 불검출"
+     ],
+     "body": "TSL 안전성 시험은 ISO/IEC 17025:2017 기준에 따라 진행되었으며, 2023년 8월 24일 실시한 중금속 8종 검사에서 모두 불검출 판정을 받았습니다. 이러한 엄격한 시험과 인증은 대라천 '참'침향이 안전성과 신뢰성을 갖춘 제품임을 보여줍니다."
+    }
+   ]
+  },
+  "qualityTab": {
+   "tag": "VERIFIED QUALITY",
+   "title": "과학으로 입증된 안전",
+   "subtitle": "최소 26년의 시간이 만드는 한 방울의 가치",
+   "images": [
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/13Rz2KejfZg2bt19UhNklV-Fb0n6-zN7x.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1QOBVQuJizCRU0K_YT2dtW6p32GIMQWe-.jpg"
+   ],
+   "heavyMetals": [
+    "납(Pb)",
+    "카드뮴(Cd)",
+    "수은(Hg)",
+    "비소(As)",
+    "구리(Cu)",
+    "주석(Sn)",
+    "안티몬(Sb)",
+    "니켈(Ni)"
+   ],
+   "paragraphs": [
+    {
+     "title": "원료 및 품종",
+     "body": "대라천 '참'침향은 침수향(AQUILARIAE LIGNUM)을 원료로 합니다. Aquilaria agallocha Roxburgh(팥꽃나무과 Thymelaeaceae) 품종을 사용하여 그 효능을 극대화했습니다."
+    },
+    {
+     "title": "약전 규격 준수",
+     "body": "약전 규격에 따라 건조감량 8.0% 이하, 회분 2.0% 이하, 묽은에탄올엑스 18.0% 이상을 엄격히 준수합니다. 등급양품은 흑갈색을 띠며 달고 쓴맛이 나고, 물에 가라앉는 특성을 가집니다."
+    },
+    {
+     "title": "과학적 안전성",
+     "body": "TSL 안전성 시험을 통해 ISO/IEC 17025:2017 기준으로 중금속 8종(납Pb, 카드뮴Cd, 수은Hg, 비소As, 구리Cu, 주석Sn, 안티몬Sb, 니켈Ni)이 전부 불검출되었음을 확인했습니다. 이는 과학으로 입증된 안전성을 의미합니다."
+    },
+    {
+     "title": "시간의 가치",
+     "body": "최소 26년의 시간이 만드는 한 방울의 가치는 대라천 '참'침향의 자부심입니다. 우리는 자연의 순수함을 지키면서도 과학적인 검증을 통해 최고의 품질을 유지합니다. 대라천 '참'침향은 고객의 건강을 위해 타협하지 않는 품질을 약속합니다."
+    }
+   ]
+  },
+  "processTab": {
+   "tag": "PRODUCTION PROCESS",
+   "title": "생산 공정",
+   "subtitle": "베트남 직영 농장에서 완제품까지 - 최소 26년의 기록",
+   "heroImages": [],
+   "images": [],
+   "stats": [
+    {
+     "value": "400만 그루 +",
+     "label": "베트남 직영 농장 침향나무"
+    },
+    {
+     "value": "식용 가능 수지",
+     "label": "천연 수지 유도제 특허"
+    },
+    {
+     "value": "72시간",
+     "label": "오일 추출 증류 공정"
+    },
+    {
+     "value": "26년 +",
+     "label": "식목부터 출고까지 기간"
+    }
+   ],
+   "steps": [],
+   "processGroups": [
+    {
+     "title": "침향 생산과정",
+     "titleEn": "AGARWOOD PRODUCTION",
+     "description": "좋은 침향을 수확하기까지는 최소 26년 이상의 긴 시간이 필요합니다.",
+     "image": "",
+     "steps": [
+      {
+       "step": "01",
+       "name": "천연목 식목",
+       "duration": "최소 20년 이상",
+       "desc": "Aquilaria agallocha Roxburgh 묘목",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/ref-farm-01-planting.png"
+      },
+      {
+       "step": "02",
+       "name": "유기농 관리",
+       "duration": "5~20년 이상",
+       "desc": "유기농 인증 기준(TCVN 11041-2:2017)",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/farm-02-%EC%9C%A0%EA%B8%B0%EB%86%8D_%EA%B4%80%EB%A6%AC.png"
+      },
+      {
+       "step": "03",
+       "name": "수지 앉힘",
+       "duration": "특허 #12835",
+       "desc": "식용 가능 천연 수지유도제로 수지 형성",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/ref-farm-03-resin-induction.png"
+      },
+      {
+       "step": "04",
+       "name": "수지 관리",
+       "duration": "2~10년",
+       "desc": "수지 형성 상태 모니터링, 품질 관리",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/farm-04-%EC%88%98%EC%A7%80_%EA%B4%80%EB%A6%AC.png"
+      },
+      {
+       "step": "05",
+       "name": "침향(수지) 검사",
+       "duration": "수시로 확인 관리",
+       "desc": "수지 형성 상태 확인 및 등급 판정",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/farm-05-%EC%B9%A8%ED%96%A5_%EC%88%98%EC%A7%80_%EA%B2%80%EC%82%AC.png"
+      },
+      {
+       "step": "06",
+       "name": "침향 수확",
+       "duration": "체계별 수확 관리 시스템",
+       "desc": "GPS 번호 추적 체계로 나무별 이력 확인",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/ref-farm-06-harvest.png"
+      },
+      {
+       "step": "07",
+       "name": "선별 가공",
+       "duration": "고품질 침향 선별",
+       "desc": "침향을 등급별 선별하고 초벌 가공",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/farm-07-%EC%84%A0%EB%B3%84_%EA%B0%80%EA%B3%B5.png"
+      },
+      {
+       "step": "08",
+       "name": "완제품",
+       "duration": "최종 품질 검사",
+       "desc": "최종 품질 검사 후 이력을 부착해 출고",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/farm-08-%EC%99%84%EC%A0%9C%ED%92%88.png"
+      }
+     ],
+     "body": "대라천 '참'침향은 자체적인 유기농 특허기술을 적용한 독보적인 방법으로 생산되며, 이 모든 과정을 모니터링하여 투명하게 고객분들께 제공합니다. 대라천 '참'침향은 당분간 누구도 흉내 내기 어려운 ‘명품’이 될 것입니다."
+    },
+    {
+     "title": "침향 오일 생산과정",
+     "titleEn": "OIL PRODUCTION",
+     "description": "",
+     "image": "",
+     "photos": [
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-01-intake.png",
+       "caption": "원목 입고 - 5개 지역 직영 공장"
+      },
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-02-wash.png",
+       "caption": "세척 - 표피·외부 오염물 제거"
+      },
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-03-cut.png",
+       "caption": "절단 - 천공부 기준 10~20cm"
+      },
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-07-dry.png",
+       "caption": "건조 - 자연광 건조"
+      },
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-11-distill.png",
+       "caption": "고온 증류 - 72시간 연속 가동"
+      },
+      {
+       "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process/imagen-oil-13-ship.png",
+       "caption": "검사 및 출고 - 중금속 8종 불검출"
+      }
+     ],
+     "steps": [
+      {
+       "step": "01",
+       "name": "원목 입고",
+       "duration": "관리된 원목별 번호 순서",
+       "desc": "수지가 앉혀진 침향목을 공장으로 입고",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/orig-oil-01-intake.jpg"
+      },
+      {
+       "step": "02",
+       "name": "세척",
+       "duration": "표피 제거, 오염물 제거",
+       "desc": "표피 및 흙·먼지·외부 오염물 완전 제거",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/ref-oil-02-wash-v3.png"
+      },
+      {
+       "step": "03",
+       "name": "절단",
+       "duration": "10~20cm 크기로 절단",
+       "desc": "10~20cm로 천공된 부분 주변 기준 절단",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/orig-oil-03-cut.png"
+      },
+      {
+       "step": "04",
+       "name": "수지목 분리",
+       "duration": "수지 침착 부위 외 목질 부분 제거",
+       "desc": "순수 수지가 침착된 핵심 부분만 선별",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/orig-oil-04-wood-1778550078357.jpg"
+      },
+      {
+       "step": "05",
+       "name": "이물질 제거",
+       "duration": "수지앉힘 작업 시 천공 부분 속 이물질",
+       "desc": "천공한 부분 속 이물질 완전 제거",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/ref-oil-05-debris-removal-v3.png"
+      },
+      {
+       "step": "06",
+       "name": "정밀 세척",
+       "duration": "물세척 3회 반복으로 정밀 세척",
+       "desc": "정밀 물세척 3회. 잔여 이물질 완전 제거",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-06-%EC%84%B8%EC%B2%99.png"
+      },
+      {
+       "step": "07",
+       "name": "자연 건조",
+       "duration": "자연광 건조, 인위적 열원 사용 금지",
+       "desc": "수지 손실 막기 위해 자연광 건조",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/orig-oil-07-natural-dry.jpg"
+      },
+      {
+       "step": "08",
+       "name": "분쇄",
+       "duration": "효율 극대화 위한 1~2mm 크기 유지",
+       "desc": "고온증류 효율 극대화 위한 최적 입자",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-08-%EB%B6%84%EC%87%84.png"
+      },
+      {
+       "step": "09",
+       "name": "고온 증류법",
+       "duration": "72시간 연속 가동",
+       "desc": "전통 증기 증류법으로 순수 오일 추출",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-09-%EA%B3%A0%EC%98%A8_%EC%A6%9D%EB%A5%98%EB%B2%95.png"
+      },
+      {
+       "step": "10",
+       "name": "수지 채취",
+       "duration": "분리·채취, 불순물 완전 제거",
+       "desc": "불순물 완전 제거, 고순도 수지만 분리",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-10-%EC%88%98%EC%A7%80_%EC%B1%84%EC%B7%A8.png"
+      },
+      {
+       "step": "11",
+       "name": "숙성",
+       "duration": "자체 숙성 과정 준수",
+       "desc": "숙성 과정을 통해 깊은 향과 성분 안정화",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-11-%EC%88%99%EC%84%B1.png"
+      },
+      {
+       "step": "12",
+       "name": "검사 및 출고",
+       "duration": "ISO/IEC 17025:2017",
+       "desc": "중금속 검사, 이력 추적 가능한 투명 출고",
+       "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/process-steps/oil-12-%EA%B2%80%EC%82%AC_%EB%B0%8F_%EC%B6%9C%EA%B3%A0.png"
+      }
+     ]
+    }
+   ],
+   "totalTimeLabel": "TOTAL PROCESS TIME",
+   "totalTimeValue": "26+ Years",
+   "totalTimeDesc": "식목부터 최종 출고까지, 최소 26년의 시간이 만드는 가치",
+   "paragraphs": []
+  },
+  "sectionTag": "브랜드 스토리 · Brand Story",
+  "tabHeroes": {
+   "tab0": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/imagen-tab0-brand.png",
+   "tab1": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/imagen-tab1-cert.png",
+   "tab2": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/process/process-hero-modern-1778398873.png",
+   "tab3": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/imagen-dosage-usage-1778302075112.png"
+  },
+  "promoVideos": {
+   "num": "05",
+   "tag": "VIDEOS",
+   "title": "대라천 침향 브랜드 홍보영상",
+   "subtitle": "",
+   "body": "",
+   "items": [
+    {
+     "id": "v1",
+     "title": "대라천 침향 - 유기농 재배 · 베트남 정부 인증 현장 | 문경수 대표",
+     "source": "대라천 공식",
+     "date": "2024-10-01",
+     "thumbnail": "https://img.youtube.com/vi/LwKK8t6AyQA/hqdefault.jpg",
+     "excerpt": "말도 많고 가짜도 많은 베트남 침향, 유기농 재배로 베트남 정부 HACCP·유기농·OCOP 인증품을 생산",
+     "url": "https://www.youtube.com/watch?v=LwKK8t6AyQA"
+    },
+    {
+     "id": "v2",
+     "title": "대라천 침향 · 침향단 - 베트남 현지 가공 전 공정 (NTV 방송)",
+     "source": "NTV Việt Nam",
+     "date": "2024-10-08",
+     "thumbnail": "https://img.youtube.com/vi/Wj9X0XYlbrw/hqdefault.jpg",
+     "excerpt": "베트남 현지 방송 NTV와 함께한 대라천 침향단 제조 공정 완전 공개. 원목 수확부터 최종 제품까지.",
+     "url": "https://www.youtube.com/watch?v=Wj9X0XYlbrw"
+    }
+   ],
+   "featuredVideoUrl": "https://youtu.be/sFB-q1VyGFE?t=3",
+   "featuredVideoTitle": ""
+  },
+  "twentyYearPrinciple": {
+   "tag": "THE 20 YEAR PROOF",
+   "headlineLead": "침향은 비싼 것이 중요한 게 아닙니다.",
+   "headlineBold": "*확인 가능한 침향* 인지가 중요합니다.",
+   "subtitle": "그래서 우리는, 20년을 기다린 나무에만 수지를 내립니다",
+   "intro": "침향 수지는 분비된 뒤 약 1~2년에 걸쳐 농축·응집되며 향과 밀도가 깊어집니다. 즉, \"수지를 분비할 수 있는 나무\"가 아니라, 수지를 끝까지 유지할 수 있는 나무가 침향의 품질을 결정합니다. 조엘라이프가 20년 이상 자란 침향나무만 고집하는 이유입니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/twenty-year-proof-hero.png?v=2",
+   "heroCaption": "20년을 넘긴 침향나무 - 수지를 축적할 준비가 끝납니다",
+   "sections": [
+    {
+     "label": "A",
+     "titleEn": "GROWTH STOPS, ACCUMULATION BEGINS",
+     "titleKr": "키 성장의 끝, 축적이 시작됩니다",
+     "body": "침향나무는 약 20년 전후가 되면 키 성장을 담당하는 생장점의 활동이 둔화·정지됩니다. 이 시기 이후 나무는 위로 자라기보다 둘레가 굵어지는 방향으로 성장하며, 그동안 성장에 쓰던 에너지를 비로소 \"수지 축적\"으로 돌릴 수 있게 됩니다. 진짜 침향은 여기서 시작됩니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/aquilaria-agallocha-roxburgh-twenty-year-a-1778596524400.png",
+     "imageCaption": "20년 넘긴 침향나무 — Aquilaria agallocha Roxburgh"
+    },
+    {
+     "label": "B",
+     "titleEn": "UNDER 20 — THE RESIN DISAPPEARS",
+     "titleKr": "어린 나무, 상처 닫고 수지 감소",
+     "body": "20년 이하 어린 침향나무는 회복력이 강해 1~6개월 안에 상처를 \"치유된 상태\"로 인식합니다. 이후 에너지를 조직 복구와 성장에 집중하기 때문에 수지 분비를 지속하지 않습니다. 결국 형성됐던 수지마저 감소하거나 사라져, 1~2년의 농축 기간을 견뎌낼 수 없습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/twenty-year-proof-b-young.png?v=2",
+     "imageCaption": "어린 나무는 상처를 닫습니다 — 수지가 사라집니다"
+    },
+    {
+     "label": "C",
+     "titleEn": "20+ YEARS — ACCUMULATE & SUSTAIN",
+     "titleKr": "성숙한 나무만 끝까지 지킵니다",
+     "body": "키 성장이 마무리된 20년 전후의 나무는 상처를 빠르게 복구하기보다 방어 물질인 수지를 장기간 축적·유지하는 경향이 강합니다. 그래서 1~2년에 걸친 농축·응집을 견디며 향과 밀도가 깊어진 고품질 침향으로 발전합니다. 최소 20년산이어야 하는 결정적 이유입니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/twenty-year-proof-c-mature.png?v=2",
+     "imageCaption": "성숙한 나무는 향을 끝까지 지킵니다"
+    }
+   ],
+   "closing": "최소 20년! 이것이 *축적할 수 있는 나무*만 골라내는 대라천의 원료 원칙입니다.\n빠른 길은 있지만, *깊은 향에 이르는 지름길은 없습니다.*",
+   "closingImage": ""
+  }
+ },
+ "aboutAgarwood": {
+  "hero": {
+   "sectionTag": "침향 이야기 · Agarwood Story",
+   "titleKr": "진짜 침향 이야기",
+   "titleEn": "219,000시간의 기다림",
+   "subtitle": "넘쳐나는 침향 속, 진짜를 만날 기회! 침향의 본질, 베트남산 아갈로차 침향에서 시작됩니다. 대한민국 공식 문서들에서 정의하는 바로 그 침향! 반드시 산지와 학명・품종을 확인하세요. 공식 침향은 '아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)'입니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/agarwood-definition.png"
+  },
+  "definitionSection": {
+   "title": "침향(沈香)이란 무엇인가요?",
+   "subtitle": "좋은 침향을 수확하기까지는 최소 25년 이상의 긴 시간이 필요합니다.",
+   "body": "대라천 '참'침향은 자체적인 유기농 특허기술을 적용한 독보적인 방법으로 생산되며, 이 모든 과정을 모니터링하여 투명하게 고객분들께 제공합니다. 대라천 '참'침향은 당분간 누구도 흉내 내기 어려운 ‘명품’이 될 것입니다.",
+   "officialNameCallout": "Aquilaria agallocha Roxburgh",
+   "images": [
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/definition-01.png",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/definition-02.png",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/definition-03.png",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/definition-04.png"
+   ]
+  },
+  "formationSteps": [
+   {
+    "step": "01",
+    "title": "상처 발생",
+    "description": "침향나무에 벌레, 바람, 낙뢰, 외부 충격 등으로 인해 상처가 발생합니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/formation-01.png"
+   },
+   {
+    "step": "02",
+    "title": "균 감염",
+    "description": "상처 부위를 통해 곰팡이균이 나무 내부로 침투합니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/formation-02.png"
+   },
+   {
+    "step": "03",
+    "title": "수지 분비",
+    "description": "나무가 자기 방어 기제로 상처 부위에 수지를 분비하여 치유합니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/formation-03.png"
+   },
+   {
+    "step": "04",
+    "title": "숙성",
+    "description": "수십 년에 걸쳐 수지가 축적되고 숙성되어 침향이 형성됩니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/formation-04.png"
+   }
+  ],
+  "specialReasons": [
+   {
+    "title": "희소성",
+    "description": "CITES 국제 협약으로 보호받는 희귀 자원입니다. 침향 생성까지 최소 219,000시간(25년) 이상을 기다려야 만날 수 있습니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/special-01-rarity.png"
+   },
+   {
+    "title": "가치",
+    "description": "침향은 수천 년간 왕실과 귀족들만의 전유물이었습니다. 시간과 자연이 만든 가장 깊은 가치이자 전통과 희소성, 경험이 만든 가치입니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/special-02-value.png"
+   },
+   {
+    "title": "약용",
+    "description": "동의보감을 비롯한 여러 의학 문헌에 기록된 전통 약재이며, 현대에는 성분과 생리활성을 밝히는 연구가 이어지고 있습니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/special-03-medicine.png"
+   }
+  ],
+  "benefits": [
+   {
+    "title": "기 뚫고 원기 회복 · 자양강장",
+    "description": "몸속 기혈 순환으로 막힌 기를 뚫고 찬 기운을 몰아내 따뜻한 성질로 몸의 기운을 보강해줍니다. 또, 피로 해소와 활력 증진을 돕습니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-01-qi.png"
+   },
+   {
+    "title": "냉감 · 정력 감퇴 · 복통에 탁월",
+    "description": "하복부 냉감, 월경불순, 남성 정력 감퇴, 잦은 소변 증상에 탁월한 반응을 일으키고, 이런 증상에 수반해 하복통 심한 사람에게 많이 활용됩니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-02-warming.png"
+   },
+   {
+    "title": "신경 안정 및 숙면 유도",
+    "description": "침향의 '아가로스피롤' 성분은 천연 신경 안정제 역할을 합니다. 예민해진 신경을 이완시켜 스트레스를 완화하고 심리적 안정과 불면증 개선에 효과적입니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-03-calm.png"
+   },
+   {
+    "title": "항염 및 혈관 건강 개선",
+    "description": "침향은 항염 작용을 통해 염증 물질(사이토카인)을 억제하고, 혈전 형성을 방지하여 만성 염증 치료와 혈관 건강 증진에 도움을 줍니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-04-vessel.png"
+   },
+   {
+    "title": "뇌 질환 예방",
+    "description": "침향은 뇌혈류 개선 및 뇌세포 보호에 도움을 주어, 뇌졸중과 같은 혈관 질환 예방 및 퇴행성 뇌 질환 예방에 긍정적인 영향을 미칠 수 있습니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-05-brain.png"
+   },
+   {
+    "title": "소화 기능 향상 및 복통 완화",
+    "description": "침향은 기(氣)를 잘 통하게 하고 위를 따뜻하게 하여 만성 위장 질환, 위궤양, 장염 증세를 완화해줍니다. 복통을 멈추는 데 도움을 주기도 합니다.",
+    "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/benefit-06-digest.png"
+   }
+  ],
+  "literatures": [
+   {
+    "title": "동의보감(東醫寶鑑)",
+    "author": "허준(許浚)",
+    "year": "1613년",
+    "topic": "한국 최고의 한의서이자 백과사전",
+    "description": "성질이 뜨겁고, 맛이 매우며, 독이 없는 약재로 기록. 예로부터 기(氣)를 잘 통하게 하고, 찬 기운을 몰아내며, 몸을 따뜻하게 하는 최고의 약재"
+   },
+   {
+    "title": "향약집성방(鄕藥集成方)",
+    "author": "유효동, 노중례 등",
+    "year": "1433년",
+    "topic": "조선시대의 자주적이고 방대한 의학서",
+    "description": "수승화강(水昇火降)을 도와 기혈 순환과 이기(理氣)를 원활하게 하고 담음·어혈 제거, 신경 안정, 뇌혈류 개선, 뇌 건강 및 상체 순환 개선에 도움을 주는 약재"
+   },
+   {
+    "title": "본초강목(本草綱目)",
+    "author": "이시진(李時珍)",
+    "year": "1578년",
+    "topic": "동양 최대의 전통 약학 백과사전",
+    "description": "정신 안정과 향기 요법, 복통·곽란 등 위장 질환 완화, 기혈 순환 및 풍수독·악창 개선, 수승화강(水昇火降)을 통한 전신 균형 조절에 도움을 주는 약재"
+   },
+   {
+    "title": "본초연의(本草衍義)",
+    "author": "구종석(寇宗奭)",
+    "year": "1116년",
+    "topic": "20권 분량의 본초학(약초학) 서적",
+    "description": "기를 보호하고 조화하는 상품약(上品藥)으로, 나쁜 기운을 제거하며 부드럽게 효능을 취해 이익은 있고 손해는 없는 최고의 약재"
+   },
+   {
+    "title": "명의별록(名醫別錄)",
+    "author": "도홍경(陶弘景)",
+    "year": "500년경",
+    "topic": "본초학(약물학) 서적",
+    "description": "상품의 약재로 처음 수록된 곳. 몸속의 나쁜 기운을 몰아내고, 오장육부의 기운을 바로잡아 기력을 되살리는 핵심 약재"
+   },
+   {
+    "title": "본초경집주(本草經集注)",
+    "author": "도홍경(陶弘景)",
+    "year": "약 500년",
+    "topic": "중국의 3대 본초학(약물학) 고서 중 하나",
+    "description": "향기로운 성질로 몸의 막힌 곳을 뚫어주고, 강한 향기를 통해 심신을 안정시키며 위장과 신장 질환에 탁월한 효과를 내는 약재"
+   },
+   {
+    "title": "해약본초(海藥本草)",
+    "author": "이순(李珣)",
+    "year": "당나라 시대",
+    "topic": "해외 및 수입 약재 다룬 본초학 서적",
+    "description": "기를 아래로 내려 막힌 곳을 통하게 하고 신장의 기운과 상화(相火)를 조절하며 향약으로서 가치가 높은 약재"
+   },
+   {
+    "title": "일화자본초(日華子本草)",
+    "author": "일화자(日華子)",
+    "year": "송나라 시대",
+    "topic": "본초학(약학) 서적",
+    "description": "소화 기능을 돕고 오장을 보하며 기 순환을 원활하게 하여 복부 팽만·변비 등 소화기 문제 완화에 도움을 주는 약재"
+   },
+   {
+    "title": "본초비요(本草備要)",
+    "author": "왕앙(汪昂)",
+    "year": "1694년",
+    "topic": "본초학(약재학) 전문 의서",
+    "description": "좋은 약재를 넘어, 몸의 기운을 다스리고(理氣), 따뜻하게 하여(溫裏), 막힌 것을 뚫어주는(通竅) 대표적인 약재"
+   },
+   {
+    "title": "증류본초(證類本草)",
+    "author": "당신미(唐愼微)",
+    "year": "1082년",
+    "topic": "본초학 성과 집대성한 종합 약물학 서적",
+    "description": "비위와 오장을 보하고 기혈 순환과 통증 완화를 도우며 심신 안정과 보온 효과에 도움을 주는 고귀한 약재"
+   },
+   {
+    "title": "의림촬요(醫林撮要)",
+    "author": "양예수(楊禮壽)",
+    "year": "1635년 보정·간행",
+    "topic": "조선시대 대표 임상 의학 실용서",
+    "description": "기의 흐름을 원활하게 하고 통증을 완화하는 약재, 체증과 기병 치료에 활용된 중요한 임상 처방 약재"
+   },
+   {
+    "title": "태평혜민화제국방(太平惠民和劑局方)",
+    "author": "태의국(太醫局)",
+    "year": "1078년",
+    "topic": "관영 제제약 처방집 & 의서",
+    "description": "심복통·흉민·냉증 등을 다스리는 중요한 향약으로 기록, 따뜻한 성질로 기를 소통시키고 처방의 효능을 높이는 약재"
+   },
+   {
+    "title": "비급천금요방(備急千金要方)",
+    "author": "손사막(孫思邈)",
+    "year": "652년",
+    "topic": "중국 최초 임상 백과사전",
+    "description": "기(氣)를 잘 통하게 하고, 통증을 멎게 하며, 심신을 안정시키는 효능을 가진 귀중한 약재"
+   },
+   {
+    "title": "외대비요(外臺秘要)",
+    "author": "왕도(王燾)",
+    "year": "752년",
+    "topic": "방제학(처방) 전문 의서",
+    "description": "단순한 향료가 아니라, 급박하고 위중한 질환에 사용하는 고위험·고효능의 고급 약재"
+   },
+   {
+    "title": "중화본초(中華本草)",
+    "author": "중국 국가중의약관리국",
+    "year": "1999년",
+    "topic": "현대 중의약 분야의 종합 약학서",
+    "description": "기를 내려 위장을 따뜻하게 하고 호흡 기능을 돕는 약재로, 항염·진정·뇌세포 보호 작용을 하는 성분들을 함유"
+   },
+   {
+    "title": "탕액본초(湯液本草)",
+    "author": "왕호고(王好古)",
+    "year": "1289년",
+    "topic": "물의 효능과 제형, 복용법을 집대성",
+    "description": "상체로 기가 솟구치고 하체가 허약한 증상이나, 심신을 안정시키고 오장육부를 튼튼하게 하는 처방에 사용"
+   },
+   {
+    "title": "경악전서(景岳全書)",
+    "author": "장개빈(張介賓)",
+    "year": "1624년",
+    "topic": "64권의 방대한 종합 의학서",
+    "description": "기를 아래로 내려 천식과 기역을 다스리고, 울체된 기를 풀어주는 온보성 약재. 특히 '날숨과 기를 내리는' 기능 탁월"
+   },
+   {
+    "title": "약성론(藥性論)",
+    "author": "견권(甄權)",
+    "year": "627년",
+    "topic": "성미(性味)와 귀경(歸經)",
+    "description": "기의 순환을 촉진해 통증을 완화하고, 신장과 비위를 따뜻하게 하여 천식·허리통증·소화장애 개선에 활용되는 약재"
+   },
+   {
+    "title": "동의수세보원(東醫壽世保元)",
+    "author": "이제마(李濟馬)",
+    "year": "1894년",
+    "topic": "사상체질의학의 창시서",
+    "description": "태음인의 체질적 약점을 보완하고 막힌 기운을 뚫어주며 안정을 찾게 하는 중요한 고가의 약재"
+   },
+   {
+    "title": "방약합편(方藥合編)",
+    "author": "황도연(黃度淵)",
+    "year": "1885년",
+    "topic": "처방과 약재를 한 책으로 엮은 서적",
+    "description": "위장을 따뜻하게 하고 기의 순환과 배출을 도와 복부 팽만·변비·소변 불리 등을 개선하며, 정신을 안정시키는 효능 지닌 약재"
+   },
+   {
+    "title": "본초정의(本草正義)",
+    "author": "장산뢰(張山雷)",
+    "year": "1932년",
+    "topic": "근대 본초학 문헌",
+    "description": "막힌 기를 풀고 상역된 기운을 아래로 내려 위장을 따뜻하게 하며, 정신 안정과 통증 완화에 도움을 주는 약재"
+   },
+   {
+    "title": "중약대사전(中藥大辭典)",
+    "author": "강소신의학원(江蘇新醫學院)",
+    "year": "1977년",
+    "topic": "가장 권위 있는 백과사전식 의약서",
+    "description": "기의 순환을 촉진해 통증과 소화장애를 완화하고, 위장을 따뜻하게 하며 천식·하체 냉증·신허 증상 개선에 활용되는 약재"
+   },
+   {
+    "title": "향약제생집성방(鄕藥濟生集成方)",
+    "author": "제생원(濟生院)",
+    "year": "1399년",
+    "topic": "우리나라 토산 약재 중심의 의학서",
+    "description": "따뜻한 성질로 막힌 기를 풀고 통증과 소화장애를 완화하며, 곽란·복통·호흡 불편 등 기울(氣鬱) 증상 치료에 활용된 약재"
+   },
+   {
+    "title": "수진방(袖珍方)",
+    "author": "이항(李恒), 주숙(周叔)",
+    "year": "1391년",
+    "topic": "휴대하기 편한 요긴한 작은 처방집",
+    "description": "수진방과 같은 경험방 계열인 진양신방에서 침향은 기를 내리고 답답함을 해소하는 핵심 약재"
+   },
+   {
+    "title": "의학입문(醫學入門)",
+    "author": "이천(李梴)",
+    "year": "1575년",
+    "topic": "초학자 위한 입문서",
+    "description": "따뜻한 성질로 기의 순환을 촉진하고 상역된 기를 내려 복통·구토·설사·기침 등 기체로 인한 증상 완화에 사용된 약재"
+   },
+   {
+    "title": "본초구진(本草求眞)",
+    "author": "황궁수(黃宮繡)",
+    "year": "1769년",
+    "topic": "전통 중의학 및 본초학 전문 서적",
+    "description": "기를 소통시켜 통증과 한증을 다스리고, 상역된 기를 내려 천식·복통·소화장애를 완화하며 정신 안정에도 도움을 주는 약재"
+   }
+  ],
+  "papers": [
+   {
+    "title": "Chemical Constituents and Pharmacological Activity of Agarwood",
+    "journal": "Molecules",
+    "year": "2018",
+    "citations": "222회",
+    "description": "침향의 화학 성분과 약리 활성을 종합적으로 분석한 국제적 대표 논문.",
+    "tag": "학술",
+    "link": "https://www.mdpi.com/1420-3049/23/2/342",
+    "titleKr": "침향의 화학 성분과 약리 활성",
+    "summaryKr": "침향은 Aquilaria 나무가 물리적 손상·미생물 침입 같은 스트레스에 반응해 만들어내는 수지(樹脂) 함침 부분이다. 건강한 나무와 화학 조성이 크게 달라, 침향에는 세스퀴테르펜과 2-(2-페닐에틸)크로몬 계열이 풍부한 반면, 본래의 Aquilaria 나무에는 플라보노이드·벤조페논·잔톤·트리테르페노이드 등이 주를 이룬다. 본 종설은 2019년까지의 문헌을 토대로 침향과 Aquilaria 식물의 화학 성분·생물학적 특성·생합성 경로를 종합 정리하며, 전통 의학과 천연 향료로서의 가치를 논의한다."
+   },
+   {
+    "title": "Natural Products in Agarwood and Aquilaria Plants",
+    "journal": "Natural Product Reports",
+    "year": "2021",
+    "citations": "210회",
+    "description": "침향과 Aquilaria 식물의 천연물, 생물학적 활성, 생합성 경로를 총정리한 논문.",
+    "tag": "학술",
+    "link": "https://pubs.rsc.org/en/content/articlelanding/2021/np/d0np00042f",
+    "titleKr": "침향과 Aquilaria 식물에 함유된 천연물",
+    "summaryKr": "침향은 Aquilaria 속(팥꽃나무과) 나무에서 얻어지는 매우 귀중한 향목으로, 전통 의학·종교 의례·문화 활동에서 폭넓게 사용되어 왔다. 본 종설은 품종 식별, 식물화학적 조성, 의약적 응용, 품질 등급 체계, 생산 기술을 다룬다. 주요 화학 성분은 세스퀴테르펜이며 정균·항균·진정·진통·항염·항천식·혈당강하·항우울 등 다양한 치료 효과를 보인다. 역사적 중요성과 현재의 수요에도 불구하고 관련 연구는 여전히 부족한 반면, 상업·제약 분야에서의 잠재력은 매우 크다고 강조한다. 본 종설은 Aquilaria 식물의 화학과 응용에 관한 최신 과학적 성과를 종합한다."
+   },
+   {
+    "title": "Aquilaria Species: Distribution, Phytochemicals, Pharmacological Uses",
+    "journal": "Molecules",
+    "year": "2021",
+    "citations": "62회",
+    "description": "Aquilaria 종의 분포, 성분, 약리효과, 등급체계를 종합 분석.",
+    "tag": "학술",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34946790/",
+    "titleKr": "Aquilaria 속의 분포·식물화학 성분·약리학적 활용",
+    "summaryKr": "Aquilaria 속(팥꽃나무과)은 아시아 열대·아열대 지역에 널리 분포하며 침향을 생성하는 대표적 수종이다. 본 종설은 Aquilaria 속의 지리적 분포와 종 다양성, 식물화학 성분, 약리학적 활용, 품질 등급 체계를 종합적으로 정리한다. 침향의 주요 성분은 세스퀴테르펜과 2-(2-페닐에틸)크로몬 계열이며, 이 밖에 플라보노이드·벤조페논·리그난 등 다양한 이차대사산물이 확인된다. 약리학적으로는 항염·항산화·항균·진정·진통·항당뇨 등 폭넓은 생물활성이 보고되었다. 또한 침향의 형성 기전과 등급 분류, 진위 감별 및 품질 관리 방법을 다루며, 지속가능한 이용과 표준화를 위한 향후 연구 방향을 제시한다."
+   },
+   {
+    "title": "침향의 신경보호 효과 종합 분석",
+    "journal": "Phytochemistry Reviews (Springer)",
+    "year": "2025",
+    "citations": "3회",
+    "description": "침향의 신경보호 특성과 알츠하이머·파킨슨병 등 신경퇴행성 질환 치료 가능성 탐구.",
+    "tag": "신경보호",
+    "link": "https://link.springer.com/article/10.1007/s11101-025-10117-6",
+    "titleKr": "신경보호제로서의 침향 — 근거 종합 및 향후 연구 방향",
+    "summaryKr": "최근 연구들은 침향이 신경퇴행성 질환(NDDs)에 동반되는 불안·우울·인지 저하 등의 증상을 완화시킬 수 있는 잠재력을 가지며 유의미한 신경보호 효과를 보인다는 점을 보여 준다. 다수의 연구에서 침향은 다양한 신호 경로를 조절하여 세포 생존율을 높이고 산화 스트레스를 낮추며 세포자멸사(아폽토시스)를 억제하는 것으로 확인되었다. 본 종설은 침향이 신경독성을 완화하고 NDDs와 연관된 동물 모델에서 불안·우울·수면장애를 관리하는 능력을 강조한다. 다만 임상 시험과 약동학 연구가 추가로 필요하며, 이러한 과제가 해결되어야 표준화되고 안전한 침향 기반 치료제 개발이 가능하다."
+   },
+   {
+    "title": "Aquilaria 종의 약리학적 활성 잠재력 분석",
+    "journal": "Tropical Journal of Natural Product Research",
+    "year": "2025",
+    "citations": "-",
+    "description": "Aquilaria 종의 약리학적 특성과 한방 제제 개발 가능성 분석.",
+    "tag": "학술",
+    "link": "https://www.researchgate.net/publication/395124490",
+    "titleKr": "한약재로서 Aquilaria의 약리학적 활성 잠재력 및 한약 제제 개발",
+    "summaryKr": "Aquilaria 속은 귀중한 침향 수지를 생산하는 열대 식물이지만, 잎(특히 A. sinensis·A. malaccensis·A. crassna)은 흔히 폐기물로 취급되어 왔다. 본 리뷰는 이 잎들의 약리학적 잠재력에 주목하여 전통 의학과 한약재 개발의 활성 성분으로서의 가능성을 부각시킨다. 세 종 모두 항산화·세포독성·항염·항균·항당뇨 등 다양한 약리 활성을 보이며, 이는 apigenin·quercetin·kaempferol 등 플라보노이드 계열의 생리활성 이차대사산물에 기인한다. 또한 나노에멀션·나노캡슐화 등 현대 약물전달 시스템 적용 가능성을 함께 다루고, 향후 생화학적 특성 규명·생체이용률 연구·임상시험·약물전달 기술 개발이 필요하다고 권고한다."
+   },
+   {
+    "title": "침향 정유의 추출 방법이 수율·성분·생물활성에 미치는 영향",
+    "journal": "Journal of Essential Oil Research",
+    "year": "2025",
+    "citations": "11회",
+    "description": "다양한 추출 방법에 따른 침향 정유의 진정, 수면유도 약리활성 비교.",
+    "tag": "진정",
+    "link": "https://doi.org/10.1080/10412905.2024.2447706",
+    "titleKr": "추출 방법이 침향 정유의 수율·성분·생물활성에 미치는 영향",
+    "summaryKr": "침향 정유(AEO)는 화학·전통의학·종교 등 다양한 영역에서 귀하게 쓰이는 약용 물질이지만 수율이 낮은 한계가 있다. 수증기증류(HD)·증기증류(SD)는 최적 추출률을 보장하지 못하고, 용매 추출(SE)은 잔류 용매 위험이 따른다. 초음파 보조 추출(UAE)은 수율을 높이나 시간이 길어지면 생리활성 성분을 손상시킬 수 있고, 마이크로파 보조 추출(MAE)은 처리 조건 조정으로 기능성 성분을 맞춤화할 수 있다. 초임계 유체 추출(SFE)은 시간 효율이 좋지만 비용이 크며, 효소 전처리는 효과적이나 경제성이 낮다. HD·UAE·MAE를 병행 최적화하면 생산 시간·비용을 줄이며 수율을 높일 수 있다. 본 논문은 7가지 추출법이 AEO의 수율·화학 조성·생물학적 기능성에 미치는 영향을 종합 리뷰한다."
+   },
+   {
+    "title": "침향 성분의 약리학적 개요 및 독성",
+    "journal": "EDUCATUM Journal of Science, Mathematics and Technology",
+    "year": "2021",
+    "citations": "17회",
+    "description": "침향의 약리 특성과 안전성 프로파일을 종합 정리.",
+    "tag": "약리",
+    "link": "https://ejournal.upsi.edu.my/index.php/EJSMT/article/view/4836",
+    "titleKr": "침향 성분의 약리학적 개요 및 독성",
+    "summaryKr": "침향은 Aquilaria 속(팥꽃나무과) 나무 줄기 내부에 형성되는 매우 귀중한 수지이다. 주요 종은 Aquilaria malaccensis·A. sinensis·A. crassna·A. subintegra 등으로, 잎·줄기·껍질·뿌리 등 다양한 부위가 우드 오일·침향차·향(incense) 같은 제품에 활용된다. 광범위한 연구를 통해 침향은 항암·항염·진통·항당뇨·항히스타민·항불안·항균·간 보호·완하 작용 및 신경 활성 개선 등 다양한 약리 효과를 보이는 것으로 확인되었다. 다만 독성에 관한 정보는 여전히 부족해 의약품 개발에 제약이 있어, 본 종설은 향후 연구에 활용될 수 있도록 알려진 약리 특성과 독성 정보를 정리한다."
+   },
+   {
+    "title": "침향의 식물화학, 약리 활성 및 분석법 개요",
+    "journal": "Traditional Medicine",
+    "year": "2022",
+    "citations": "18회",
+    "description": "침향의 전통적 사용법, 유도방법, 성분, 약리활성을 종합 분석.",
+    "tag": "약리",
+    "link": "https://www.traditionalmedicines.org/full-text/an-overview-of-agarwood-phytochemical-constituents-pharmacological-activities-and-analyses",
+    "titleKr": "침향의 식물화학 성분·약리 활성·분석법 개요",
+    "summaryKr": "침향은 Aquilaria·Daphne·Gonystylus·Gyrinops·Wikstroemia 등 여러 속(屬) 식물에서 얻어지는 수지가 함침된 심재(心材)로, 전통적으로 향수·향(incense stick)·의약품 제조에 사용되어 왔다. 자연 형성, 전통적 유도, 비전통적 유도 등 다양한 방식으로 만들어진다. 주요 성분군은 세스퀴테르펜, 2-(2-phenylethyl)-4H-chromen-4-one(PEC) 유도체, 방향족 화합물이며 항염·세포독성·신경보호·항당뇨·항균 등 다양한 약리 작용을 나타낸다. 본 종설은 전통적 용도, 생산 방법, 화학 성분, 잠재적 생물학적 활성, 분석 기법을 정리하여 침향 기반 치료제 개발의 과학적 토대를 제공한다."
+   },
+   {
+    "title": "Aquilaria crassna 추출물의 면역조절 및 생물학적 효과 평가",
+    "journal": "Herbal Formula Science (대한한의학방제학회지)",
+    "year": "2022",
+    "citations": "3회",
+    "description": "침향 추출물이 면역 세포를 활성화시켜 면역 기능을 강화하는 효과를 확인.",
+    "tag": "면역",
+    "link": "https://www.koreascience.kr/article/JAKO202206840762342.page",
+    "titleKr": "Aquilaria crassna 추출물의 면역조절 및 생물학적 효과 평가",
+    "summaryKr": "TLC 분석 결과 ACM(메탄올 추출물)과 ACM/E(에틸아세테이트 분획)는 유사한 성분 패턴을 보였고 대부분의 성분이 ACM/E로 이행되었다. ACM과 ACM/E 분획 처리 시 LPS로 자극된 대식세포에서 NO(일산화질소) 생성이 유의하게 감소하여 항염 효과가 확인되었다. 또한 α-glucosidase·PTP1B·tyrosinase·xanthine oxidase·췌장 lipase 등에 대한 억제 활성 분석에서도 ACM·ACM/E가 다른 분획에 비해 우수한 억제 효과를 나타냈다. 이러한 결과는 Aquilaria crassna와 그 구성 성분이 면역 조절 작용의 예방·치료에 유용할 수 있음을 시사한다."
+   },
+   {
+    "title": "GC-MS를 이용한 다양한 침향의 화학 성분 분석",
+    "journal": "대한본초학회지",
+    "year": "2011",
+    "citations": "4회",
+    "description": "산지별 침향의 화학 성분 차이를 GC-MS로 정밀 분석.",
+    "tag": "성분분석",
+    "link": "https://koreascience.kr/article/JAKO201122238508185.page",
+    "titleKr": "GC-MS를 이용한 다양한 침향의 화학 성분 분석",
+    "summaryKr": "산지가 다른 침향 4종 — 베트남 침향 2종, 인도네시아 침향, 미얀마 침향 — 을 GC-MS로 비교 분석한 연구이다. 분석 결과 β-selinene이 4종 모든 시료에서 공통적으로 검출되었으며, 특히 베트남산 시료 2개에서 각각 약 6.861%와 7.497%의 함량이 확인되어 산지에 따라 주요 성분 함량 차이가 뚜렷이 나타났다. 산지별 침향의 화학 성분 차이를 정밀하게 비교한 국내 연구로, 침향의 품질 평가와 진위 감별의 화학적 근거를 제공한다."
+   },
+   {
+    "title": "오향(五香)의 항진균 및 살충 활성",
+    "journal": "대한목재보존학회지",
+    "year": "2001",
+    "citations": "15회",
+    "description": "침향을 포함한 오향의 강력한 항진균 및 살충 활성을 과학적으로 검증.",
+    "tag": "항균",
+    "titleKr": "오향(五香) 성분의 살균 및 살충 효과",
+    "summaryKr": "전통적으로 오향(五香)으로 사용된 다섯 식물 — 정향·유향·곽향·청목향·침향(Aquilaria agallocha) — 의 에탄올·휘발성 추출물에 대한 항균력과 살충력을 평가한 연구이다. 정향은 곰팡이 4종 균주에 대해 강한 항균력을 보이고 흰개미에 대해 48시간 이내 100% 사충력을 나타냈으며, 유향의 휘발성 추출물도 강한 항균 효과를 보였다. GC-MS 분석에서 정향의 약 92%를 차지하는 eugenol이 주된 항균 물질로 확인되었다. 침향을 비롯한 나머지 향재들도 측정 가능한 활성을 보여 오향의 전통적 효용이 과학적으로 뒷받침되었다.",
+    "link": "https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=NPAP08054470&dbt=NPAP"
+   },
+   {
+    "title": "비특이성 면역을 강화하는 한약재의 문헌적 고찰",
+    "journal": "조선대학교 석사논문",
+    "year": "2006",
+    "citations": "-",
+    "description": "침향이 비특이적 면역 반응을 강화하는 대표적 한약재임을 문헌적으로 고찰.",
+    "tag": "면역",
+    "titleKr": "비특이성 면역을 강화하는 한약재의 문헌적 고찰",
+    "summaryKr": "본 논문은 면역의 정의, 특이성·비특이성 면역 반응 및 면역 보조 물질에 대한 정리 후, 한약재와 면역의 관계(면역 촉진 및 면역 조절)를 검토하고, 비특이성 면역을 강화하는 한약재를 보기약(補氣藥)·보혈약(補血藥)·보음약(補陰藥)·보양약(補陽藥)으로 분류하여 정리한 문헌적 고찰이다. 또한 사상체질별로 비특이성 면역을 강화시키는 데 적합한 한약재 분류도 함께 제시한다. 침향은 비특이성 면역을 강화하는 대표적 보양약 계열로 분류되어 본 연구에서 다뤄진다.",
+    "link": "https://oak.chosun.ac.kr/handle/2020.oak/2065"
+   },
+   {
+    "title": "아디포넥틴 분비 촉진 메커니즘",
+    "journal": "서울대학교 학위논문",
+    "year": "2019",
+    "citations": "-",
+    "description": "침향 유래 phenylethylchromone이 아디포넥틴 분비를 촉진하여 대사증후군 개선 가능성 제시.",
+    "tag": "대사",
+    "titleKr": "침향 유래 페닐에틸크로몬의 아디포넥틴 분비 촉진 메커니즘",
+    "summaryKr": "침향(Aquilaria malaccensis 유래)에서 분리한 2-(2-phenylethyl)chromone(PEC) 유도체들이 인간 골수 중간엽 줄기세포의 지방세포 분화 과정에서 아디포넥틴 분비를 촉진하는 활성을 평가한 연구이다. 새 화합물 5,6-dihydroxy-2-(2-phenylethyl)chromone을 포함한 페닐에틸크로몬 유도체들이 동정되었으며, 가장 강력한 분비 촉진 활성을 보인 6-methoxy-2-(2-phenylethyl)chromone과 7-methoxy-2-(2-phenylethyl)chromone은 PPARγ 부분 작용제(partial agonist)로 작용함이 확인되었다. 침향 유래 PEC의 대사증후군 개선 가능성을 분자 수준에서 제시한다.",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/30672698/"
+   },
+   {
+    "title": "한방신경정신과 영역의 수면장애 관련 연구현황",
+    "journal": "동의신경정신과학회지",
+    "year": "2012",
+    "citations": "-",
+    "description": "침향이 수면장애 치료에 사용되는 한방 약재로 활용됨을 임상 연구에서 확인.",
+    "tag": "진정",
+    "titleKr": "한방신경정신과 영역의 수면장애 관련 연구 현황",
+    "summaryKr": "동의신경정신과학회지(1990–2012)에 게재된 수면장애 관련 연구 현황을 체계적으로 분석한 문헌 고찰이다. 1999 년부터 2012 년 사이 41 편의 논문이 확인되었으며, 문헌 연구 9편·증례 보고 13편·임상자료 분석 13편·실험 연구 4편·임상시험 2편으로 구성되었다. 대부분 불면증에 집중되었고 사암침법·한약·약침·이침 등 다양한 한방 치료법이 사용되었으며 처방으로는 귀비탕·온담탕 등이 활용되었다. 근거중심의학 관점에서 연구 근거 수준은 전반적으로 약했고, 향후 임상시험·실험 연구 확대와 다양한 수면질환으로의 연구 범위 확장이 필요하다고 결론지었다.",
+    "link": "https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=JAKO201205061577583"
+   },
+   {
+    "title": "Comprehensive Analysis: Botany, Ethnomedicinal",
+    "journal": "Natural Products Journal",
+    "year": "2026",
+    "citations": "-",
+    "description": "말레이시아 Aquilaria 종의 식물학, 전통 의약 사용법, 약리 효과를 종합 분석.",
+    "tag": "학술",
+    "titleKr": "말레이시아 Aquilaria의 식물학·민족의학적 활용·약리 효과 종합 분석",
+    "summaryKr": "Aquilaria 속은 인도-말레시아(Indomalesia) 지역 열대우림에 폭넓게 분포하며 전 세계적으로 약 20 종이 알려져 있다. 그중 말레이시아 자생종은 Aquilaria beccariana, A. hirta, A. malaccensis, A. microcarpa, A. rostrata 5종이다. 본 리뷰는 말레이시아에서 발견되는 Aquilaria 종을 대상으로 식물학적 특징·전통적 사용·약리학적 효과를 정리한다. 이들 종의 식물화학적·약리학적 평가 결과 항당뇨·항균·항암 활성 등 유익한 효과에 기여하는 다양한 생리활성 화합물이 확인되었다.",
+    "link": "https://www.eurekaselect.com/article/146454"
+   },
+   {
+    "title": "경옥고 가미방에 침향 첨가 시 항산화·면역력 활성 영향",
+    "journal": "학술지",
+    "year": "2016",
+    "citations": "-",
+    "description": "경옥고에 침향을 첨가한 가미방이 항산화와 면역력 활성을 유의미하게 향상.",
+    "tag": "면역",
+    "titleKr": "경옥고 가미방에 침향 첨가 시 항산화·면역력 활성 영향"
+   },
+   {
+    "title": "고지방사료 비만 당뇨 마우스에서 침향 첨가 녹차의 생리활성",
+    "journal": "학위논문",
+    "year": "2017",
+    "citations": "-",
+    "description": "침향을 첨가한 녹차 추출물이 비만과 당뇨 합병증 개선에 효과적임을 동물실험으로 입증.",
+    "tag": "대사",
+    "titleKr": "고지방사료 비만·당뇨 마우스에서 침향 첨가 녹차의 생리활성"
+   },
+   {
+    "title": "침향 한의학적 활용과 웰니스 산업 연계 방안",
+    "journal": "한국웰니스학회지",
+    "year": "2026",
+    "citations": "-",
+    "description": "침향의 전통 한의학적 가치를 현대 웰니스 산업과 연계하는 방안 제시.",
+    "tag": "웰니스",
+    "titleKr": "침향의 한의학적 활용과 웰니스 산업 연계 방안"
+   }
+  ],
+  "cta": {
+   "title": "침향의 세계가 궁금하시다면",
+   "buttonProducts": "제품 보기",
+   "buttonProductsHref": "/products",
+   "buttonBrand": "브랜드 스토리",
+   "buttonBrandHref": "/brand-story"
+  },
+  "mediaTab": {
+   "tag": "In the Press · 언론 보도",
+   "title": "언론에 실린 침향",
+   "subtitle": "주요 언론이 보도한 대라천 '참'침향의 기록입니다.",
+   "items": [
+    {
+     "outlet": "이로운넷",
+     "date": "2026.05.21",
+     "title": "조엘라이프, NS홈쇼핑 첫 방송서 '대라천 참침향' 오일캡슐 매진",
+     "summary": "NS홈쇼핑 첫 방송에서 오일 캡슐이 매진됐다는 소식과 베트남 5개 산지 직영 농장 기반을 함께 다뤘습니다.",
+     "link": "https://www.eroun.net/news/articleView.html?idxno=81341"
+    },
+    {
+     "outlet": "잡포스트",
+     "date": "2026.05.20",
+     "title": "조엘라이프, '대라천 참침향' NS홈쇼핑 첫 선",
+     "summary": "셀프 메디케이션 문화가 넓어지는 흐름 속에서 전통 원료 침향을 캡슐로 만든 제품의 NS홈쇼핑 첫 방송을 소개했습니다.",
+     "link": "https://www.job-post.co.kr/news/articleView.html?idxno=216383"
+    },
+    {
+     "outlet": "뉴스1",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, 프리미엄 침향 브랜드 '대라천침향오일' 단독 론칭",
+     "summary": "NS홈쇼핑이 100% 베트남산 원료의 프리미엄 침향 브랜드를 단독 론칭한다는 유통 소식입니다.",
+     "link": "https://www.news1.kr/industry/distribution/6170924"
+    },
+    {
+     "outlet": "글로벌이코노믹",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, '대라천침향오일'…침향 오일 캡슐형태",
+     "summary": "20년 이상 자란 베트남산 침향목 원료를 캡슐형으로 만든 제품의 TV홈쇼핑 첫 론칭을 소개했습니다.",
+     "link": "https://www.g-enews.com/article/Distribution/2026/05/202605190842038689a96f092d0c_1"
+    },
+    {
+     "outlet": "이넷뉴스",
+     "date": "2026.05.19",
+     "title": "조엘라이프 '베트남산 침향 오일 캡슐', NS홈쇼핑서 만나볼 수 있어",
+     "summary": "문헌과 식약처 자료에 근거한 베트남산 침향만 사용한다는 원료 기준과 방송 일정을 전했습니다.",
+     "link": "https://www.enetnews.co.kr/news/articleView.html?idxno=50119"
+    },
+    {
+     "outlet": "현대경제신문",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑 '대라천침향오일' TV홈쇼핑 최초 론칭 방송",
+     "summary": "NS홈쇼핑이 5월 20일 저녁 '대라천침향오일'의 TV홈쇼핑 첫 론칭 방송을 한다는 소식을 전했습니다.",
+     "link": "http://www.finomy.com/news/articleView.html?idxno=254596"
+    },
+    {
+     "outlet": "SWTV",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, 20일 TV홈쇼핑 최초 '대라천침향오일' 단독 론칭",
+     "summary": "베트남산 20년 이상 침향목에서 추출한 침향 오일을 캡슐에 담은 제품의 단독 론칭을 소개했습니다.",
+     "link": "https://swtvnews.com/news/newsview.php?ncode=1065590872120628"
+    },
+    {
+     "outlet": "핀포인트뉴스",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, 프리미엄 침향 브랜드 '대라천침향오일' 단독 론칭",
+     "summary": "조선왕조실록과 본초강목에 남은 침향의 기록과 함께 TV홈쇼핑 첫 론칭 방송을 다뤘습니다.",
+     "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=453787"
+    },
+    {
+     "outlet": "HBN뉴스",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, '대라천침향오일' 20일 방송",
+     "summary": "중장년층의 침향 관심을 배경으로 '대라천침향오일'의 론칭 방송 일정을 전했습니다.",
+     "link": "https://hbnpress.com/news/view/1065588664419049"
+    },
+    {
+     "outlet": "전자신문",
+     "date": "2026.05.19",
+     "title": "NS홈쇼핑, '대라천침향오일' TV홈쇼핑 최초 론칭",
+     "summary": "아퀼라리아 아갈로차 록스버그 품종 원료와 3병·90캡슐 구성을 중심으로 TV홈쇼핑 첫 론칭을 보도했습니다.",
+     "link": "https://www.etnews.com/20260519000251"
+    },
+    {
+     "outlet": "건강다이제스트",
+     "date": "2026.05.18",
+     "title": "조엘라이프, '대라천 참침향 오일 캡슐' NS홈쇼핑서 공개",
+     "summary": "침향오일 원액에 적송오일·오메가3·비타민E를 배합해 1회 3mg을 담은 캡슐이라는 제품 구성을 소개했습니다.",
+     "link": "https://www.ikunkang.com/news/articleView.html?idxno=50899"
+    },
+    {
+     "outlet": "서울신문",
+     "date": "2026.05.17",
+     "title": "조엘라이프, 원산지·학명 기준 '대라천 참 침향 오일 캡슐' 출시",
+     "summary": "원산지와 학명을 기준으로 원료를 선별했다는 점을 중심으로 신제품 출시를 다뤘습니다.",
+     "link": "https://www.seoul.co.kr/news/economy/2026/05/15/20260515500036"
+    },
+    {
+     "outlet": "한국경제",
+     "date": "2026.05.16",
+     "title": "조엘라이프, 20일 NS홈쇼핑서 베트남산 아갈로차 침향 오일 캡슐 공개",
+     "summary": "베트남산 아갈로차 침향을 원료로 한 오일 캡슐을 5월 20일 NS홈쇼핑에서 처음 선보인다는 내용입니다.",
+     "link": "https://www.hankyung.com/article/202605158245O"
+    },
+    {
+     "outlet": "조선비즈",
+     "date": "2026.05.15",
+     "title": "조엘라이프, NS홈쇼핑서 베트남산 침향 오일 캡슐 선보여",
+     "summary": "조엘라이프가 NS홈쇼핑 방송을 통해 베트남산 아퀼라리아 아갈로차 원료의 침향 오일 캡슐을 선보인다는 내용입니다.",
+     "link": "https://biz.chosun.com/industry/business_info/2026/05/15/YQIW253YM5CJBJYC56EKSOCIEQ/"
+    },
+    {
+     "outlet": "K스피릿",
+     "date": "2026.05.14",
+     "title": "조엘라이프, NS홈쇼핑서 식용 '침향 캡슐' 선보인다",
+     "summary": "베트남에서 25년 이상 재배·연구한 침향을 캡슐로 만든 제품과 5월 20일 방송 일정을 전했습니다.",
+     "link": "http://www.ikoreanspirit.com/news/articleView.html?idxno=85287"
+    }
+   ]
+  },
+  "testimonialsTab": {
+   "tag": "Testimonials · 후기",
+   "title": "고객이 남긴 침향",
+   "subtitle": "대라천 침향을 경험한 고객들의 진솔한 이야기.\n세월이 빚어낸 향이 일상에 남긴 흔적입니다.",
+   "items": [
+    {
+     "name": "김*선",
+     "role": "60대 · 직장인",
+     "rating": 5,
+     "body": "매일 아침 한 알씩 꾸준히 복용했더니 기력이 확연히 좋아졌습니다.\n특히 환절기에도 컨디션이 안정적으로 유지되어 놀라웠어요.",
+     "product": "대라천 참침향환"
+    },
+    {
+     "name": "박*호",
+     "role": "50대 · 자영업",
+     "rating": 5,
+     "body": "잠을 제대로 이루지 못해 고민이 많았는데, 침향을 꾸준히 복용하면서 숙면에 도움을 받고 있습니다.\n자연의 힘을 느낍니다.",
+     "product": "대라천 침향 오일"
+    },
+    {
+     "name": "이*영",
+     "role": "70대 · 주부",
+     "rating": 5,
+     "body": "손자가 선물해 준 침향환을 어머님께 드렸더니 매우 좋아하셨습니다.\n어르신 선물로 이만한 게 없다고 생각합니다.",
+     "product": "대라천 참침향환 프리미엄"
+    },
+    {
+     "name": "정*현",
+     "role": "40대 · 직장인",
+     "rating": 4,
+     "body": "학명(Aquilaria agallocha Roxburgh)을 직접 확인하고 구매했습니다.\n진짜 침향의 그윽한 향과 품질에 만족하고 있어요.",
+     "product": "대라천 침향 오일"
+    },
+    {
+     "name": "foxtory",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 진품 침향 캡슐, 베트남 식약처 인증.",
+     "product": "대라천 침향 캡슐",
+     "link": "https://blog.naver.com/foxtory/223557653133"
+    },
+    {
+     "name": "ejin414",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "베트남 침향수, 침향환, 대라천 침향 — 효능 개인적인 후기.",
+     "product": "대라천 침향수 · 침향환",
+     "link": "https://blog.naver.com/ejin414/223491952476"
+    },
+    {
+     "name": "sunnny82",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 침향캡슐, 진품 침향.",
+     "product": "대라천 침향 캡슐",
+     "link": "https://blog.naver.com/sunnny82/223556415229"
+    },
+    {
+     "name": "vn-hanoi",
+     "role": "티스토리",
+     "rating": 5,
+     "body": "베트남 침향이 비싼 이유.",
+     "link": "https://vn-hanoi.tistory.com/9"
+    },
+    {
+     "name": "rhudwlssla70",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 진품 침향 캡슐.",
+     "product": "대라천 침향 캡슐",
+     "link": "https://blog.naver.com/rhudwlssla70/223558682727"
+    },
+    {
+     "name": "roorim",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 침향캡슐 21일 차 — 진품 침향 학명 인증 제품.",
+     "product": "대라천 침향 캡슐",
+     "link": "https://blog.naver.com/roorim/223557707822"
+    },
+    {
+     "name": "gowldud2",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 진품 침향 캡슐 — 베트남 유일한 침향 학명 인증.",
+     "product": "대라천 침향 캡슐",
+     "link": "https://blog.naver.com/gowldud2/223547606692"
+    },
+    {
+     "name": "npihpmwckd",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 침향.",
+     "link": "https://blog.naver.com/npihpmwckd/223845969069"
+    },
+    {
+     "name": "picolee2",
+     "role": "네이버 블로그",
+     "rating": 5,
+     "body": "대라천 침향, 피로한 몸 관리해요~",
+     "link": "https://blog.naver.com/picolee2/223548920577"
+    }
+   ]
+  },
+  "registrySection": {
+   "title": "대한민국약전외한약(생약)규격집",
+   "subtitle": "공식 등재",
+   "rows": [
+    {
+     "label": "정식명",
+     "value": "침수향(沈水香), AQUILARIAE LIGNUM"
+    },
+    {
+     "label": "학명",
+     "value": "아퀼라리아 아갈로차 록스버그, Aquilaria agallocha Roxburgh"
+    },
+    {
+     "label": "과명",
+     "value": "팥꽃나무과, Thymelaeaceae"
+    },
+    {
+     "label": "정의",
+     "value": "이 약은 침향나무의 수지가 침착된 수간목이다"
+    },
+    {
+     "label": "성상",
+     "value": "흑갈색을 띠며 수지를 함유하고 많은 평행 섬유질로 되어 있다"
+    },
+    {
+     "label": "기준",
+     "value": "건조감량 8.0% 이하, 회분 2.0% 이하, 묽은에탄올엑스 18.0% 이상"
+    },
+    {
+     "label": "특징",
+     "value": "흑갈색을 띠고 맛은 달고 쓰며 물에 가라앉아야 한다"
+    }
+   ]
+  },
+  "dosageSection": {
+   "tag": "Dosage · 적정 복용량",
+   "title": "침향의 하루 적정 복용량",
+   "items": [
+    {
+     "num": "01",
+     "title": "한국한의학연구원 한약자원연구센터",
+     "body": "용법용량: 1~1.5g을 쓰는데 먼저 다른 약을 달이고 난 다음에 넣는다. 또 갈아서 즙을 내어 먹기도 하며, 알약이나 가루약에 넣어 복용한다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1778272814505-50756fa1678763d658b3.png"
+    },
+    {
+     "num": "02",
+     "title": "100% 침향 오일은 하루 2~3mg이 적정",
+     "body": "향은 자주 맡아도 좋지만 복용하는 침향은 권장량을 지키는 게 효과적이다. 하루 복용량 분말 1~2g을 증류법으로 오일을 추출하면 약 2~3mg이 나온다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/dosage-02-v2-1778339070641.png"
+    },
+    {
+     "num": "03",
+     "title": "침향 오일 함량이 높다고 좋은 건 아니다",
+     "body": "복용하는 침향 오일은 단순히 함량이 높다고 좋은 것이 아니다. 오히려 저가 오일이거나 복합 오일일 가능성이 크다. 적정 함량이 가장 효과적이다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/dosage-03.png"
+    }
+   ]
+  },
+  "authenticityTab": {
+   "subtitle": "가짜 침향, 당신의 건강을 위협할 수 있습니다. 이 세 가지로 반드시 확인하세요.",
+   "intro": "한국에도 많은 침향 제품들이 소개됐지만, 중요한 건 오리지널에 대한 정의입니다. 가짜가 아닌 진짜를 찾아야 하는데 이에 대한 기준이 모호한 것이 현실입니다. 진짜 침향은 크게 세 가지 방법, 즉 학명・품종, 산지, 증빙서류로 확인할 수 있습니다.",
+   "solutionCta": {
+    "title": "조엘라이프는 *학명 · 산지 · 증빙문서*를 기준으로\n고객이 직접 확인할 수 있는 침향을 제안합니다.",
+    "pillars": [
+     {
+      "label": "학명",
+      "text": "아퀼라리아 아갈로차 - 식약처 고시"
+     },
+     {
+      "label": "산지",
+      "text": "베트남 5개 직영 - 200헥타르 400만 그루"
+     },
+     {
+      "label": "문서",
+      "text": "원산지 · CITES · 유전자 · 정식 수출입 외"
+     }
+    ],
+    "buttons": []
+   },
+   "check01Title": "학명・품종을 따져봐야 합니다.",
+   "check01Body": "대한민국 정부의 공식문서에 동일하게 등록된 침향은 *아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)*입니다.",
+   "check01Sources": [
+    {
+     "label": "식약처 고시 '대한민국약전외한약(생약)규격집'",
+     "value": "침향의 학명은 아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)로 등록되어 있습니다."
+    },
+    {
+     "label": "식약처 고시 '식품공전'",
+     "value": "식용 가능한 침향은  ① 아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh) ② 아퀼라리아 말라센시스 람(Aquilaria malaccensis Lam)입니다."
+    },
+    {
+     "label": "식약처 발간 '한약재 관능검사 해설서'",
+     "value": "침향나무를 아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)로 정의하고 있습니다."
+    },
+    {
+     "label": "식약처 발간 '원색 한약재감별도감'",
+     "value": "침향나무는 아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)의 수지가 침착된 수간목으로 기록하고 있습니다."
+    },
+    {
+     "label": "'한국한의학연구원 한약자원연구센터'",
+     "value": "상록교목인 침향나무를 아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)로 기록하고 있습니다."
+    }
+   ],
+   "check01Summary": {
+    "line1": "침향나무의 학명・품종이 정확하게 **아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)**인지 반드시 확인하시기 바랍니다.",
+    "line2": "제약 등급 원료 및 식용이 가능하고 침향과 관련된 대한민국의 모든 공식 문서에 정식 등록된 침향입니다."
+   },
+   "check02Title": "원산지를 따져봐야 합니다.",
+   "check02Body": "고문헌들이 역사에서 기록한 침향의 주요 산지는 베트남입니다. 현재도 베트남산은 높은 품질을 인정받고 있습니다.",
+   "check02QuoteSource": "교주이물지(交州異物志) · 남방초목상(南方草木狀) · 이십오사(二十五史) · 향승(香乘)",
+   "check02QuoteBody": "침향을 한문으로 처음 기록한 문서로 알려진 교주이물지(交州異物志)에는 교주(交州)에 밀향수(蜜香樹)라는 나무가 있고, 그 줄기 속과 마디에 단단하고 색이 검으며 물에 가라앉는 것을 침향이라 한다고 기록돼 있습니다.\n\n이후 남주이물지(南州異物志), 남방초목상(南方草木狀), 남월지(南越志) 등 여러 문헌도 침향의 주요 산지로 베트남 지역을 언급하고 있고, 304년에 편찬된 남방초목상에서도 침향의 다른 이름은 밀향수이며 산지는 교지(交趾)라고 명시되어 있습니다. \n\n위의 문헌들에서 언급된 교주, 교지는 지금의 베트남이며, 밀향수는 주로 베트남 북부에서 자생하고 있습니다.\n\n중국에서 정사(正史)로 인정받는 역사서 이십오사(二十五史)와 당나라부터 청나라까지의 침향 수입 기록 문서들을 살펴보면, 주요 산지로 임읍(林邑), 교지(交趾), 안남(安南), 점성(占城) 등의 지역이 반복적으로 등장하는데, 이 지명들 또한 모두 현재의 베트남 지역에 해당합니다.\n\n청나라 시대에는 태국으로부터도 침향을 수입한 기록이 있지만 극소량에 불과했고 캄보디아에서는 침향을 수입한 기록은 없지만 품질은 우수하다는 기록이 있습니다. 이와는 달리 인도네시아나 말레이시아산은 비린내가 나고 자극적이란 이유로 품질이 저급한 것으로 취급했고, 거래도 거의 없었다고 기록되어 있습니다.",
+   "check02EraIntro": "역사적 기록에서는 *'베트남'*을 침향의 주요 산지로 여기고 있습니다. 수천 년 동안 이어진 문헌들이 그 가치를 증명하고 있습니다.",
+   "check02Eras": [
+    {
+     "era": "진나라 시대",
+     "body": "南方草木狀(남방초목상): 침향의 산지는 교지(交趾)라고 했습니다. "
+    },
+    {
+     "era": "남북조 시대",
+     "body": "양서(梁書), 남사(南史), 신당서(新唐書): 침향의 산지는 임읍(林邑), 환주일남군(驩州日南郡)이라고 기록돼 있습니다. "
+    },
+    {
+     "era": "당나라 시대",
+     "body": "남월지(南越志), 당본초(唐本草): 침향의 산지를 교주(交州)라고 기록하고 있습니다."
+    },
+    {
+     "era": "송나라 시대",
+     "body": "송사(宋史), 송회요(宋會要), 본초도경(本草圖經): 침향의 산지를 점성(占城), 교주(交州)로 기록하고 있습니다."
+    },
+    {
+     "era": "원나라 시대",
+     "body": "원사(元史): 안남(安南)에 대해 침향을 조공하도록 했다는 기록이 있습니다."
+    },
+    {
+     "era": "명나라 시대",
+     "body": "대명회전(大明會典), 향승(香乘): 침향의 산지를 진랍(眞臘), 점성(占城)으로 기록하고 있습니다. "
+    },
+    {
+     "era": "청나라 시대",
+     "body": "조선의 기록: 안남(安南), 월남(越南)  베트남이 침향 생산과 무역을 주도했으며 베트남산이 '정품'으로 인정받았다는 내용까지 확인됩니다."
+    }
+   ],
+   "check02EraOutro": "시대를 거슬러 올라가 중국 역사서에 기록된 주요 침향 산지인 교지(交趾), 임읍(林邑), 환주일남군(驩州日南郡), 교주(交州), 점성(占城), 안남(安南), 월남(越南) 등을 살펴보면, 이들 모두가 *현재의 베트남 지역*에 해당합니다. 즉, 오랜 역사 속에서도 침향의 중심 산지는 일관되게 *지금의 베트남 일대*로 기록되어 온 것입니다.\n\n이처럼 시대와 국가를 초월한 여러 문헌에서 공통적으로 *베트남 지역이 주요 침향 산지*로 등장하는 만큼, 오늘날에도 베트남산 침향은 높은 가치와 품질을 인정받고 있습니다.",
+   "check03Title": "증명할 수 있는 문서들을 따져봐야 합니다.",
+   "check03Body": "진짜 침향이라면 원산지부터 유전자 검사, CITES 인증 등 해당 침향이 진짜임을 증명할 수 있는 문서들을 갖추고 있어야 합니다.",
+   "check03Docs": [
+    {
+     "doc": "원산지 증명서",
+     "desc": "원산지가 100% 베트남산임을 증명할 수 있는 문서",
+     "highlight": true
+    },
+    {
+     "doc": "CITES 인증서",
+     "desc": "국제거래협약에 따라 정식으로 수입 통관된 안전한 침향임을 증명",
+     "highlight": true
+    },
+    {
+     "doc": "정식 수입 증빙 서류",
+     "desc": "정상적인 통관·검역·수입을 확인할 수 있는 문서",
+     "highlight": true
+    },
+    {
+     "doc": "유기농 인증서",
+     "desc": "Organic 인증서로 식용 가능한지 확인할 수 있는 문서",
+     "highlight": true
+    },
+    {
+     "doc": "유전자 검사",
+     "desc": "DNA 분석 통해 100% Agallocha 종임을 공식적으로 증명",
+     "highlight": false
+    },
+    {
+     "doc": "성분검사서",
+     "desc": "침향의 안전성과 품질을 인증하기 위해 성분 종류와 함량분석",
+     "highlight": false
+    },
+    {
+     "doc": "FDA",
+     "desc": "미국 FDA 식품시설 등록(Food Facility Registration) 완료",
+     "highlight": false
+    },
+    {
+     "doc": "HACCP, GMP",
+     "desc": "식품안전관리인증, 우수 제조 및 품질관리 기준 확인",
+     "highlight": false
+    }
+   ]
+  },
+  "tabHeroes": {
+   "tab1": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1779027718283-158de8869216ea2a1496.webp",
+   "tab2": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/about-agarwood/dosage-01-kiom-v3-1778302317992.png",
+   "tab3": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1778272816338-efd399c54655f72c1caa.webp",
+   "tab4": "",
+   "tab5": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777362424072-7f111b4423198d384f06.png",
+   "tabScriptures": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/about-agarwood-tab-scriptures-hero-1779068920387.png"
+  },
+  "officialSourcesSection": {
+   "title": "대한민국 공식 기준 - 침향 학명・품종은 아갈로차",
+   "subtitle": "대한민국 공식 문서 4군데서 동일하게 Aquilaria agallocha Roxburgh를 침향나무로 등록, 규정하고 있습니다.",
+   "sources": [
+    {
+     "num": "01",
+     "name": "대한민국약전외한약(생약)규격집",
+     "authority": "식품의약품안전처 고시",
+     "finding": "379페이지 - 침향 학명・품종: Aquilaria agallocha Roxburgh (팥꽃나무과)",
+     "detail": "침향(沈香)은 팥꽃나무과(Thymelaeaceae) Aquilaria agallocha Roxburgh의 수지가 침착된 수간목(樹幹木)으로 규정. 품질 기준: 흑갈색, 달고 쓴맛, 물에 가라앉는 것을 상품으로 함. 건조감량 8.0% 이하, 회분 2.0% 이하, 묽은에탄올엑스 18.0% 이상."
+    },
+    {
+     "num": "02",
+     "name": "식품공전(食品公典)",
+     "authority": "식품의약품안전처 고시",
+     "finding": "식용 침향 원료: Aquilaria agallocha Roxburgh 등록",
+     "detail": "식용 가능한 침향으로 Aquilaria agallocha Roxburgh와 Aquilaria malaccensis Lam이 등록돼 있습니다."
+    },
+    {
+     "num": "03",
+     "name": "한약재 관능검사 해설서",
+     "authority": "식품의약품안전처 발간 (발간등록번호 11-1471057-000553-14)",
+     "finding": "708페이지 - 침향 학명・품종: Aquilaria agallocha Roxburgh로 정의",
+     "detail": "식약처 공식 발간 해설서 708페이지에서 침향의 학명・품종을 아갈로차(Agallocha)로 명확히 정의. 단, 참고사항으로 인도네시아에서는 아갈로차와 말라센시스(malaccensis)를 동일종으로 간주하고 CITES 수출 허가를 내주고 있다는 내용이 병기됨. 이는 대부분의 침향 생산 국가뿐 아니라 생산하지 않는 우리나라까지 두 품종을 별개로 구분하는데, 오직 인도네시아만 자국 수출 편의를 위해 동일종으로 간주하는 특이한 사례임.",
+     "highlight": ""
+    },
+    {
+     "num": "04",
+     "name": "원색 한약재감별도감",
+     "authority": "식품의약품안전처 발간 2009년",
+     "finding": "침향나무: Aquilaria agallocha Roxburgh(팥꽃나무과 Thymelaeaceae)의 수지가 침착된 수간목",
+     "detail": "식약처 발간 '원색 한약재감별도감'에서 침향나무는 Aquilaria agallocha Roxburgh(팥꽃나무과 Thymelaeaceae)의 수지가 침착된 수간목으로 정의하고 있음.",
+     "highlight": ""
+    },
+    {
+     "num": "05",
+     "name": "한국한의학연구원 한약자원연구센터",
+     "authority": "Korea Institute of Oriental Medicine",
+     "finding": "팥꽃나무과 침향나무를 Aquilaria agallocha Roxburgh로 기록",
+     "detail": "'한국한의학연구원 한약자원연구센터'와 '대한한의학회 표준한의학용어집 2.1'에서는 침향나무를 팥꽃나무과(瑞香科, Thymelaeaceae)에 속한 상록교목인 Aquilaria agallocha Roxburgh의 수지가 침착된 수간목으로 정의"
+    },
+    {
+     "num": "06",
+     "name": "한국민족문화대백과사전",
+     "authority": "한국학중앙연구원",
+     "finding": "침향: 약재의 형태는 수지가 많이 들어 있는 목재로서 향기가 높고 은은",
+     "detail": "성분은 정유로서 벤질아세톤, p-메톡시벤질아세톤 등이 알려져 있다. 동물실험에서는 진정작용이 인정되고 있으며 달인 물은 결핵균을 완전히 억제시키고 티푸스균·적리균에 대해서도 강력한 억제효과를 나타내고 있다."
+    }
+   ],
+   "conclusionTitle": "결론: 대한민국 기준 정품 침향 = Aquilaria agallocha Roxburgh",
+   "conclusionBody": "학명·품종: 대한민국 식약처, 한국 의학 전통, 국제 학술 기준 모두 동일하게 Aquilaria agallocha Roxburgh를 공식 침향으로 규정합니다.\n\n유전자 종식별 검사 보고서에 따르면 대라천 '참'침향은  Aquilaria agallocha Roxburgh로, 대한민국 공식 문서가 정한 바로 그 품종이며 베트남 직영농장에서만 생산합니다."
+  },
+  "sectionTag": "침향 이야기 · Agarwood Story",
+  "specialReasonsSectionTitle": "침향이 특별한 3가지 이유",
+  "scriptures": [
+   {
+    "title": "민수기 24:5-6",
+    "author": "구약성경",
+    "year": "성경:구약",
+    "topic": "여호와께서 심으신 침향목",
+    "description": "\"야곱이여 네 장막들이, 이스라엘이여 네 거처들이 어찌 그리 아름다운고, 그 벌어짐이 골짜기 같고 강가의 동산 같으며 여호와께서 심으신 침향목들 같고 물가의 백향목들 같도다.\""
+   },
+   {
+    "title": "시편 45:8",
+    "author": "구약성경",
+    "year": "성경:구약",
+    "topic": "왕의 모든 옷 향기",
+    "description": "\"왕의 모든 옷은 몰약과 침향과 육계의 향기가 있으며 상아궁에서 나오는 현악은 왕을 즐겁게 하도다\""
+   },
+   {
+    "title": "잠언 7:16-17",
+    "author": "구약성경",
+    "year": "성경:구약",
+    "topic": "침상에 뿌린 침향",
+    "description": "\"내 침상에는 요와 애굽의 무늬 있는 이불을 폈고 몰약과 침향과 계피를 뿌렸노라\""
+   },
+   {
+    "title": "아가 4:13-14",
+    "author": "구약성경",
+    "year": "성경:구약",
+    "topic": "사랑하는 연인의 향",
+    "description": "\"네게서 나는 것은 석류나무와 각종 아름다운 과수와 고벨화와 나도풀과 나도와 번홍화와 창포와 계수와 각종 유향과 몰약과 침향과 모든 귀한 향품이요\""
+   },
+   {
+    "title": "요한복음 19:39",
+    "author": "신약성경",
+    "year": "성경:신약",
+    "topic": "예수님 장사에 침향",
+    "description": "\"일찍이 예수께 밤에 찾아왔던 니고데모도 몰약과 침향 섞은 것을 백 리트라쯤 가지고 온지라\" (예수님이 돌아가신 뒤 장사 지내는 데 침향이 등장)"
+   },
+   {
+    "title": "법화경(法華經) 제19품",
+    "author": "법사공덕품(法師功德品)",
+    "year": "불교 경전",
+    "topic": "천향(天香)으로의 상징",
+    "description": "법화경을 받아 지니고 읽고 외우는 자는 지상에 머물러도 천상의 향기를 맡게 되는데, 이때 그윽한 침향의 향기가 으뜸이라고 찬양함"
+   },
+   {
+    "title": "화엄경(華嚴經)",
+    "author": "대방광불화엄경",
+    "year": "불교 경전",
+    "topic": "공덕 회향(回向)의 상징",
+    "description": "침향은 세상의 온갖 시련을 이겨내고, 진중하게 자신의 자리(중생)로 내려와 널리 이로움을 전하는 보살의 숭고한 서원과 실천을 의미"
+   },
+   {
+    "title": "약사경 (藥師經)",
+    "author": "약사유리광여래본원공덕경",
+    "year": "불교 경전",
+    "topic": "치유와 헌신의 상징",
+    "description": "침향은 번뇌와 고통에 빠진 중생을 구제하는 부처님의 치유와 헌신을 상징, 질병 치유를 돕고 번뇌를 씻어내는 '최상의 공양물'이자 '약재'"
+   },
+   {
+    "title": "대일경(大日經)",
+    "author": "불교 밀교의 핵심 경전",
+    "year": "불교 밀교 경전",
+    "topic": "자비와 공덕, 깨달음의 상징",
+    "description": "침향은 생의 번뇌를 씻어주는 부처님의 자비와 공덕이자, 수행자가 내면의 고통을 극복하고 성취하는 굳건하고 향기로운 깨달음을 상징"
+   }
+  ]
+ },
+ "home": {
+  "hero": {
+   "sectionTag": "Genuine Only · 진짜 침향만",
+   "titleKr": "조엘라이프는, 진짜 침향만 다룹니다",
+   "subtitle": "조엘라이프는 오랜 세월 자연 속에서 형성된 진정한 침향만을 고집하며, 원산지와 수령, 성분까지 철저하게 검증된 제품만을 엄선해 선보입니다. 단순한 상품을 넘어 수천 년의 역사와 전통이 담긴 침향의 본질적 가치를 전달하고자 하며, 타협 없는 품질 기준과 정직한 원칙을 바탕으로 고객에게 깊은 신뢰와 품격 있는 경험을 제공합니다.",
+   "heroBg": "https://assets.floot.app/e11132a3-2be5-48d4-9778-d3572811b06d/1663ba31-5f63-43a3-904f-5b635d42acd4.jpg",
+   "ctaPrimaryLabel": "검증 과정 보기 →",
+   "ctaPrimaryHref": "/brand-story",
+   "ctaSecondaryLabel": "제품 보기",
+   "ctaSecondaryHref": "/products"
+  },
+  "stats": [
+   {
+    "value": "바로 그 학명·품종",
+    "label": "아퀼라리아 아갈로차 록스버그"
+   },
+   {
+    "value": "100% 베트남 5개 지역",
+    "label": "200헥타르, 400만 그루"
+   },
+   {
+    "value": "유전자 검사, CITES 등",
+    "label": "12건 이상의 인증 & 특허"
+   },
+   {
+    "value": "25년 이상",
+    "label": "연구 및 생산재배"
+   }
+  ],
+  "verification": [
+   {
+    "num": "01",
+    "label": "식약처 고시 - 아퀼라리아 아갈로차 록스버그",
+    "meta": "학명・품종"
+   },
+   {
+    "num": "02",
+    "label": "100% 베트남산 - 200헥타르 400만 그루",
+    "meta": "원산지"
+   },
+   {
+    "num": "03",
+    "label": "원산지 · CITES · 유전자 · 정식 수출입 · 유기농",
+    "meta": "증빙 문서"
+   }
+  ],
+  "verifiedCards": [
+   {
+    "step": "01 · Origin",
+    "title": "학명 확인된 AAR",
+    "en": "Aquilaria agallocha Roxburgh",
+    "body": "식약처 '대한민국약전외한약(생약)규격집'에 등록된 공식 학명.\n유전자(DNA) 검증으로 종 일치 확인 후에만 가공 단계로 진입합니다."
+   },
+   {
+    "step": "02 · Process",
+    "title": "HACCP·GMP 생산",
+    "en": "Controlled Manufacturing",
+    "body": "원료 수령·분쇄·배합·충전·포장의 5단계 공정을 HACCP 및 GMP 시설에서 관리.\n공정별 기록이 Lot 단위로 유지됩니다."
+   },
+   {
+    "step": "03 · Evidence",
+    "title": "Lot별 시험성적서",
+    "en": "Per-Batch Lab Reports",
+    "body": "중금속(납·카드뮴·비소·수은)·잔류농약·유해물질 검사를 제조 Lot 단위로 실시.\n결과는 제품 패키지 QR로 언제든 열람 가능합니다."
+   }
+  ],
+  "certs": [
+   {
+    "mark": "V",
+    "name": "원산지",
+    "sub": "베트남산 증명"
+   },
+   {
+    "mark": "C",
+    "name": "CITES",
+    "sub": "멸종 위기 보호 수종"
+   },
+   {
+    "mark": "A",
+    "name": "유전자 검사",
+    "sub": "아갈로차 유전자 확인"
+   },
+   {
+    "mark": "O",
+    "name": "ORGANIC",
+    "sub": "유기농 · 식용"
+   },
+   {
+    "mark": "R",
+    "name": "특허",
+    "sub": "수지 유도제"
+   },
+   {
+    "mark": "H",
+    "name": "HACCP",
+    "sub": "식품 안전"
+   },
+   {
+    "mark": "G",
+    "name": "GMP",
+    "sub": "우수 제조"
+   },
+   {
+    "mark": "F",
+    "name": "OCOP",
+    "sub": "품질 보증"
+   },
+   {
+    "mark": "I",
+    "name": "ISO",
+    "sub": "식품안전 경영시스템"
+   },
+   {
+    "mark": "F",
+    "name": "FDA",
+    "sub": "FDA 등록"
+   },
+   {
+    "mark": "V",
+    "name": "VN 농업총국",
+    "sub": "황금브랜드"
+   },
+   {
+    "mark": "W",
+    "name": "야생동식물",
+    "sub": "식재시설 인증서"
+   }
+  ],
+  "agarwood": {
+   "tag": "Agarwood · 신들의 나무",
+   "title": "수천 년을 지나온 가장 귀한 약재이자 향",
+   "cards": [
+    {
+     "title": "동서양의 역사적 가치",
+     "kicker": "Heritage",
+     "description": "수천 년 전부터 왕실과 귀족들만이 향유할 수 있었던, 동서양을 막론하고 최고의 가치로 인정받아 온 귀한 약재이자 향입니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777366741277-d337022118823d62f3c2.png"
+    },
+    {
+     "title": "20년 이상의 긴 생육 시간",
+     "kicker": "Time",
+     "description": "20년 이상 생육된 침향나무에서 채취한 수지는 함량이 높아 약재로서 효능과 가치를 인정받습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360744463-7dead8a06a173f28fe14.png"
+    },
+    {
+     "title": "논문에서 발표하는 침향",
+     "kicker": "Research",
+     "description": "침향과 침향나무 연구는 전 세계에서 이어지고 있으며, 성분·향·생리활성을 다룬 학술 논문이 국제 학술지에 꾸준히 실리고 있습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360745635-023348b35e136a96dd57.png"
+    }
+   ]
+  },
+  "benefits": {
+   "tag": "Benefits · 연구 기반 효능",
+   "title": "침향의 가치, 여섯 가지 대표적 효능",
+   "items": [
+    {
+     "kicker": "Qi Circulation",
+     "title": "기 뚫고 원기 회복 · 자양강장",
+     "description": "몸속 기혈 순환으로 막힌 기를 뚫고 찬 기운을 몰아내 따뜻한 성질로 몸의 기운을 보강해줍니다. 또, 피로 해소와 활력 증진을 돕습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/benefits/qi-holistic-health.png"
+    },
+    {
+     "kicker": "Menstruation & Stamina",
+     "title": "냉감 · 정력 감퇴 · 복통에 탁월",
+     "description": "하복부 냉감, 월경불순, 남성 정력 감퇴, 잦은 소변 증상에 탁월한 반응을 일으키고, 이런 증상에 수반해 하복통 심한 사람에게 많이 활용됩니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360750493-65e9701d77d0ff3b1901.png"
+    },
+    {
+     "title": "신경 안정 및 숙면 유도",
+     "description": "침향의 '아가로스피롤' 성분은 천연 신경 안정제 역할을 합니다. 예민해진 신경을 이완시켜 스트레스를 완화하고 심리적 안정과 불면증 개선에 효과적입니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360751934-4a4404c9955539ae1feb.png"
+    },
+    {
+     "title": "항염 및 혈관 건강 개선",
+     "description": "침향은 항염 작용을 통해 염증 물질(사이토카인)을 억제하고, 혈전 형성을 방지하여 만성 염증 치료와 혈관 건강 증진에 도움을 줍니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360752874-8f3800e1aa590d4e9dd0.png"
+    },
+    {
+     "title": "뇌 질환 예방",
+     "description": "침향은 뇌혈류 개선 및 뇌세포 보호에 도움을 주어, 뇌졸중과 같은 혈관 질환 예방 및 퇴행성 뇌 질환 예방에 긍정적인 영향을 미칠 수 있습니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360754575-2d353c3462cbba6c4e80.png"
+    },
+    {
+     "title": "소화 기능 향상 및 복통 완화",
+     "description": "침향은 기(氣)를 잘 통하게 하고 위를 따뜻하게 하여 만성 위장 질환, 위궤양, 장염 증세를 완화해줍니다. 복통을 멈추는 데 도움을 주기도 합니다.",
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360755557-7a7f6ff6798299b59fef.png"
+    }
+   ]
+  },
+  "process": {
+   "tag": "Craftsmanship · 6단계 공정",
+   "title": "씨앗에서 완제품까지 25년이 넘는 시간",
+   "steps": [
+    "씨앗 발아 및 묘목 육성",
+    "베트남 직영 농장 식재",
+    "20년 이상 오르가닉 육성",
+    "특허 수지유도제 주입",
+    "벌목 및 원물 정밀 채취",
+    "전통 증기 증류 · 최종 검수"
+   ],
+   "durations": [
+    "6 — 12 Months",
+    "Ha Tinh 200ha",
+    "20+ Years",
+    "3 — 5 Years",
+    "Controlled Harvest",
+    "Steam Distillation · GMP"
+   ]
+  },
+  "showroomImage": {
+   "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/home/home-showroom-1778412223648.jpg",
+   "tag": "Showroom · 대라천 침향 홍보관",
+   "title": "대라천 침향 홍보관",
+   "body": "베트남 직영 농장에서 출하된 대라천 침향이 한 자리에 모이는 곳. 진품의 풍경을 직접 보여드립니다."
+  },
+  "problem": {
+   "tag": "Notice · 침향을 고르기 전에",
+   "title": "침향을 구매할 때 가장 흔한 실수는\n*\"좋다\"는 말만 듣고 고르는 것*입니다.",
+   "lead": "침향에 대한 관심과 제품이 빠르게 늘어나는 지금, '침향' 두 글자만으로는 충분하지 않습니다.\n진짜 침향은 *학명 · 산지 · 증빙 문서*로 확인할 수 있습니다.",
+   "image": {
+    "src": "",
+    "alt": ""
+   },
+   "cards": [
+    {
+     "tag": "01 · 학명",
+     "title": "정부 공식 학명을 확인할 수 있는가?",
+     "body": "제품 설명에 '침향' · '아가우드'라고만 표기된 경우가 많습니다. 식약처 고시 기준 학명까지 명시되어야 진짜를 분별할 수 있습니다.",
+     "image": {
+      "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/problem-card-01-scientific-name-1778773434314.png",
+      "alt": "오래된 식물도감 페이지 위 침향 잎과 수지 정물"
+     }
+    },
+    {
+     "tag": "02 · 산지",
+     "title": "어느 나라, 어느 농장에서 왔는가?",
+     "body": "베트남? 인도네시아? 중국? 시대를 막론하고 베트남이 고급 침향의 주요 산지로 기록되어 왔습니다. 특히 산지 이력 추적이 가능해야 합니다.",
+     "image": {
+      "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/problem-card-03-cert-1779027652752.jpg",
+      "alt": "베트남 하띤 적색 토양 위에 놓인 침향 원목 단면과 흙 한 줌"
+     }
+    },
+    {
+     "tag": "03 · 인증",
+     "title": "증빙 문서가 공개되어 있는가?",
+     "body": "원산지 증명, CITES 인증, 유전자 검사, 정식 수출입 확인, 유기농 특허 등 진짜 침향일수록 주요 증빙문서와 이력을 숨기지 않습니다.",
+     "image": {
+      "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/problem-card-02-certifications-1778773445328.png",
+      "alt": "공식 증빙 문서 겹쳐 놓은 정물 + 왁스 도장 (텍스트 없음)"
+     }
+    }
+   ],
+   "speciesTitle": "같은 '아퀼라리아(Aquilaria)'라도, 식약처 고시 기준은 다릅니다",
+   "species": [
+    {
+     "latin": "Aquilaria agallocha Roxburgh",
+     "alias": "베트남산 아갈로차 침향",
+     "pharmacopoeia": true,
+     "foodCode": true,
+     "note": "대한민국약전외한약(생약)규격집 · 식품공전 양쪽 모두 공식 등록"
+    },
+    {
+     "latin": "Aquilaria malaccensis Lam.",
+     "alias": "인도네시아산 말라센시스 침향",
+     "pharmacopoeia": false,
+     "foodCode": true,
+     "note": "대한민국약전외한약(생약)규격집 등록 침향 아님 · 식용 원료로만 허용"
+    }
+   ],
+   "speciesFoot": "",
+   "speciesDefHerb": {
+    "tag": "대한민국약전외한약(생약)규격집 등록이란?",
+    "title": "의약품·한약(생약)",
+    "body": "해당 한약재·생약이 식품의약품안전처의 공식 품질 기준에 따라 안전성과 유효성을 인정받아 *의약품 원료*로 등록되고, 법적으로 제조·유통·판매할 수 있음을 의미합니다."
+   },
+   "speciesDefFood": {
+    "tag": "식품공전 등록이란?",
+    "title": "식품·식용 원료",
+    "body": "해당 식품·원료가 식품의약품안전처의 국가 안전·품질 기준을 충족해, 합법적으로 제조·유통·판매할 수 있는 *공식 식품*으로 인정받았음을 의미합니다."
+   }
+  },
+  "solutionCta": {
+   "title": "조엘라이프는 *학명 · 인증 · 산지*를 기준으로\n고객이 직접 확인할 수 있는 침향을 제안합니다.",
+   "pillars": [
+    {
+     "label": "학명",
+     "text": "Aquilaria agallocha Roxburgh - 식약처 고시 등재"
+    },
+    {
+     "label": "인증",
+     "text": "CITES · OCOP · HACCP · GMP · FDA 외 - 12건 이상 인증· 특허"
+    },
+    {
+     "label": "산지",
+     "text": "베트남 5개 직영 200헥타르 - 400만 그루 체계적 관리"
+    }
+   ],
+   "buttons": []
+  },
+  "sectionOrder": [
+   "hero",
+   "trustStrip",
+   "problem",
+   "verified",
+   "originAuthority",
+   "certs",
+   "benefits",
+   "agarwood",
+   "process",
+   "showroom"
+  ],
+  "notice": {
+   "tag": "01 식약처 고시 - 아퀼라리아 아갈로차 록스버그",
+   "title": "침향을 고를 때,\n*이젠 학명·품종부터 확인하세요!*",
+   "body": "가짜가 많을수로 진짜가 드러납니다.\n식품의약품안전처(식약처) 고시 '대한민국약전외한약(생약)규격집', '식품공전'과 식약처 발간 '한약재 관능검사 해설서', \n'원색 한약재감별도감', 그리고 '한국한의학연구원 한약자원연구센터'에 공식 등록 및 기재된 침향은 \n*'아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)'* 입니다.",
+   "items": [
+    {
+     "num": "01",
+     "text": "식약처 고시\n대한민국약전외한약(생약)규격집"
+    },
+    {
+     "num": "02",
+     "text": "식약처 고시\n식품공전"
+    },
+    {
+     "num": "03",
+     "text": "식약처 발간\n한약재관능검사해설서"
+    },
+    {
+     "num": "04",
+     "text": "식약처 발간\n원색한약재감별도감"
+    },
+    {
+     "num": "05",
+     "text": "한국한의학연구원\n한약자원연구센터"
+    }
+   ],
+   "badges": [],
+   "ctaLabel": "",
+   "ctaHref": ""
+  },
+  "sectionMeta": {
+   "agarwood": {
+    "hidden": true
+   },
+   "process": {
+    "hidden": true
+   },
+   "certs": {
+    "topTag": "03 Certifications - 12건 이상의 공식 인증",
+    "titleQuote": "국가·전문 기관이 인정한\n*대라천 침향의 신뢰*",
+    "bodyLead": "CITES 인증, 유전자 검사, HACCP, ORGANIC, FDA, ISO 등 국제기준에 부합하는 인증은 물론,\n정부기관과 전문기관의 품종·원산지 확인 및 특허 기술까지 확보 침향의 정통성과 신뢰를 높였습니다. ",
+    "cta": {
+     "label": "다양한 인증 확인하기 ⇒",
+     "href": "https://zoellife.com/brand-story#tab-1",
+     "variant": "gold"
+    }
+   },
+   "problem": {
+    "cta": {
+     "label": "",
+     "href": "",
+     "variant": "gold"
+    }
+   },
+   "verified": {
+    "cta": {
+     "label": "",
+     "href": "",
+     "variant": "gold"
+    }
+   },
+   "originAuthority": {
+    "cta": {
+     "label": "침향 농장 둘러보기 ⇒",
+     "href": "https://zoellife.com/media",
+     "variant": "gold"
+    }
+   },
+   "showroom": {
+    "cta": {
+     "label": "브랜드 스토리 바로가기 ⇒",
+     "href": "https://zoellife.com/brand-story",
+     "variant": "gold"
+    }
+   }
+  },
+  "originAuthority": {
+   "regulation": {
+    "numTag": "01 식약처 고시 - 아퀼라리아 아갈로차 록스버그",
+    "titleLine1": "침향을 고를 때,",
+    "titleLine2": "이젠 학명·품종부터 확인하세요!",
+    "intro": "*가짜가 많을수록 진짜가 드러납니다.*",
+    "body": "식품의약품안전처(식약처) 고시 '대한민국약전외한약(생약)규격집', '식품공전'과 식약처 발간 '한약재 관능검사 해설서',\n'원색 한약재감별도감', 그리고 '한국한의학연구원 한약자원연구센터'에 공식 등록 및 기재된 침향은\n*'아퀼라리아 아갈로차 록스버그(Aquilaria agallocha Roxburgh)'* 입니다."
+   },
+   "history": {
+    "numTag": "02 역사적 기록 - 베트남이 침향의 주요 산지",
+    "title": "역사적 기록에서는 *'베트남'을 주요 산지로 보고 있습니다.*",
+    "lead": "수천 년 동안 이어진 문헌들이 그 가치를 증명하고 있습니다.",
+    "eras": [
+     {
+      "era": "남북조 시대",
+      "text": "양서(梁書), 남사(南史), 신당서(新唐書): 침향의 산지는 임읍(林邑), 환주일남군(驩州日南郡)"
+     },
+     {
+      "era": "당나라 시대",
+      "text": "남월지(南越志), 당본초(唐本草): 침향의 산지는 교주(交州)라고 기록하고 있습니다."
+     },
+     {
+      "era": "송나라 시대",
+      "text": "송사(宋史), 송회요(宋會要), 본초도경(本草圖經): 침향의 산지를 점성(占城), 교주(交州)로 기록하고 있습니다."
+     },
+     {
+      "era": "원나라 시대",
+      "text": "원사(元史): 안남(安南)에 대해 침향을 조공하도록 했다고 기록되어 있습니다."
+     },
+     {
+      "era": "명나라 시대",
+      "text": "대명회전(大明會典), 향승(香乘): 침향의 산지를 진랍(眞臘), 점성(占城)으로 기록하고 있습니다."
+     },
+     {
+      "era": "청나라 시대",
+      "text": "조선의 기록: 안남(安南), 월남(越南)이 침향 생산과 무역을 주도했고, 베트남산을 '정품'으로 인정했습니다."
+     }
+    ],
+    "closing": "중국 역사서에 기록된 주요 침향 산지인 교지(交趾), 임읍(林邑), 환주일남군(驩州日南郡), 교주(交州), 점성(占城), 안남(安南), 월남(越南)은 모두 *현재의 베트남 지역*에 해당합니다. "
+   },
+   "farms": {
+    "numTag": "03 베트남 5개 지역 직영 농장",
+    "text": "대라천은 *베트남 5개 지역(하띤·동나이·냐짱·푸꾸옥·람동)*에 직영 농장을 두고 직접 재배합니다."
+   }
+  }
+ },
+ "process": {
+  "hero": {
+   "kicker": "침향 농장 이야기 - Farm Story",
+   "titleLine1": "베트남 5개 농장",
+   "titleEmphasis": "200ha, 400만 그루",
+   "latLabel": "",
+   "lede": "베트남 하띤, 냐짱, 람동, 동나이, 푸꾸옥 등 5개 지역에 걸쳐 약 200헥타르(약 60만 평)에 400만 그루를 식재한 구조로, 침향 산업에서는 매우 드문 초대형 농장입니다. 침향은 생성 확률이 낮고 장기간이 필요한 자원이기 때문에, 대규모 식재를 통해 안정적인 생산 가능성을 확보한 것이 가장 큰 특징입니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/agarwood-farm-hatinh.jpg"
+  },
+  "chapters": [
+   {
+    "num": "02",
+    "tag": "Location",
+    "title": "하띤 - 침향의 전통 산지",
+    "body": "베트남 하띤 침향농장은 오랜 세월 침향이 형성되어 온 전통 산지로서, 자연이 만들어낸 깊은 역사성과 정통성을 그대로 간직하고 있다는 점에서 큰 특징을 지닙니다. \n\n이 지역은 예로부터 야생 침향이 발견되던 곳으로 알려져 있어, 단순한 인공 재배지를 넘어 자연 발생 침향의 가능성이 살아있는 전통적인 생산지로 평가됩니다. 또한 오랜 기간 축적된 재배 경험과 지역 고유의 기후·토양 환경이 결합되어, 침향 특유의 깊고 묵직한 향과 높은 품질을 기대할 수 있는 기반을 갖추고 있습니다.\n\n하띤 농장은 현대적인 대량 생산 중심의 농장과 달리, 자연 순환과 전통 방식을 존중하는 운영 철학을 바탕으로 하고 있어 보다 ‘정통 침향’에 가까운 가치를 지향합니다. 이는 단순한 생산지를 넘어, 침향이 지닌 역사성과 희소성, 그리고 시간의 깊이를 함께 담아내는 공간이라는 의미를 가지며, 프리미엄 원료 생산의 핵심 거점으로서 중요한 역할을 합니다.",
+    "stats": [],
+    "imageSrc": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/migrated/1xedUAtI2JRIwwjyLKmHRV_laaOApjEbf.jpg",
+    "imageAlt": "베트남 하띤(Ha Tinh) 직영 농장",
+    "imageCaption": "하띤 · Ha Tinh · 침향의 전통 산지",
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/01.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/02.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/03.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/04.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/05.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/06.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/07.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/08.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/09.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/10.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/11.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/12.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/13.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/14.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/15.jpg"
+    ]
+   },
+   {
+    "num": "03",
+    "tag": "Scale",
+    "title": "람동 - 158헥타르 · 대규모 핵심 거점",
+    "body": "람동 농장은 약 158ha에 달하는 넓은 규모를 자랑하는 핵심 거점으로, 단순한 재배지를 넘어 다양한 사업을 동시에 구상하고 실행할 수 있는 확장형 플랫폼이라는 점에서 큰 의미를 가집니다. \n\n넓은 부지를 기반으로 침향나무의 대량 식재와 체계적인 관리가 가능해 안정적인 원료 생산 기반을 확보할 수 있으며, 장기적으로는 수확 시점의 분산과 품질 관리 측면에서도 유리한 구조를 갖추고 있습니다.\n\n특히 람동 지역은 고지대 특유의 서늘한 기후와 비옥한 토양을 갖추고 있어 침향나무 생육에 적합하며, 이러한 자연환경은 균일하고 건강한 수목 성장에 긍정적인 영향을 줍니다. 이를 바탕으로 단순 원목 생산을 넘어 침향 오일 추출, 가공 시설 구축, 연구·개발(R&D), 묘목 육성 등 다양한 부가 사업을 함께 설계할 수 있는 것이 강점입니다.",
+    "stats": [],
+    "imageSrc": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/lam-dong-aquilaria-cc0-1778166302982.jpg",
+    "imageAlt": "",
+    "imageCaption": "람동 · Lam Dong · 158헥타르 대규모 재배",
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/lam-dong-aquilaria-cc0-1778166302982.jpg"
+    ]
+   },
+   {
+    "num": "04",
+    "tag": "Old-growth",
+    "title": "푸꾸옥 - 고수령 침향목·체험농장",
+    "body": "푸꾸옥 농장은 130년생과 50년생에 이르는 침향목이 함께 존재하는 매우 상징적인 공간으로, 단순한 재배지를 넘어 시간의 깊이와 희소 가치를 동시에 보여주는 프리미엄 농장입니다. \n\n특히 100년 이상 된 고수령 침향목은 자연 상태에서 오랜 세월을 거치며 형성된 만큼, 침향의 밀도와 향의 깊이, 희소성 측면에서 높은 가치를 지니며, 이는 일반적인 재배목과는 차별화되는 핵심 경쟁력으로 작용합니다. 여기에 중장기 수확이 가능한 50년생 나무가 함께 구성되어 있어, 현재와 미래의 균형 잡힌 자산 포트폴리오를 이루고 있기도 합니다.\n\n또한 푸꾸옥은 베트남을 대표하는 관광지로서 국내외 관광객 유입이 활발한 지역이기 때문에, 농장의 접근성이 뛰어난 지역입니다. 침향 숲을 직접 체험하고 향을 느끼는 프로그램, 명상 및 힐링 콘텐츠, 프리미엄 제품 판매까지 가능한 곳입니다.",
+    "stats": [],
+    "imageSrc": "",
+    "imageAlt": "",
+    "imageCaption": "푸꾸옥 · Phu Quoc · 130년, 50년생 침향나무",
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/01.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/02.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/03.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/04.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/05.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/06.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/07.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/08.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/09.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/10.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/phuquoc/11.jpg"
+    ]
+   },
+   {
+    "num": "05",
+    "tag": "Long Management",
+    "title": "냐짱 - 굵은 침향, 오랜 관리의 결과",
+    "body": "냐짱 농장은 안정적인 생육 환경과 오랜 관리의 결과로 수령이 잘 형성된 굵은 침향나무들이 자리하고 있습니다. \n\n나무의 직경이 굵다는 것은 그만큼 성장 기간이 충분히 축적되었음을 의미하고, 침향 형성에 있어 중요한 기반이 되는 요소이기 때문에 향의 밀도와 품질 측면에서도 긍정적인 기대를 가능하게 합니다. 즉, 단순한 수량 중심의 농장이 아니라 일정 수준 이상의 품질을 확보할 수 있는 성숙한 재배지라고 할 수 있습니다.\n\n또한 냐짱은 베트남을 대표하는 해안 관광 도시로, 국내외 관광객의 유입이 활발한 지역이기 때문에 제품에 대한 접근성도 무난합니다.",
+    "stats": [],
+    "imageSrc": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777526902581-9adddd01b45819844675.jpg",
+    "imageAlt": "",
+    "imageCaption": "냐짱 · Nha Trang · 오랜 관리의 결과로 굵은 침향나무",
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/01.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/02.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/03.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/04.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/05.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/06.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/07.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/08.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/09.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/10.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/11.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/12.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/13.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/14.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/15.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/16.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/17.jpg"
+    ]
+   },
+   {
+    "num": "06",
+    "tag": "Location",
+    "title": "동나이 - 현무암 토양, 깊은 오일향",
+    "body": "동나이 농장은 현무암 기반의 토양 위에 조성된 것이 가장 큰 특징으로, 이러한 토양 조건이 침향나무의 생육과 수지 형성에 긍정적인 영향을 미치는 것으로 평가됩니다. \n\n현무암 토양은 미네랄이 풍부하고 배수성과 통기성이 뛰어나 나무의 뿌리 발달을 촉진시키며, 이는 장기적으로 건강한 수목 성장과 안정적인 침향 형성 기반을 만들어줍니다. 이러한 환경에서 자란 침향은 수지의 밀도가 높고, 특히 오일로 추출했을 때 향이 깊고 묵직하며 지속력이 뛰어난 특징을 보이는 경우가 많습니다.\n\n또한 동나이 지역은 베트남 경제 중심지인 호찌민과 인접해 있어 물류와 가공, 유통 측면에서도 매우 유리한 입지를 갖추고 있습니다.",
+    "stats": [],
+    "imageSrc": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777525829244-d1d8522fa10200c4cfdd.jpg",
+    "imageAlt": "",
+    "imageCaption": "동나이 · Dong Nai · 현무암 토양 지역, 깊고 좋은 오일향",
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/01.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/02.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/03.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/04.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/05.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/06.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/07.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/08.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/09.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/10.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/11.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/12.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/13.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/14.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/15.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/16.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/17.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/18.jpg"
+    ]
+   }
+  ],
+  "productionVideos": {
+   "num": "07",
+   "tag": "Videos",
+   "title": "생산 영상 — 농장 현장",
+   "body": "베트남 5개 지역 직영 농장에서 식목부터 25년 자연 숙성까지, Aquilaria agallocha Roxburgh의 하루를 영상으로 공개합니다.",
+   "items": [
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/harvest-agarwood-TjZSNSkQnn2br7raRpYhaoE25a3MuK.mp4",
+     "title": "농장 능선 임도 — 침향 군락 촬영",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/harvest-agarwood-thumb-rZfnc4ls6HFf8brbYSYThFcCinEd32.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-04-nhatrang.mp4",
+     "title": "농장 임내 — 침향 성목 군락 (수평 패닝)",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-04-nhatrang-thumb-Svspz5YdM7QW1t1mjdnLj5ZjrDH2hl.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-06-lamdong.mp4",
+     "title": "농장 임내 — 침향 성목 수직 촬영",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-06-lamdong-thumb-0uFn0IIOfGfsCj7bQ8WracL106SGSt.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-02-planting.mp4",
+     "title": "수확 침향 — 1차 가공·선별 작업",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-02-planting-thumb-skYXj1ggovxVO2JCTGW8ADJSP0Oj84.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-03-dongnai.mp4",
+     "title": "수확 침향 — 분류·계량 작업",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-03-dongnai-thumb-cl3ybFOTTLXAYuameLPaeEMJOcJb2C.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-10-autumn-2025.mp4",
+     "title": "수확 침향 — 자연 햇볕 건조 작업",
+     "date": "2025-11-25",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-10-autumn-2025-thumb-ZC4jeNBBHIC3ejOoxIZe0JQD3nN0TH.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/farm-planting-watering-F1SBFZXQ9TpBUEPPcSHlg1te5Of34l.mp4",
+     "title": "전시실 — 침향 원목·뿌리·세분 표본 진열",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/farm-planting-watering-thumb-6Uz8dijs2BhkvfcuCquV4Yjx6IJnib.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/vimeco-line-rzGUp5P0ejaxD1lvCkpRs1AFyRdbeQ.mp4",
+     "title": "NTV Vietnam 인증 — 농장 현장 배너 안내",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/vimeco-line-thumb-kFzwLaWlptKjs7cS1aKRiF7nvu9s48.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-12-jul-2024.mp4",
+     "title": "베트남 현지 직원 — 대라천 침향 제품 소개",
+     "date": "2024-07-24",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-12-jul-2024-thumb-tN5VACOfRayF56G7tGwVqtuKRxDpOY.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/high-temp-distill-72h-KXSzhfXnfsHUkaT9U1WBw8kDWZ3iZ3.mp4",
+     "title": "묘목 육성장 — 침향 묘목 점검",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/high-temp-distill-72h-thumb-al714QTsYsct6CU10SelIwNIEucZIL.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-09-summer-2025.mp4",
+     "title": "신규 식재지 — 어린 침향 묘목 라인",
+     "date": "2025-07-06",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-09-summer-2025-thumb-8fKenD1ufgn9T3hJflgJE9kEAHBDjj.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/patent-12835-resin-zA3YSKZGAm4j6xQ4JnotolIxvy2kuz.mp4",
+     "title": "수지유도 시술 — 특허 #12835 시연 (클로즈업)",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/patent-12835-resin-thumb-5dKoBvrRG4pOUI5b0SQy1sxzhcXZVh.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/qc-heavymetal-V8ESMkMnp8APJYuJgz0lCnOy2rMU0m.mp4",
+     "title": "수지유도 작업 — 농장 작업팀 시연 (와이드샷)",
+     "date": "2026-04-11",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/factory-footage/qc-heavymetal-thumb-eQqw49IM7NvdsKqEBnwLyND15t4pql.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-07-spring-2024.mp4",
+     "title": "수지 침착 부위 점검 — 침향 성목 절개부",
+     "date": "2024-05-01",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-07-spring-2024-thumb-P4z6tlwAnNT7fAs3nz4q4HldDm0Ssy.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-13-oct-2024.mp4",
+     "title": "농장 침향 성목 — 수피 자생 생태 기록",
+     "date": "2024-10-10",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-13-oct-2024-thumb-08c7I8CP1wAAsVZoX7fN8XewGACeZG.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-08-autumn-2024.mp4",
+     "title": "건기 농장 임도 정기 순회",
+     "date": "2024-11-23",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-08-autumn-2024-thumb-nmVMkb5Sx9CZ1nNtWklC4si5DMaXDP.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-14-apr-2025.mp4",
+     "title": "건기 끝자락 — 침향 성목 임내 풍경",
+     "date": "2025-04-05",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-14-apr-2025-thumb-TBpISjLaFlHuVAEKes0ENVvrgfzd2d.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-15-apr-2026.mp4",
+     "title": "농장 가공장 — 홍보 영상 촬영 현장",
+     "date": "2026-04-22",
+     "thumbnail": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/farm-video-15-apr-2026-thumb-QBWMeNex57BsKZ7gXU5OyBkCYqOsgM.jpg"
+    },
+    {
+     "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/videos/1787800747487-debc779478ad56d44f47.mp4",
+     "title": "각침향 태우는 영상",
+     "date": "2026-08-27",
+     "thumbnail": ""
+    }
+   ]
+  },
+  "certifications": {
+   "num": "08",
+   "tag": "Certifications",
+   "title": "베트남 대라천 '참'침향",
+   "body": "베트남 직영 농장에서 25년의 시간으로 발생한 수지를 깊게 침착시킨 Aquilaria agallocha Roxburgh. 모방할 수 없는 결과 빛깔과 무게감, 한 조각만 태워도 공간을 채우는 깊은 향 — 진짜 '참'침향만이 보여주는 모습을 직접 확인하세요.",
+   "sections": [],
+   "images": [],
+   "extraSection": {
+    "images": [
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-01.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-02.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-03.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-04.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-05.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-06.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-07.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-08.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-09.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-10.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-11.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-12.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-13.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-14.jpg",
+     "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/certifications/cham-v2-15.jpg"
+    ]
+   }
+  },
+  "kicker": "침향 농장 이야기 · Farm Story",
+  "sceneSection": {
+   "num": "01",
+   "tag": "THE FIELD",
+   "title": "대라천 침향 현장",
+   "subtitle": "하띤, 냐짱, 람동, 동나이, 푸꾸옥의 200ha 부지에 400만 그루",
+   "body": "베트남 5대 핵심 산지에 조성된 약 200헥타르 규모의 대라천 침향 직영 농장은 '진정한 침향'이 태어나는 심장부입니다. 약 400만 그루의 침향나무가 자라는 이곳은, 단순한 재배지를 넘어 생명과 시간이 빚어내는 가치의 원천입니다.\n\n하띤, 냐짱, 람동, 동나이, 푸꾸옥 등 베트남을 대표하는 침향 산지에 구축된 대라천의 대규모 농장은 철저한 관리와 체계적인 시스템을 기반으로 운영됩니다.\n\n이곳에서 생산되는 모든 아갈로차(Agallocha) 침향나무에는 개별 고유번호가 부여되어 전 생육 이력이 정밀하게 관리되며, 특허받은 수지 유도 기술을 통해 최상의 품질을 구현합니다.\n\n또한 생산부터 가공, 출시까지 전 과정을 투명하게 공개하며, CITES 국제 인증, 유기농(Organic), HACCP 품질 인증, 베트남 정부 OCOP 품질 보증 등 다양한 국제 및 공인 인증, 특허들을 통해 대라천 '참'침향의 가치를 객관적으로 증명하고 있습니다.",
+   "images": [
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1779203674542-d5390336923104590d69.webp",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/hatinh/02.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/media/lam-dong-aquilaria-cc0-1778166302982.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1779202939321-9b6b99e6b2ff62bb93c5.webp",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/07.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/01.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/nhatrang/02.jpg",
+    "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/dongnai/14.jpg"
+   ],
+   "extras": [
+    {
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1778413341296-22c666d4f38a62d50fd6.webp",
+     "body": "푸꾸옥 농장의 100년 이상 된 고수령 침향나무는 오랜 세월 자연 환경 속에서 천천히 수지가 축적되며 형성된 귀한 자원입니다. 세월의 흔적이 깊게 배어 있는 만큼 침향의 밀도와 향의 깊이가 뛰어나며, 희소성 또한 높아 높은 가치를 지닌 침향목으로 평가받고 있습니다. 또한 베트남의 대표적인 관광지로서 농장의 접근성이 뛰어나 푸꾸옥 여행자들은 언제든지 방문해서 체험할 수 있습니다.",
+     "alt": "푸꾸옥 농장의 100년 이상 된 고수령 침향목"
+    },
+    {
+     "image": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/scene-extras/02-hatinh-resin-ant.jpg",
+     "body": "하띤 농장에서 5년간 수지 작업을 진행해 온 침향나무로, 작업 부위에는 현재 개미집이 형성돼 있습니다. 천연 성분의 수지 유도제 사용으로 개미도 서식할 수 있는 환경이며, 침향나무는 개미 활동으로 인해 지속적인 자연 스트레스를 받고 있는 상태입니다. 이러한 조건은 수지 생성과 축적을 더욱 촉진하는 환경으로 평가되며, 수지 함량이 높은 우수한 품질의 침향이 기대됩니다.",
+     "alt": "하띤 농장 5년 차 수지 작업 침향나무 — 개미집 형성"
+    }
+   ]
+  }
+ },
+ "company": {
+  "hero": {
+   "kicker": "회사 소개 · About Us",
+   "titleLine1": "진짜를 증명하는 일에",
+   "titleEmphasis": "최선을 다합니다",
+   "lede": "조엘라이프는 '진짜'를 증명하는 일에 최선을 다합니다. 수십 년, 때로는 백 년 이상의 시간을 견디며 만들어진 침향의 본질 - 산지부터 유통까지, 모든 과정을 투명하게 검증하며 단 하나의 타협도 허용하지 않습니다. 시간이 만든 가치를 온전히 전하는 것이 우리의 역할입니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/company-hero-default.jpg"
+  },
+  "chapters": [
+   {
+    "num": "01",
+    "tag": "Intro",
+    "title": "인사말",
+    "body": "안녕하세요, 조엘라이프(ZOEL LIFE)를 찾아주셔서 진심으로 감사합니다.\n\n조엘라이프는 ‘활력 넘치는 삶을 살아가자’라는 가치를 바탕으로, 현대인의 일상에 건강한 균형과 에너지를 더하고자 시작되었습니다. 빠르게 변화하는 삶 속에서 몸과 마음의 조화를 이루는 일은 무엇보다 중요하며, 저희는 그 해답을 자연에서 찾고 있습니다. 특히 오랜 세월 귀한 자원으로 여겨져 온 침향을 중심으로, 엄선된 원료와 철저한 품질 기준을 바탕으로 한 다양한 제품을 선보이고 있습니다.\n\n무엇보다 조엘라이프는 ‘진짜 침향의 가치’를 올바르게 전달하는 데 집중하고 있습니다. 원산지, 수령, 품종, 재배 및 생산 과정까지 꼼꼼하게 검증된 침향만을 엄선하여, 소비자가 신뢰할 수 있는 기준을 제시하고자 합니다. 단순한 판매를 넘어 침향이 지닌 본연의 깊이와 의미를 제대로 알리고, 그 가치를 온전히 경험할 수 있도록 돕는 것이 저희의 역할이라 생각합니다.\n\n또한 베트남 직영 농장에서 재배한 아갈로차(Agallocha) 침향을 기반으로, 원료의 생산부터 브랜드 기획, 마케팅, 온·오프라인 유통, 고객 서비스에 이르기까지 전 과정을 책임 있게 관리하며 품질과 신뢰를 함께 지켜가고 있습니다.\n\n앞으로도 정직과 진심을 바탕으로, 자연이 주는 건강한 가치를 더 많은 분들께 전달하겠습니다. 일상 속에서 활력과 균형을 경험할 수 있도록 늘 곁에서 함께하는 조엘라이프가 되겠습니다.\n\n감사합니다."
+   }
+  ],
+  "kicker": "회사 소개 · About Us"
+ },
+ "support": {
+  "hero": {
+   "kicker": "문의하기 · Support",
+   "titleLine1": "무엇을",
+   "titleEmphasis": "도와드릴까요",
+   "lede": "제품에 대한 질문, Lot 번호 조회, 대량 주문 · B2B 문의까지.\n평일 09:00 – 18:00, 전담 담당자가 24시간 내 답변드립니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/meditation-space.png"
+  },
+  "channels": [
+   {
+    "num": "01 · Phone",
+    "label": "Phone",
+    "title": "전화 문의",
+    "sub": "평일 09:00 – 18:00 (점심 12:00 – 13:00)\n주말 및 공휴일 휴무",
+    "value": "02 · 858 · 2026",
+    "hint": "Customer · 대표번호",
+    "ctaLabel": "지금 전화하기 →",
+    "ctaHref": "tel: 02-858-2026"
+   },
+   {
+    "num": "02 · Email",
+    "label": "Email",
+    "title": "이메일 문의",
+    "sub": "24시간 접수 · 평일 24시간 내 회신\n첨부파일은 10MB 이하로 부탁드립니다",
+    "value": "",
+    "hint": "Business · 사업 제휴 · 대량 주문",
+    "ctaLabel": "메일 작성하기 →",
+    "ctaHref": ""
+   },
+   {
+    "num": "03 · KakaoTalk",
+    "label": "KakaoTalk",
+    "title": "카카오톡 상담",
+    "sub": "실시간 1:1 상담 · 평일 09:00 – 18:00\n이미지·영상 첨부 가능",
+    "value": "",
+    "hint": "Live Chat · 가장 빠른 응답",
+    "ctaLabel": "채팅 시작 →",
+    "ctaHref": "#"
+   }
+  ],
+  "sampleLots": [
+   "DRT-2024-0847",
+   "DRT-2024-0312",
+   "DRT-2023-1104"
+  ],
+  "productOptions": [
+   "선택 안 함",
+   "'참'침향 오일 캡슐",
+   "대라천 침향 진액",
+   "침향묵주 108염주 — 합장주",
+   "침향묵주 108염주 — 평주 (라이트)",
+   "침향묵주 108염주 — 대주 (더블랩)",
+   "대라천 침향차 티백",
+   "원니핀 데일리 캡슐"
+  ],
+  "companyInfo": {
+   "rows": [
+    {
+     "dt": "상호",
+     "dd": "조엘라이프(주)",
+     "bold": "ZOEL LIFE Co., Ltd."
+    },
+    {
+     "dt": "브랜드",
+     "dd": "대라천",
+     "bold": "大羅天 · DAERACHEON"
+    },
+    {
+     "dt": "대표자",
+     "dd": "박병주"
+    },
+    {
+     "dt": "주소",
+     "dd": "서울특별시 금천구 벚꽃로36길 30, 1511호"
+    },
+    {
+     "dt": "사업자번호",
+     "dd": "749-86-03668"
+    },
+    {
+     "dt": "통신판매업신고번호",
+     "dd": "제2026-서울금천-0438호"
+    },
+    {
+     "dt": "수입・판매업 영업등록증",
+     "dd": "제20260001680호",
+     "bold": ""
+    },
+    {
+     "dt": "개인정보보호책임자",
+     "dd": "김승현",
+     "bold": ""
+    },
+    {
+     "dt": "전화",
+     "dd": "02 - 858 - 2026"
+    }
+   ]
+  },
+  "mapLabel": {
+   "title": "대라천 · ZOEL LIFE 본사",
+   "address": "서울 금천구 벚꽃로36길 30, 1511호"
+  },
+  "kicker": "문의하기 · Support"
+ },
+ "homeShopping": {
+  "warningBanner": {
+   "enabled": true,
+   "alertLabel": "긴급 소비자 안내",
+   "title": "가짜 침향, 당신의 건강을 위협합니다",
+   "body": "최근 뉴스에서 가짜 침향 유통 문제가 보도되고 있습니다.\n대한민국 식약처 공인 침향은 Aquilaria agallocha Roxburgh(아갈로차)가 공식 기준입니다. 대한민국약전외한약(생약)규격집·식품공전·한약재관능검사해설서·한국민족문화대백과사전 등 모든 한국 공식 기준이 아갈로차를 정품 침향으로 규정합니다.\n대라천 '참'침향은 100% 베트남산 Aquilaria agallocha Roxburgh만 사용합니다.",
+   "bullets": [
+    "DNA 유전자 검증 완료",
+    "CITES 재배시설 등록 (IIA-DNI-007)",
+    "식약처 공인 아갈로차(Agallocha) 사용",
+    "HACCP 인증",
+    "25년 직영 농장 운영"
+   ],
+   "newsQuote": "연합뉴스TV 2026.03.28 보도 — 가짜 침향 가려낸다…한약재도 유전자 검사",
+   "newsNote": "ZOEL LIFE 침향은 DNA 유전자 분석으로 검증된 100% Aquilaria agallocha Roxburgh만 사용합니다."
+  },
+  "broadcastProgram": {
+   "title": "방송에서 직접 확인하세요",
+   "subtitle": "대라천 '참'침향 TV 홈쇼핑 — 방송 구성 안내",
+   "segments": [
+    {
+     "order": "01",
+     "name": "오프닝 — 가짜 침향의 시대",
+     "duration": "약 5분",
+     "desc": "연합뉴스TV 2026.03.28 '가짜 침향 가려낸다' 보도 영상 인용. 가구용 나무가 한약재로 둔갑하는 소비자 피해 사례 공유. '진짜 침향을 만나는 시간'으로 방송 시작."
+    },
+    {
+     "order": "02",
+     "name": "베트남 직영 농장 실시간 연결",
+     "duration": "약 10분",
+     "desc": "베트남 하띤 200ha 직영농장·푸꿕 제1농장 현지 영상 연결. 38번 나무 수지유도관 클로즈업 공개. 노란 유니폼 작업자들이 사다리를 타고 수지 채취하는 현장. 25년 동안 한 곳에서 키운 나무를 직접 확인."
+    },
+    {
+     "order": "03",
+     "name": "진품 증명 코너",
+     "duration": "약 8분",
+     "desc": "CITES 재배시설 등록 서류(IIA-DNI-007) 실물 공개. DNA 유전자 검사 결과서 공개. 식약처 공식 기준 Aquilaria agallocha Roxburgh 학명 확인. 한약재관능검사해설서(식약처 발간) 708p 아갈로차 정의 직접 보여주기. 중금속 8종(Pb·Cd·Hg·As·Cu·Sn·Sb·Ni) 전부 불검출 검사 결과 공개."
+    },
+    {
+     "order": "04",
+     "name": "진짜 vs 가짜 비교 시연",
+     "duration": "약 7분",
+     "desc": "정품 침향(아갈로차)과 가짜 침향의 향·색·질감·수중 침강 여부 차이 비교 시연. 물에 가라앉는 沈水香 등급 물컵 테스트 직접 시연. 아갈로차(한국 공인)와 말라센시스의 차이 설명. '인도네시아에서만 동일종 간주' 사실 공개."
+    },
+    {
+     "order": "05",
+     "name": "침향오일 제품 소개 및 사용법",
+     "duration": "약 15분",
+     "desc": "72시간 고온 증류 공정 동영상 시연. 침향 오일캡슐 30캡슐 — 아침 공복 복용(오일 기준 3mg). 침향단(沈香丹) — 저녁 식사 후 천천히 씹어 복용. 침향수 500ml — 1일 1회 20ml 음용 또는 가습기 취수. 원물과 완제품 비교 시연."
+    },
+    {
+     "order": "06",
+     "name": "방송 한정 특별 혜택",
+     "duration": "약 15분",
+     "desc": "방송 중 특별가 + 무료 배송. 전화 주문 070-4140-4086. 선착순 사은품 증정. Lot별 QR코드로 원산지·생산이력 실시간 조회 가능. 방송 후 다시보기 링크 zoellife.com에서 제공."
+    }
+   ],
+   "hostQuotes": [
+    {
+     "context": "오프닝",
+     "quote": "뉴스 보셨죠? 가짜 침향, 가구용 나무가 한약재로 둔갑합니다. 오늘 방송에서 진짜 침향이 뭔지, 제가 직접 서류로 증명해 드리겠습니다."
+    },
+    {
+     "context": "농장 현지 연결",
+     "quote": "지금 베트남 하띤에서 저희 직원이 실시간으로 연결됩니다. 25년 동안 한 곳에서 키운 나무입니다. 38번 나무, 지금 수지유도관 보이시죠?"
+    },
+    {
+     "context": "진품 증명",
+     "quote": "저희는 유전자 검사도 당당합니다. 식약처 공인 아갈로차(Agallocha) — 서류를 지금 직접 보여드리겠습니다. 한약재관능검사해설서 708페이지입니다."
+    },
+    {
+     "context": "클로징",
+     "quote": "25년을 키워온 진짜, 오늘 방송 특가로 만나보세요. 전화는 070-4140-4086입니다. 선착순이라 서두르셔야 해요."
+    }
+   ]
+  },
+  "hero": {
+   "titleLine1": "TV 홈쇼핑",
+   "titleEmphasis": "편성표 · 다시보기",
+   "lede": "NS홈쇼핑에서만 만나볼 수 있는 가격으로 준비했습니다. 기존 판매 과정에서 발생하던 복잡한 유통 단계를 최소화하고, 브랜드가 직접 홈쇼핑 채널을 통해 소비자에게 전달하는 방식을 선택했습니다. 그 결과, 동일한 품질의 제품을 보다 합리적이고 경쟁력 있는 가격으로 만나보실 수 있습니다. 이제 '참' 침향을 자신 있게 소개합니다."
+  },
+  "nsVideos": [
+   {
+    "id": "ns-title",
+    "kicker": "OPENING",
+    "title": "대라천 침향 — 타이틀",
+    "url": ""
+   },
+   {
+    "id": "ns-showroom",
+    "kicker": "SHOWROOM",
+    "title": "대라천 침향 — 쇼룸",
+    "url": ""
+   },
+   {
+    "id": "ns-vietnam",
+    "kicker": "ON-SITE",
+    "title": "대라천 침향 — 베트남 현지",
+    "url": ""
+   },
+   {
+    "id": "ns-ceo",
+    "kicker": "INTERVIEW",
+    "title": "대라천 침향 — 문경수 대표",
+    "url": ""
+   }
+  ],
+  "nsSoldOuts": [
+   {
+    "imageUrl": "/images/ns-broadcast-soldout.jpg",
+    "imageAlt": "NS홈쇼핑 창립 25주년 대고객 감사 프로젝트 — 대라천 참 침향오일 1차 방송 매진 화면",
+    "stampLabel": "SOLD OUT",
+    "kicker": "1차 완판 · SOLD OUT",
+    "titleHtml": "NS홈쇼핑 창립 25주년 <em>대고객 감사 프로젝트</em><br />대라천 '참'침향오일 — <em>방송 중 매진</em>",
+    "body": "NS Shop+ 단독 편성으로 진행된 ‘대라천 참 침향오일’ 방송이 편성 시간 안에 완판되었습니다. 지원해 주신 모든 고객님께 감사드립니다.",
+    "factChannel": "NS Shop+",
+    "factComposition": "대라천 '참'침향오일 · 특별가 300,000원",
+    "factResult": "1차 방송 중 완판"
+   },
+   {
+    "imageUrl": "/images/ns-broadcast-soldout-2.jpg",
+    "imageAlt": "NS홈쇼핑 대라천 참 침향오일 2차 방송 매진 화면",
+    "stampLabel": "SOLD OUT",
+    "kicker": "2차 완판 · SOLD OUT",
+    "titleHtml": "대라천 '참'침향오일<br />— <em>2차 방송도 방송 중 매진</em>",
+    "body": "NS Shop+ 단독 편성으로 재진행된 ‘대라천 참 침향오일’ 방송이 이번에도 편성 시간 안에 완판되었습니다. 2회 연속 보내주신 성원에 깊이 감사드리며, 다음 편성은 확정되는 대로 본 페이지에 안내드립니다.",
+    "factChannel": "NS Shop+",
+    "factComposition": "대라천 '참'침향오일",
+    "factResult": "2차 방송 중 완판 · 2회 연속"
+   }
+  ]
+ },
+ "products": {
+  "hero": {
+   "kicker": "제품 소개 · Products",
+   "titleLine1": "수십 년 숙성의 시간을",
+   "titleEmphasis": "담은 고귀한 제품",
+   "lede": "베트남에서 자란 100% 아갈로차 침향을 바탕으로, 25년간 축적된 연구와 재배 노하우를 담아 완성한 프리미엄 라인업입니다. 오랜 시간 자연 속에서 형성된 침향의 깊은 가치에 전통 제법의 정성과 현대 과학의 기술을 더해, 그 진귀한 향과 에너지를 온전히 제품에 담아냈습니다.",
+   "heroImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/products-resin-formation.jpg"
+  }
+ },
+ "showroom": {
+  "hero": {
+   "sectionTag": "대라천 침향 전시장 · ZOEL LIFE Showroom",
+   "titleKr": "대라천 '참'침향 전시장",
+   "titleEn": "Daeracheon Agarwood Showroom",
+   "subtitle": "베트남 직영 농장에서 빚어낸 25년의 결실 — 대라천 침향의 모든 라인업과 원목·증류·시향을 한 공간에서 만나보세요. 전통 목조 양식의 본관에서 침향의 천년 향기를 직접 체험할 수 있습니다.",
+   "heroBg": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-01.jpg"
+  },
+  "intro": {
+   "tag": "Daeracheon Agarwood Showroom",
+   "title": "천년의 향기를 직접 체험하는 공간",
+   "body": "대라천 '참'침향 전시장은 단순한 매장이 아닙니다. 베트남 하띤·동나이·냐짱·푸꾸옥·람동 5개 직영 농장에서 25년 이상 자란 Aquilaria agallocha Roxburgh 침향나무가 어떻게 천년의 향기로 거듭나는지를, 원목·수지·오일·완제품에 이르기까지 한 공간에서 보여드립니다.\n\n전통 목조 양식의 본관 내부에는 침향 원목 단면·수지 결정·증류 오일·다양한 제품 라인업이 정성스럽게 진열되어 있으며, 베트남 전통 의상(Áo dài)을 입은 전문 도슨트가 직접 안내합니다. 시향(試香)과 시음을 통해 진짜 침향만이 전하는 깊고 그윽한 향을 직접 느껴보세요."
+  },
+  "visit": {
+   "address": "베트남 동나이성 직영 본관",
+   "addressEn": "Dong Nai Province, Vietnam — Daeracheon Direct Showroom",
+   "hours": "연중무휴 10:00 – 18:00 (사전 예약 권장)",
+   "note": "한국 고객 방문 시 한국어 통역 도슨트 동행이 가능합니다. 사전 예약은 회사소개 페이지의 문의 양식을 이용해 주세요."
+  },
+  "gallery": [
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-01.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 01",
+    "caption": "대라천 침향 직영 전시장 입구 — 천년의 향기, 大羅天 沈香"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-02.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 02"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-04.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 04"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-05.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 05"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-06.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 06"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-07.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 07"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-08.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 08"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-09.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 09"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-10.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 10"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-11.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 11"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-12.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 12"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-13.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 13"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-14.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 14"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-15.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 15",
+    "caption": "전통 목조 양식의 본관 내부 — 진열 캐비닛과 영접 직원"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-16.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 16"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-17.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 17"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-18.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 18"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-19.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 19"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-20.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 20"
+   },
+   {
+    "src": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/showroom/showroom-21.jpg",
+    "alt": "대라천 침향 베트남 직영 전시장 — Scene 21"
+   }
+  ]
+ }
+}

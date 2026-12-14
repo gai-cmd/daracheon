@@ -1,0 +1,74 @@
+[
+ {
+  "id": "agarwood-stories",
+  "name": "침향 이야기",
+  "description": "침향의 역사·산지·효능, 우리가 다루는 원료에 대한 깊이 있는 이야기",
+  "order": 1,
+  "createdAt": "2026-05-14T14:45:23.010Z",
+  "updatedAt": "2026-07-01T02:36:20.998Z"
+ },
+ {
+  "id": "brand-news",
+  "name": "브랜드 소식",
+  "description": "조엘라이프(주)의 신제품·이벤트·공식 발표",
+  "order": 0,
+  "createdAt": "2026-05-14T14:45:23.010Z",
+  "updatedAt": "2026-07-01T02:36:20.998Z"
+ },
+ {
+  "id": "customer-stories",
+  "name": "고객 사례",
+  "description": "실제 사용 후기와 침향이 일상을 바꾼 이야기",
+  "order": 2,
+  "createdAt": "2026-05-14T14:45:23.010Z",
+  "updatedAt": "2026-05-14T14:45:23.010Z"
+ },
+ {
+  "id": "agarwood-basics",
+  "name": "침향 입문",
+  "description": "침향이 처음인 분을 위한 가장 쉬운 이야기",
+  "order": 10,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ },
+ {
+  "id": "real-agarwood",
+  "name": "진짜 침향 가려내기",
+  "description": "학명·산지·서류로 가짜를 피하는 법",
+  "order": 11,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ },
+ {
+  "id": "agarwood-science",
+  "name": "침향 과학·연구",
+  "description": "성분과 논문으로 보는 침향",
+  "order": 12,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ },
+ {
+  "id": "agarwood-history",
+  "name": "침향 역사·문화",
+  "description": "수천 년을 이어온 향의 이야기",
+  "order": 13,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ },
+ {
+  "id": "daeracheon-farm",
+  "name": "대라천 농장·브랜드",
+  "description": "베트남 직영 농장과 품질 증명",
+  "order": 14,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ },
+ {
+  "id": "agarwood-life",
+  "name": "침향 생활·활용",
+  "description": "즐기고 보관하고 선물하는 법",
+  "order": 15,
+  "createdAt": "2026-07-02T01:55:42.017Z",
+  "updatedAt": "2026-07-02T01:55:42.017Z"
+ }
+]
