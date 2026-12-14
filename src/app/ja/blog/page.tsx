@@ -12,6 +12,7 @@ import BlogPagination, { parseBlogPage } from './_components/BlogPagination';
 import { BLOG_INDEX_HUBS_JA, isBrandAuthorJa, JA_BRAND_SUFFIX, JA_SITE_NAME } from './_lib/blog-ja';
 
 const SITE_URL = 'https://zoellife.com';
+const absUrl = (u: string) => (u.startsWith('/') ? `${SITE_URL}${u}` : u);
 const POSTS_PER_PAGE = 12;
 
 export const dynamic = 'force-dynamic';
@@ -102,7 +103,7 @@ export default async function JaBlogListPage({ searchParams }: BlogSearchParams)
               name: authorName,
               worksFor: { '@id': `${SITE_URL}/#organization` },
             },
-        image: p.coverImage,
+        image: p.coverImage ? absUrl(p.coverImage) : undefined,
       };
     }),
   };

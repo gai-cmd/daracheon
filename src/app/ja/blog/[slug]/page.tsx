@@ -37,6 +37,7 @@ import {
 } from '../_lib/blog-ja';
 
 const SITE_URL = 'https://zoellife.com';
+const absUrl = (u: string) => (u.startsWith('/') ? `${SITE_URL}${u}` : u);
 
 export const dynamic = 'force-dynamic';
 
@@ -201,7 +202,8 @@ export default async function JaBlogPostPage({
     headline: post.title,
     description: post.excerpt,
     image: imageObjectJa({
-      url: post.coverImage ?? post.ogImage ?? `${SITE_URL}/opengraph-image.jpg`,
+      // 일본어판 전용 썸네일은 /public 상대 경로라 구조화 데이터에서는 절대 URL로 바꾼다.
+      url: absUrl(post.coverImage ?? post.ogImage ?? `${SITE_URL}/opengraph-image.jpg`),
       name: post.title,
       caption: post.excerpt || post.title,
       datePublished: post.publishedAt ?? post.createdAt,
