@@ -46,6 +46,14 @@ export const NAVER_LIVE_SESSIONS: NaverLiveSession[] = [
 
 export type SessionState = 'upcoming' | 'live' | 'ended';
 
+const KST_OFFSET_MS = 9 * 3600_000;
+const DAY_MS = 86_400_000;
+
+/** 주어진 epoch(ms)가 속한 KST 날짜의 00:00 (epoch ms). 서버/브라우저 타임존과 무관. */
+function startOfKstDay(ms: number): number {
+  return Math.floor((ms + KST_OFFSET_MS) / DAY_MS) * DAY_MS - KST_OFFSET_MS;
+}
+
 export function sessionState(s: NaverLiveSession, now: number): SessionState {
   const start = Date.parse(s.startAt);
   const end = Date.parse(s.endAt);
@@ -59,6 +67,19 @@ export function currentOrNextSession(now: number): NaverLiveSession | null {
   return NAVER_LIVE_SESSIONS.find((s) => sessionState(s, now) !== 'ended') ?? null;
 }
 
+/**
+ * 회차 팝업 노출 시작 시각 — 방송일 전날 00:00 (KST). epoch ms.
+ * 예: 12/23 19:00 방송 → 12/22 00:00 KST.
+ */
+export function popupWindowStart(s: NaverLiveSession): number {
+  return startOfKstDay(Date.parse(s.startAt)) - DAY_MS;
+}
+
+/** 팝업 노출 여부: 방송일 전날 00:00 KST 이상 ~ 당일 방송 종료(endAt) 미만. */
+export function isPopupOpen(s: NaverLiveSession, now: number): boolean {
+  return now >= popupWindowStart(s) && now < Date.parse(s.endAt);
+}
+
 export interface PopupNotice {
   session: NaverLiveSession;
   state: Exclude<SessionState, 'ended'>;
@@ -69,12 +90,15 @@ export interface PopupNotice {
 }
 
 /**
- * 사이트 전역 팝업 문구 — 진행 중이거나 다음 회차를 안내한다. 모든 회차가 끝나면 null(팝업 없음).
+ * 사이트 전역 팝업 문구 — 방송일 전날 00:00 KST ~ 방송 종료 시각까지만 노출한다.
+ * 그 밖의 기간(방송 몇 주 전, 회차 사이, 전 회차 종료 후)에는 null(팝업 없음).
+ * 편성표 페이지의 다음 회차 안내는 currentOrNextSession 을 그대로 써서 계속 보인다.
  * 방송 시간에는 네이버 라이브로 바로 보내고, 그 외에는 편성표 페이지로 보낸다.
  */
 export function popupNotice(now: number): PopupNotice | null {
   const session = currentOrNextSession(now);
   if (!session) return null;
+  if (!isPopupOpen(session, now)) return null;
   const brand = '대라천 네이버 쇼핑라이브';
   if (sessionState(session, now) === 'live') {
     return {
@@ -101,7 +125,7 @@ const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** "11월 26일(목) 19:00–20:00" — KST 기준 */
 export function formatSessionKst(s: NaverLiveSession): string {
-  const toKst = (iso: string) => new Date(Date.parse(iso) + 9 * 3600_000);
+  const toKst = (iso: string) => new Date(Date.parse(iso) + KST_OFFSET_MS);
   const a = toKst(s.startAt);
   const b = toKst(s.endAt);
   const hm = (d: Date) =>
