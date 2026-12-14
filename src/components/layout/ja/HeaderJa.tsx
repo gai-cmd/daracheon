@@ -95,8 +95,8 @@ export default function HeaderJa({ mainNav, brandLogo, productCategories = [] }:
               style={{ height: 40, width: 'auto', display: 'block', objectFit: 'contain' }}
             />
             <span className={styles.navBrandText}>
-              <span className={styles.navBrandKr}>株式会社 ZOEL LIFE</span>
-              <span className={styles.navBrandEn}>ZOEL LIFE</span>
+              <span className={styles.navBrandKr}>ZOEL LIFE</span>
+              <span className={styles.navBrandEn}>大羅天</span>
             </span>
           </Link>
 
@@ -133,7 +133,7 @@ export default function HeaderJa({ mainNav, brandLogo, productCategories = [] }:
               aria-label="NAVERスマートストアで購入する"
             >
               <span className={styles.navCtaLabel}>
-                <span className={styles.storeCtaPrefix}>NAVER</span>スマートストア
+                <span className={styles.storeCtaPrefix}>NAVER</span>ストア
               </span>
             </a>
 

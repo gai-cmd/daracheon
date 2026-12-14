@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
 import HtmlLang from './HtmlLang';
@@ -5,6 +6,11 @@ import HtmlLang from './HtmlLang';
 // 일본어판은 검색 노출 대상이다(언어 전환 버튼은 아직 두지 않음).
 // 한국어↔일본어 hreflang 은 sitemap.xml(src/lib/ja/sitemap.ts)이 선언한다.
 // 페이지별 noindex(예: agarwood-edition)는 각 페이지 metadata 가 그대로 유지한다.
+// 루트 레이아웃의 title.template 은 한국어 브랜드명을 붙이므로 /ja 하위는 일본어 템플릿으로 바꾼다.
+// (metadata 는 키 단위로 얕게 병합되므로 title 만 넣는다 — openGraph 등을 여기 넣으면 루트 값이 통째로 사라진다.)
+export const metadata: Metadata = {
+  title: { default: '大羅天「眞」沈香', template: '%s | 大羅天「眞」沈香' },
+};
 
 // 루트 레이아웃은 Noto Sans/Serif KR 이라 한자가 한국식 자형으로 나온다.
 // /ja 아래에서는 일본어 자형(Noto Sans/Serif JP)을 쓴다. next/font 가 빌드 때 받아 셀프호스트한다(런타임 외부 CDN 없음).

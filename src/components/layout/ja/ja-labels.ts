@@ -13,11 +13,11 @@ export function isTranslated(v: string | undefined | null): v is string {
 // 메인 메뉴 href → 일본어 라벨. 어드민이 바꾼 한국어 라벨과 무관하게 경로로 고정한다.
 const NAV_LABELS_JA: Record<string, string> = {
   '/about-agarwood': '沈香について',
-  '/brand-story': 'ブランドストーリー',
-  '/media': '沈香農場の物語',
+  '/brand-story': 'ブランドの物語',
+  '/media': '農場の物語',
   '/products': '製品紹介',
-  '/home-shopping': 'テレビショッピング特設ページ',
-  '/naver-live': 'NAVERショッピングライブ',
+  '/home-shopping': 'テレビショッピング',
+  '/naver-live': 'ライブ配信',
   '/company': '会社概要',
   '/blog': 'ブログ',
   '/reviews': 'お客様の声',
