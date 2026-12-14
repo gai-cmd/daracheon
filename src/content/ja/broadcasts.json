@@ -1,14 +1,14 @@
 [
  {
   "id": "bc-mo8bogli-1ak8o",
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-05-20T11:35:00.000Z",
   "durationMinutes": 60,
   "productIds": [
    "cham-oil-capsule"
   ],
   "status": "scheduled",
-  "description": "NS홈쇼핑 론칭 특별가격으로 중간 유통 구조를 과감하게 생략했습니다.",
+  "description": "NSホームショッピング（韓国のテレビショッピング）のローンチ記念特別価格として、中間流通を大胆に省きました。",
   "createdAt": "2026-04-21T07:48:52.614Z",
   "updatedAt": "2026-06-16T01:58:21.687Z",
   "livestreamUrl": "https://youtu.be/a9zgxc3cmgE?si=Z5l_P21_hjNbxol4",
@@ -21,7 +21,7 @@
  },
  {
   "id": "bc-mosrsn77-2w1bu",
-  "channel": "TV조선",
+  "channel": "TV朝鮮",
   "scheduledAt": "2026-05-20T11:00:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -32,29 +32,29 @@
   "updatedAt": "2026-05-27T14:21:20.064Z",
   "livestreamUrl": "https://youtu.be/a9zgxc3cmgE?si=Z5l_P21_hjNbxol4",
   "showInfo": {
-   "title": "퍼펙트 라이프",
-   "episode": "287회",
+   "title": "パーフェクトライフ",
+   "episode": "第287回",
    "logo": "",
    "hosts": [
-    "현영",
-    "오지호"
+    "현영（ヒョニョン）",
+    "오지호（オ・ジホ）"
    ],
    "panels": [
-    "이성미",
-    "신승환"
+    "이성미（イ・ソンミ）",
+    "신승환（シン・スンファン）"
    ],
    "guests": [
-    "배동성♥전진주 부부"
+    "배동성（ペ・ドンソン）♥전진주（チョン・ジンジュ）夫妻"
    ],
    "experts": [
-    "유병욱",
-    "선재광",
-    "안태환",
-    "심선아"
+    "유병욱（ユ・ビョンウク）",
+    "선재광（ソン・ジェグァン）",
+    "안태환（アン・テファン）",
+    "심선아（シム・ソナ）"
    ],
-   "recordingAt": "2026년 5월 7일(목) 오후 12시",
-   "vcrAt": "2026년 4월 28일(화)",
-   "synopsis": "[퍼펙트 라이프] 287회에서는, 침향의 다양한 효능과 진짜 침향을 구별하는 기준인 학명(Agallocha, 아갈로차)을 비롯해 침향의 주요 산지, 그리고 오일의 올바른 사용법과 권장 섭취량까지 확인해보는 시간을 갖습니다."
+   "recordingAt": "2026年5月7日（木）午後12時",
+   "vcrAt": "2026年4月28日（火）",
+   "synopsis": "[パーフェクトライフ] 第287回では、沈香のさまざまな効能と、本物の沈香を見分ける基準となる学名（Agallocha、アガロチャ）をはじめ、沈香の主な産地、そしてオイルの正しい使い方と推奨摂取量までを確かめていきます。"
   },
   "broadcastType": "sponsored",
   "published": false,
@@ -67,7 +67,7 @@
  },
  {
   "id": "bc-mpo1emu6-37ev3",
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-03T12:40:00.000Z",
   "durationMinutes": 65,
   "productIds": [
@@ -77,11 +77,11 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송",
+  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【앵콜방송 6월 1탄】대라천 ‘참’침향오일 방송",
+   "headline": "【アンコール放送 6月第1弾】大羅天「眞」沈香オイル放送",
    "updatedAt": "2026-06-02T01:10:32.036Z"
   },
   "createdAt": "2026-05-27T12:25:19.134Z",
@@ -92,7 +92,7 @@
  },
  {
   "id": "bc-mpo25jem-gcmbi",
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-10T16:00:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -102,11 +102,11 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송",
+  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【앵콜방송 6월 2탄】대라천 ‘참’침향오일 방송",
+   "headline": "【アンコール放送 6月第2弾】大羅天「眞」沈香オイル放送",
    "updatedAt": "2026-06-08T15:32:20.428Z"
   },
   "createdAt": "2026-05-27T12:46:14.396Z",
@@ -117,7 +117,7 @@
  },
  {
   "id": "bc-mpo25jf0-zf246",
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-28T11:30:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -127,11 +127,11 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송",
+  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【LIVE 방송 6월 4탄】대라천 ‘참’침향 오일 방송",
+   "headline": "【LIVE放送 6月第4弾】大羅天「眞」沈香オイル放送",
    "updatedAt": "2026-06-23T03:05:58.133Z"
   },
   "createdAt": "2026-05-27T12:46:14.396Z",
@@ -143,7 +143,7 @@
   "id": "bc-mpqoacqe-m4pv4",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-13T07:20:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -159,17 +159,17 @@
    "enabled": true,
    "isPublic": true,
    "updatedAt": "2026-06-15T03:09:48.642Z",
-   "headline": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송"
+   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送"
   },
-  "description": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송",
-  "host": "이서영 외",
+  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "host": "이서영（イ・ソヨン）ほか",
   "soldOut": false
  },
  {
   "id": "bc-mqeisyvg-hx1ad",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-19T12:40:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
@@ -180,19 +180,19 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향 오일캡슐 방송",
-   "summary": "아퀼라리아 아갈로차 록스버그 품종의 100% 베트남산 침향입니다.",
+   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
    "updatedAt": "2026-06-15T03:10:14.354Z"
   },
   "createdAt": "2026-06-15T01:14:21.964Z",
   "updatedAt": "2026-06-15T03:10:14.354Z",
-  "host": "유보나, 장성민"
+  "host": "유보나（ユ・ボナ）、장성민（チャン・ソンミン）"
  },
  {
   "id": "bc-mqej18tq-czn7x",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-20T10:35:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -205,8 +205,8 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향 오일캡슐 방송",
-   "summary": "아퀼라리아 아갈로차 록스버그 품종의 100% 베트남산 침향입니다.",
+   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
    "updatedAt": "2026-06-15T01:26:10.831Z"
   },
   "createdAt": "2026-06-15T01:20:48.110Z",
@@ -216,7 +216,7 @@
   "id": "bc-mqej38z3-3e5dx",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-27T10:35:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -227,8 +227,8 @@
   "regularPrice": 1290000,
   "discountRate": 77,
   "preview": {
-   "headline": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향 오일캡슐 방송",
-   "summary": "아퀼라리아 아갈로차 록스버그 품종의 100% 베트남산 침향입니다.",
+   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
    "updatedAt": "2026-06-21T02:30:18.081Z",
    "enabled": true,
    "isPublic": true
@@ -240,7 +240,7 @@
   "id": "bc-mqn5g05e-y4kdu",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-06-22T00:25:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -253,7 +253,7 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6월 Live 방송] 조엘라이프 대라천 ‘참’침향 오일 캡슐 방송",
+   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
    "updatedAt": "2026-06-21T02:10:17.666Z"
   },
   "createdAt": "2026-06-21T02:10:17.666Z",
@@ -263,12 +263,12 @@
   "id": "bc-nsjul-070707",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-06T22:30:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-02T04:16:46.185Z"
  },
@@ -276,12 +276,12 @@
   "id": "bc-nsjul-070821",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-08T12:40:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-02T04:16:46.185Z"
  },
@@ -289,12 +289,12 @@
   "id": "bc-nsjul-071121",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-11T12:45:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-02T04:16:46.185Z"
  },
@@ -302,12 +302,12 @@
   "id": "bc-nsjul-071220",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-12T11:35:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-02T04:16:46.185Z"
  },
@@ -315,12 +315,12 @@
   "id": "bc-nsjul-071819",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-18T10:35:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-02T04:16:46.185Z"
  },
@@ -328,12 +328,12 @@
   "id": "bc-nsjul-073023",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-07-30T01:00:00.000Z",
   "durationMinutes": 60,
   "productIds": [],
   "status": "scheduled",
-  "description": "대라천 '참'침향 — NS홈쇼핑 방송",
+  "description": "大羅天「眞」沈香 — NSホームショッピング放送",
   "createdAt": "2026-07-02T04:16:46.185Z",
   "updatedAt": "2026-07-24T05:56:00.112Z",
   "timeTbd": true,
@@ -344,7 +344,7 @@
   "id": "bc-msydgyrs-ojiv8",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-08-14T16:00:00.000Z",
   "durationMinutes": 60,
   "productIds": [
@@ -360,7 +360,7 @@
   "id": "bc-mt877udc-qw319",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-08-24T11:35:00.000Z",
   "durationMinutes": 65,
   "productIds": [
@@ -376,19 +376,19 @@
   "id": "bc-mungw086-4kxqq",
   "broadcastType": "home-shopping",
   "published": true,
-  "channel": "NS홈쇼핑",
+  "channel": "NSホームショッピング",
   "scheduledAt": "2026-09-09T11:35:00.000Z",
   "durationMinutes": 65,
   "productIds": [
    "cham-oil-capsule"
   ],
   "status": "ended",
-  "description": "[9월 Live 방송] 조엘라이프 대라천 ‘참’침향오일 방송",
+  "description": "[9月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【LIVE 방송 9월 1탄】대라천 ‘참’침향 오일 방송",
-   "summary": "100% 베트남산 '아갈로차' 침향오일 캡슐 제품",
+   "headline": "【LIVE放送 9月第1弾】大羅天「眞」沈香オイル放送",
+   "summary": "100%ベトナム産「アガロチャ」沈香オイルカプセル製品",
    "updatedAt": "2026-09-30T02:11:05.604Z"
   },
   "createdAt": "2026-09-30T02:09:29.382Z",

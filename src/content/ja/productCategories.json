@@ -1,42 +1,42 @@
 [
  {
   "id": "all",
-  "label": "전체",
+  "label": "すべて",
   "labelEn": "All"
  },
  {
   "id": "오일",
-  "label": "침향오일",
+  "label": "沈香オイル",
   "labelEn": "Essential Oil"
  },
  {
   "id": "환",
-  "label": "침향환",
+  "label": "沈香丸（チンヒャンファン）",
   "labelEn": "Pill"
  },
  {
   "id": "수",
-  "label": "침향수",
+  "label": "沈香水（チンヒャンス）",
   "labelEn": "Water"
  },
  {
   "id": "차",
-  "label": "침향차",
+  "label": "沈香茶",
   "labelEn": "Tea"
  },
  {
   "id": "스틱",
-  "label": "침향 스틱",
+  "label": "沈香スティック",
   "labelEn": "Stick"
  },
  {
   "id": "향",
-  "label": "침향 선향",
+  "label": "沈香線香",
   "labelEn": "Incense"
  },
  {
   "id": "팔찌",
-  "label": "침향 팔찌",
+  "label": "沈香ブレスレット",
   "labelEn": "Prayer Beads"
  }
 ]
