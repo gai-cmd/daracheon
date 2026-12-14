@@ -330,7 +330,7 @@ export function NewsFeed({ items, limit = 5, head }: { items: FeedItem[]; limit?
         <span className={styles.feedTitle}>{it.title}</span>
         <span className={styles.feedMeta}>
           {it.date}
-          {it.source ? ` · ${it.source}` : ''}
+          {it.source ? `・${it.source}` : ''}
         </span>
       </>
     );

@@ -8,7 +8,7 @@
    "cham-oil-capsule"
   ],
   "status": "scheduled",
-  "description": "NSホームショッピング（韓国のテレビショッピング）のローンチ記念特別価格として、中間流通を大胆に省きました。",
+  "description": "中間流通を省くことで、NSホームショッピング（韓国のテレビショッピング）での販売開始を記念した特別価格を実現しました。",
   "createdAt": "2026-04-21T07:48:52.614Z",
   "updatedAt": "2026-06-16T01:58:21.687Z",
   "livestreamUrl": "https://youtu.be/a9zgxc3cmgE?si=Z5l_P21_hjNbxol4",
@@ -52,9 +52,9 @@
     "안태환（アン・テファン）",
     "심선아（シム・ソナ）"
    ],
-   "recordingAt": "2026年5月7日（木）午後12時",
+   "recordingAt": "2026年5月7日（木）正午",
    "vcrAt": "2026年4月28日（火）",
-   "synopsis": "[パーフェクトライフ] 第287回では、沈香のさまざまな効能と、本物の沈香を見分ける基準となる学名（Agallocha、アガロチャ）をはじめ、沈香の主な産地、そしてオイルの正しい使い方と推奨摂取量までを確かめていきます。"
+   "synopsis": "『パーフェクトライフ』第287回では、沈香の特徴や、本物の沈香を見分ける基準となる学名（Agallocha、アガロチャ）をはじめ、沈香の主な産地や、オイルの正しい使い方、摂取量の目安についてもご紹介します。"
   },
   "broadcastType": "sponsored",
   "published": false,
@@ -77,7 +77,7 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "description": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
@@ -102,7 +102,7 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "description": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
@@ -127,11 +127,11 @@
   "specialPrice": 300000,
   "regularPrice": 1290000,
   "discountRate": 77,
-  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "description": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【LIVE放送 6月第4弾】大羅天「眞」沈香オイル放送",
+   "headline": "【ライブ放送 6月第4弾】大羅天「眞」沈香オイル放送",
    "updatedAt": "2026-06-23T03:05:58.133Z"
   },
   "createdAt": "2026-05-27T12:46:14.396Z",
@@ -159,9 +159,9 @@
    "enabled": true,
    "isPublic": true,
    "updatedAt": "2026-06-15T03:09:48.642Z",
-   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送"
+   "headline": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送"
   },
-  "description": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "description": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "host": "이서영（イ・ソヨン）ほか",
   "soldOut": false
  },
@@ -180,8 +180,8 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
-   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
+   "headline": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "ベトナム産の沈香（学名：Aquilaria agallocha Roxburgh）を100%使用しています。",
    "updatedAt": "2026-06-15T03:10:14.354Z"
   },
   "createdAt": "2026-06-15T01:14:21.964Z",
@@ -205,8 +205,8 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
-   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
+   "headline": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "ベトナム産の沈香（学名：Aquilaria agallocha Roxburgh）を100%使用しています。",
    "updatedAt": "2026-06-15T01:26:10.831Z"
   },
   "createdAt": "2026-06-15T01:20:48.110Z",
@@ -227,8 +227,8 @@
   "regularPrice": 1290000,
   "discountRate": 77,
   "preview": {
-   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
-   "summary": "アキラリア・アガロチャ・ロクスバーグ（Aquilaria agallocha Roxburgh）品種の、100%ベトナム産沈香です。",
+   "headline": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "summary": "ベトナム産の沈香（学名：Aquilaria agallocha Roxburgh）を100%使用しています。",
    "updatedAt": "2026-06-21T02:30:18.081Z",
    "enabled": true,
    "isPublic": true
@@ -253,7 +253,7 @@
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "[6月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
+   "headline": "【6月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイルカプセル放送",
    "updatedAt": "2026-06-21T02:10:17.666Z"
   },
   "createdAt": "2026-06-21T02:10:17.666Z",
@@ -383,12 +383,12 @@
    "cham-oil-capsule"
   ],
   "status": "ended",
-  "description": "[9月 Live放送] ZOEL LIFE 大羅天「眞」沈香オイル放送",
+  "description": "【9月のライブ放送】 ZOEL LIFE 大羅天「眞」沈香オイル放送",
   "preview": {
    "enabled": true,
    "isPublic": true,
-   "headline": "【LIVE放送 9月第1弾】大羅天「眞」沈香オイル放送",
-   "summary": "100%ベトナム産「アガロチャ」沈香オイルカプセル製品",
+   "headline": "【ライブ放送 9月第1弾】大羅天「眞」沈香オイル放送",
+   "summary": "ベトナム産アガロチャ種の沈香のみを使用した「眞」沈香オイルカプセル",
    "updatedAt": "2026-09-30T02:11:05.604Z"
   },
   "createdAt": "2026-09-30T02:09:29.382Z",

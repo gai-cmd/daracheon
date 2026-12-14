@@ -51,7 +51,7 @@ interface ReviewsHero {
 const DEFAULT_REVIEWS_HERO: ReviewsHero = {
   kicker: 'TESTIMONIALS',
   titleKr: 'お客様の声',
-  lede: 'ZOEL LIFEの沈香をご体験いただいたお客様からの、大切なお声をご紹介します。',
+  lede: 'ZOEL LIFEの沈香をお試しいただいたお客様の声をご紹介します。',
 };
 
 export default async function JaReviewsPage() {
@@ -157,7 +157,7 @@ export default async function JaReviewsPage() {
       {/* CTA */}
       <section className="py-20 px-6 bg-white text-center">
         <RevealOnScroll>
-          <h2 className="font-serif text-2xl mb-5">あなたの沈香体験をお聞かせください</h2>
+          <h2 className="font-serif text-2xl mb-5">沈香をお試しになったご感想をお聞かせください</h2>
           <p className="text-sm text-neutral-500 mb-6 max-w-md mx-auto">
             ZOEL LIFE製品をご購入いただいた方のご感想は、これから製品を選ぶお客様にとって大きな参考になります。
           </p>

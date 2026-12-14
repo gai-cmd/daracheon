@@ -19,7 +19,7 @@ interface FaqItemWithMeta extends FaqItem {
 export const metadata: Metadata = {
   title: { absolute: "会社概要 — 株式会社 ZOEL LIFE | 大羅天「眞」沈香" },
   description:
-    '大羅天（タラチョン）ZOEL LIFE（株式会社 ZOEL LIFE）の会社概要・お問い合わせ・FAQ・アクセス。ベトナム5地域の直営農場200ha、25年以上 — 産地から製品まで自社で運営するプレミアム沈香専門ブランドです。',
+    '沈香ブランド「大羅天（タラチョン）」を展開する株式会社 ZOEL LIFEの会社概要・お問い合わせ・よくあるご質問・アクセス。ベトナム5地域に総面積200haの直営農場を構え、25年以上にわたり栽培から製品化までを自社で手がける高級沈香専門ブランドです。',
   keywords: [
     '大羅天', '大羅天 会社', '大羅天 本社', 'ZOEL LIFE', 'ZOEL LIFE 会社', '株式会社 ZOEL LIFE', 'ZOEL LIFE 会社概要',
     '沈香 会社', '沈香 専門会社', '沈香 ブランド 会社',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     locale: 'ja_JP',
     images: [{
       url: 'https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/company-hero-default.jpg',
-      alt: '株式会社 ZOEL LIFE 大羅天 — ベトナム直営25年以上のプレミアム沈香ブランド',
+      alt: '株式会社 ZOEL LIFE 大羅天 — ベトナムで25年以上にわたり農場を直営する高級沈香ブランド',
     }],
   },
   twitter: {
@@ -61,7 +61,7 @@ const companyJsonLd = {
       name: '株式会社 ZOEL LIFE（ZOEL LIFE Co., Ltd.）',
       alternateName: ['大羅天', 'ZOEL LIFE', '大羅天（タラチョン）'],
       description:
-        'ベトナム5地域の直営農場を基盤とする大羅天「眞」沈香を輸入・販売する、株式会社 ZOEL LIFEの本社。',
+        'ベトナム5地域の直営農場で生産した大羅天「眞」沈香を輸入・販売する、株式会社 ZOEL LIFEの本社。',
       url: 'https://zoellife.com',
       // 로고/대표 이미지는 우리 인프라에 실제로 존재하는 파일만 참조한다.
       // (이전: /images/logo.png · /images/og-default.jpg 는 파일 없음 — 404)
@@ -76,9 +76,9 @@ const companyJsonLd = {
       },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '벚꽃로36길 30, 1511호',
-        addressLocality: '금천구',
-        addressRegion: '서울특별시',
+        streetAddress: 'ポッコッ路36ギル30、1511号',
+        addressLocality: '衿川区',
+        addressRegion: 'ソウル特別市',
         addressCountry: 'KR',
       },
       openingHoursSpecification: [
@@ -134,7 +134,7 @@ const DEFAULT_HERO: CompanyHero = {
   titleLine1: '本物を証明することに',
   titleEmphasis: '25年を捧げて',
   lede:
-    '大羅天 ZOEL LIFE Co., Ltd. — ベトナムの直営農場を基盤とする沈香専門企業です。産地から製品まで全工程を自社で運営し、韓国食品医薬品安全処（MFDS）告示の規格集に収載された公式の沈香のみを取り扱います。',
+    '大羅天 ZOEL LIFE Co., Ltd. — ベトナムの直営農場を基盤とする沈香専門企業です。原料の栽培から製品化までの全工程を自社で管理し、韓国食品医薬品安全処（MFDS）が告示した規格集に記載のある沈香のみを取り扱っています。',
 };
 
 const DEFAULT_CHAPTERS: CompanyChapter[] = [
@@ -142,19 +142,19 @@ const DEFAULT_CHAPTERS: CompanyChapter[] = [
     num: '01',
     tag: 'About',
     title: '会社概要',
-    body: '大羅天 ZOEL LIFE Co., Ltd.は、ベトナム5地域の直営農場を基盤とする大羅天「眞」沈香を輸入・販売する沈香専門企業です。「本物を証明する」というただ一つの原則のもと、25年にわたり産地・原料・製造・試験の4段階検証体制を築いてきました。',
+    body: '大羅天 ZOEL LIFE Co., Ltd.は、ベトナム5地域の直営農場で生産した大羅天「眞」沈香を輸入・販売する沈香専門企業です。「本物を証明する」というただ一つの原則のもと、25年にわたり産地・原料・製造・試験の4段階検証体制を築いてきました。',
   },
   {
     num: '02',
     tag: 'Leadership',
     title: '代表者 · 박병주（パク・ビョンジュ）',
-    body: '株式会社 ZOEL LIFE 代表者 박병주（パク・ビョンジュ）。原料の生産からブランド企画、マーケティング、オンライン・オフライン流通、カスタマーサービスに至るまで、全工程を責任をもって管理しています。',
+    body: '株式会社 ZOEL LIFE 代表者 박병주（パク・ビョンジュ）。原料の生産からブランド企画、マーケティング、オンライン・実店舗での販売、カスタマーサービスに至るまで、全工程を責任をもって管理しています。',
   },
   {
     num: '03',
     tag: '認証',
     title: '公式認証・登録',
-    body: 'CITES登録 VN-2008-AAR-003 · ベトナム農業省 輸出許可 EXP-VN-2024-112 · 韓国食品医薬品安全処（MFDS）健康機能食品 専門製造業許可 · ISO 22000 食品安全マネジメントシステム · HACCP認証製造施設。すべての認証書は、本社またはホームページの〈検証〉メニューで原本をご確認いただけます。',
+    body: 'CITES登録 VN-2008-AAR-003 · ベトナム農業省 輸出許可 EXP-VN-2024-112 · 韓国食品医薬品安全処（MFDS）健康機能食品 専門製造業許可 · ISO 22000 食品安全マネジメントシステム · HACCP認証製造施設。すべての認証書は、本社または当サイトの「検証」メニューで証明書の原本画像をご確認いただけます。',
   },
 ];
 

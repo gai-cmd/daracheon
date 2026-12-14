@@ -14,7 +14,7 @@ import { JA_LOCALE, JA_SITE_NAME, JA_SITE_URL, SITE_URL } from '../products/_lib
 
 // 메타 설명(111자) — 이 페이지의 섹션 제목·히어로 문구에 이미 있는 사실만으로 구성.
 const GUIDE_DESCRIPTION =
-  '大羅天「眞」沈香オイル製品のお召し上がり方・原材料・保管方法・ご注意・製造元および輸入元を、大きな文字で一か所にまとめました。Aquilaria agallocha (Roxb) 種から採れた沈香オイルのみを使用しています。';
+  '大羅天「眞」沈香オイル製品のお召し上がり方・原材料・保管方法・ご注意・製造元および輸入元を、大きな文字で一か所にまとめました。Aquilaria agallocha (Roxb) から抽出した沈香オイルのみを使用しています。';
 
 export const metadata: Metadata = {
   title: { absolute: '製品詳細 · お召し上がり方ガイド | 大羅天「眞」沈香' },
@@ -55,7 +55,7 @@ export default async function JaGuidePage() {
       return link ? [link] : [];
     }),
     { href: '/agarwood-oil', label: '沈香オイル', desc: '72時間の蒸留でつくる沈香オイル — 選び方と使い方' },
-    { href: '/brand-story', label: 'ブランドストーリー', desc: '20年の原則と生産工程、認証' },
+    { href: '/brand-story', label: 'ブランドストーリー', desc: '20年にわたり守り続けてきた原則と生産工程、認証' },
   ].map((l) => ({ ...l, href: jaHref(l.href) }));
 
   const breadcrumbJsonLd = {
@@ -80,7 +80,7 @@ export default async function JaGuidePage() {
             </h1>
             <p className={styles.lede} style={{ lineHeight: 2, maxWidth: 900 }}>
               大羅天<span style={{ color: 'var(--accent)' }}>「眞」</span>沈香オイルは、{' '}
-              <i>Aquilaria agallocha</i> (Roxb) 種から採れた沈香オイルのみを使用し、
+              <i>Aquilaria agallocha</i> (Roxb) から抽出した沈香オイルのみを使用し、
               お客様の健康を第一に考え、衛生的な施設で厳格な品質管理のもとに製造した製品です。{' '}
               <strong style={{ color: 'var(--accent)', fontWeight: 400 }}>その品質を保証いたします。</strong>
             </p>

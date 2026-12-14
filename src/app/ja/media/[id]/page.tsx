@@ -26,13 +26,12 @@ export async function generateMetadata(
   const items = await readJaList<MediaItem>('media');
   const item = items.find((m) => m.id === id);
   // 루트 layout 의 title.template 이 브랜드를 붙이므로 여기서는 브랜드 꼬리를 달지 않는다.
-  // robots 는 /ja 레이아웃(noindex)에 맡긴다 — 여기서 따로 지정하지 않는다.
   if (!item) return { title: 'メディア' };
   return {
     title: `${item.title} — ${item.source}`,
     description: item.excerpt ?? `${item.source} (${item.date})`,
     alternates: { canonical: `${SITE_URL}/ja/media/${id}` },
-    openGraph: item.image ? { images: [item.image] } : undefined,
+    openGraph: { locale: 'ja_JP', type: 'article', ...(item.image ? { images: [item.image] } : {}) },
   };
 }
 
@@ -62,7 +61,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
       ? {
           '@context': 'https://schema.org',
           '@type': 'VideoObject',
-          inLanguage: 'ja-JP',
+          // inLanguage 생략: 원본 영상이 한국어·베트남어일 수 있어, 언어를 확인한 경우에만 지정한다.
           name: item.title,
           description: item.excerpt ?? item.title,
           thumbnailUrl: item.image,
@@ -183,7 +182,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
                 元の記事を見る →
               </a>
               <p style={{ marginTop: 12, fontSize: '0.78rem', color: 'rgba(255,255,255,0.45)' }}>
-                {item.source}の元のページに移動します（新しいタブ）。
+                {item.source}の掲載ページが新しいタブで開きます。
               </p>
             </div>
           )}
@@ -197,7 +196,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
       {related.length > 0 && (
         <section className={`${styles.chapter} ${styles.chapterAlt}`}>
           <div className={styles.wrap}>
-            <h3 style={{ marginBottom: 20 }}>同じカテゴリーのほかのメディア</h3>
+            <h3 style={{ marginBottom: 20 }}>同じカテゴリーの関連コンテンツ</h3>
             <div
               style={{
                 display: 'grid',

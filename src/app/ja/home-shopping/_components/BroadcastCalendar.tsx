@@ -92,7 +92,7 @@ function MonthGrid({
     <div className={styles.calMonth}>
       {showName && (
         <div className={styles.calMonthName}>
-          {viewYear}<span className={styles.calMonthDot}>·</span>{viewMon}月
+          {viewYear}年{viewMon}月
         </div>
       )}
       <div className={styles.calGrid}>
@@ -187,7 +187,7 @@ export default function BroadcastCalendar({
 
   const monthA = viewMonth;
   const monthB = viewMonth + 1;
-  const monthBarLabel = `${Math.floor(monthA / 12)}年 ${(monthA % 12) + 1}月 – ${(monthB % 12) + 1}月`;
+  const monthBarLabel = `${Math.floor(monthA / 12)}年${(monthA % 12) + 1}月〜${(monthB % 12) + 1}月`;
 
   // 예정·지난 구분 없이 전체를 시간순(오름차순)으로. 지난 방송은 흐리게 표시한다.
   const list = useMemo(() => {
@@ -308,7 +308,7 @@ export default function BroadcastCalendar({
                           {b.discountRate ? ` · −${b.discountRate}%` : ''}
                         </>
                       ) : (
-                        '特別価格は放送中に公開'
+                        '特別価格は番組内でご案内'
                       )}
                       {b.host ? <span className={styles.calRowHost}> · {b.host}</span> : null}
                     </div>

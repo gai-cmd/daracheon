@@ -14,10 +14,10 @@ export function isTranslated(v: string | undefined | null): v is string {
 const NAV_LABELS_JA: Record<string, string> = {
   '/about-agarwood': '沈香について',
   '/brand-story': 'ブランドストーリー',
-  '/media': '沈香農園ストーリー',
+  '/media': '沈香農場の物語',
   '/products': '製品紹介',
-  '/home-shopping': 'On-Air特設',
-  '/naver-live': 'NAVERライブ',
+  '/home-shopping': 'テレビショッピング特設ページ',
+  '/naver-live': 'NAVERショッピングライブ',
   '/company': '会社概要',
   '/blog': 'ブログ',
   '/reviews': 'お客様の声',
@@ -28,7 +28,7 @@ const NAV_LABELS_JA: Record<string, string> = {
 };
 
 export function jaNavLabel(href: string, fallback: string): string {
-  return NAV_LABELS_JA[href] ?? fallback;
+  return NAV_LABELS_JA[href] ?? (isTranslated(fallback) ? fallback : 'その他');
 }
 
 // 제품 분류 id(한국어 키, 데이터 키라 번역하지 않음) → 일본어 라벨 기본값.
@@ -51,5 +51,5 @@ const JA_CATEGORY_JSON = new Map(
 export function jaCategoryLabel(id: string, fallback?: string): string {
   const fromJson = JA_CATEGORY_JSON.get(id);
   if (isTranslated(fromJson)) return fromJson;
-  return CATEGORY_LABELS_JA[id] ?? fallback ?? id;
+  return CATEGORY_LABELS_JA[id] ?? (isTranslated(fallback) ? fallback : 'その他');
 }

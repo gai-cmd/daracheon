@@ -5,7 +5,7 @@
  "nameVi": "Đại La Thiên",
  "slogan": "プレミアム沈香専門ブランド",
  "sloganEn": "Premium Agarwood Since 2003",
- "description": "大羅天（タラチョン）は、ベトナム最高級のAquilaria agallocha沈香を自ら栽培・加工・流通まで手がける、プレミアム沈香専門ブランドです。",
+ "description": "大羅天（タラチョン）は、ベトナムで最高級の沈香樹（Aquilaria agallocha）の栽培から、沈香の加工・流通までを自社で手がける、プレミアム沈香専門ブランドです。",
  "url": "https://www.daracheon.com",
  "email": "",
  "logo": "/images/logo.png",
@@ -47,50 +47,50 @@
    "name": "GC-MS分析認証",
    "nameEn": "GC-MS Analysis",
    "icon": "⬡",
-   "description": "ガスクロマトグラフィー質量分析法により、β-Selineneなどの主要成分を定量的に検証しています。"
+   "description": "ガスクロマトグラフィー質量分析法により、β-Selineneなどの主要成分の含有量を測定しています。"
   },
   {
    "name": "個体追跡システム",
    "nameEn": "Tree Tracking",
    "icon": "◈",
-   "description": "400万本の一本一本に固有番号を付与し、原木ごとの履歴を完全に管理しています。"
+   "description": "400万本の沈香樹1本ごとに固有の個体追跡番号を付与し、原木ごとの履歴を管理しています。"
   },
   {
    "name": "ベトナム政府認証",
    "nameEn": "Vietnam Government",
    "icon": "◇",
-   "description": "ベトナム政府による公式のA. agallocha品種認証を取得した農場です。"
+   "description": "当農場は、A. agallochaの品種についてベトナム政府の正式な認証を取得しています。"
   },
   {
    "name": "大韓薬典（KP）適合",
    "nameEn": "Korean Pharmacopoeia",
    "icon": "▣",
-   "description": "大韓薬典（KP）の基準を満たし、医薬品原料としても使用できる等級です。"
+   "description": "韓国の大韓薬典（KP）の基準を満たし、韓国で医薬品原料としても使用できる等級です。"
   },
   {
    "name": "Asia's 10 Leading Brand",
    "nameEn": "Asia Leading Brand",
    "icon": "★",
-   "description": "Asia's 10 Leading Pioneering Brandに選ばれ、グローバルな認知度を獲得しました。"
+   "description": "Asia's 10 Leading Pioneering Brandに選ばれ、国際的にも知られるようになりました。"
   }
  ],
  "awards": [
   "Asia's 10 Leading Pioneering Brand",
   "グッドモーニング経済（韓国の経済メディア）選定 優秀企業",
-  "盆唐チャセン韓方病院 認証"
+  "盆唐チャセン韓方病院（韓国の韓方医療機関）による認証"
  ],
  "process": [
   {
    "step": 1,
-   "title": "産地直営管理",
+   "title": "直営農場での栽培管理",
    "titleEn": "Farm Management",
-   "description": "ベトナム4地域の農場でA. agallochaのみを専門に栽培し、個体ごとの生育履歴を追跡しています。"
+   "description": "ベトナム4地域の直営農場でA. agallochaのみを栽培し、沈香樹1本ごとの生育履歴を追跡しています。"
   },
   {
    "step": 2,
    "title": "収穫と選別",
    "titleEn": "Harvesting",
-   "description": "20年以上熟成した木だけを選び抜き、沈水テストによって本物の等級を見極めます。"
+   "description": "20年以上熟成した木だけを選び抜き、水に沈むかどうかを調べ、沈香の真贋と等級を見極めます。"
   },
   {
    "step": 3,
@@ -119,12 +119,12 @@
  "phone": "",
  "foundingDate": "",
  "seo": {
-  "metaTitle": "ZOEL LIFE 大羅天「眞」沈香 | ベトナム産アガロチャの正規品沈香",
+  "metaTitle": "ZOEL LIFE 大羅天「眞」沈香 | ベトナム産の正規品沈香（アガロチャ種）",
   "metaDescription": "ZOEL LIFE 大羅天「眞」沈香。韓国食品医薬品安全処（MFDS）告示の学名 Aquilaria agallocha Roxburgh、ベトナム5地域の直営農場200ha。",
-  "keywords": "沈香, 大羅天, 眞沈香, ZOEL LIFE, 株式会社 ZOEL LIFE, 沈香 効能, 沈香オイル, 沈香カプセル, 沈香丸, 沈香丹, 沈香線香, 沈香水, 沈香茶, 沈香スティック, ベトナム沈香, ベトナム直営沈香, プレミアム沈香, 本物の沈香, 正規品沈香, Aquilaria agallocha Roxburgh, アキラリア・アガロチャ・ロクスバーグ, MFDS 沈香, 薬典 沈香, CITES 沈香, 沈香 購入, 沈香 卸売, 沈香 B2B, 沈香 OEM, ハティン 沈香, ドンナイ 沈香, ニャチャン 沈香",
+  "keywords": "沈香, 大羅天, 「眞」沈香, ZOEL LIFE, 株式会社 ZOEL LIFE, 沈香 効能, 沈香オイル, 沈香カプセル, 沈香丸, 沈香丹, 沈香線香, 沈香水, 沈香茶, 沈香スティック, ベトナム沈香, ベトナム直営沈香, プレミアム沈香, 本物の沈香, 正規品沈香, Aquilaria agallocha Roxburgh, アキラリア・アガロチャ・ロクスバーグ, MFDS 沈香, 薬典 沈香, CITES 沈香, 沈香 購入, 沈香 卸売, 沈香 B2B, 沈香 OEM, ハティン 沈香, ドンナイ 沈香, ニャチャン 沈香",
   "ogImage": "https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/pages/1777360750493-65e9701d77d0ff3b1901.png"
  },
- "brandDesc": "ZOEL LIFEの大羅天「眞」沈香は、ベトナムの直営農場を基盤とする沈香専門企業によって生産されています。原産地から製品まで全工程を自社で運営し、大韓民国の公式文書である韓国食品医薬品安全処（MFDS）告示の『大韓民国薬典外韓薬（生薬）規格集』『食品公典』、同処発行の『韓薬材官能検査解説書』『原色韓薬材鑑別図鑑』、そして韓国韓医学研究院 韓薬資源研究センターに登録された公式の沈香のみを取り扱っています。",
+ "brandDesc": "ZOEL LIFEの大羅天「眞」沈香は、ベトナムに直営農場を持つ沈香専門企業が生産しています。原料の栽培から製品の加工・流通までを自社で一貫して手がけ、大韓民国の公式文書である韓国食品医薬品安全処（MFDS）告示の『大韓民国薬典外韓薬（生薬）規格集』『食品公典』、同処発行の『韓薬材官能検査解説書』『原色韓薬材鑑別図鑑』、そして韓国韓医学研究院 韓薬資源研究センターに学名が記載されている沈香のみを取り扱っています。",
  "mailOrderReg": "第2026-ソウル衿川-0438号",
  "importBizReg": "第20260001680号",
  "privacyOfficer": "김승현（キム・スンヒョン）"

@@ -62,10 +62,10 @@ const DEFAULT_HOME_SHOPPING_HERO: HomeShoppingHero = {
 };
 
 const DEFAULT_NS_HEAD: NsHead = {
-  kicker: 'NS Shop+ · 放送制作映像',
+  kicker: 'NS Shop+ · 番組制作チームによるブランド映像',
   titleLead: 'NSホームショッピングが描いた ',
   titleEmphasis: '大羅天沈香',
-  lede: 'NSホームショッピングが自ら制作したブランド映像4本をご覧いただけます。ベトナム現地の採取現場から문경수（ムン・ギョンス）代表のインタビュー、ショールームツアーまで——放送では伝えきれなかった「本物の沈香」のディテールをご確認ください。',
+  lede: 'NSホームショッピングが自ら制作したブランド映像4本をご覧いただけます。ベトナム現地の採取現場から문경수（ムン・ギョンス）代表のインタビュー、ショールームツアーまで。放送ではお伝えしきれなかった、本物の沈香の魅力をご覧ください。',
 };
 
 const DEFAULT_NS_SOLD_OUT: NsSoldOut = {
@@ -74,7 +74,7 @@ const DEFAULT_NS_SOLD_OUT: NsSoldOut = {
   stampLabel: 'SOLD OUT',
   kicker: '完売 · SOLD OUT',
   titleHtml: 'NSホームショッピング創立25周年 <em>お客様感謝プロジェクト</em><br />大羅天「眞」沈香オイル — <em>放送中に完売</em>',
-  body: 'NS Shop+の単独編成でお届けした『大羅天「眞」沈香オイル』の放送は、放送時間内に完売しました。ご支持くださったすべてのお客様に感謝申し上げます。次回の放送は、決まり次第このページでお知らせします。',
+  body: 'NS Shop+の独占放送でご紹介した『大羅天「眞」沈香オイル』は、放送中に完売しました。ご支持くださったすべてのお客様に感謝申し上げます。次回の放送は、決まり次第このページでお知らせします。',
   factChannel: 'NS Shop+',
   factComposition: '大羅天「眞」沈香オイル · 特別価格300,000ウォン',
   factResult: '放送中に完売',
@@ -83,7 +83,7 @@ const DEFAULT_NS_SOLD_OUT: NsSoldOut = {
 const DEFAULT_NS_HERO_FALLBACK: NsHeroFallback = {
   tag: 'REPLAY · NSホームショッピング 放送の見逃し配信',
   titleHtml: 'NSホームショッピング — <em>大羅天「眞」沈香オイル</em><br />放送中に<em>完売</em>しました',
-  body: 'NS Shop+創立25周年 お客様感謝プロジェクトの単独編成は、放送時間内に完売となりました。次回の放送は決まり次第このページでお知らせします。それまでは、NSホームショッピングが自ら制作した放送映像で、大羅天「眞」沈香のディテールをご覧いただけます。',
+  body: 'NSホームショッピング創立25周年のお客様感謝企画として、NS Shop+の独占放送でご紹介した商品は、放送中に完売しました。次回の放送は決まり次第このページでお知らせします。それまでは、NSホームショッピングが自ら制作した放送映像で、大羅天「眞」沈香の魅力を詳しくご覧いただけます。',
   metaChannel: 'NS Shop+',
   metaShow: '創立25周年 お客様感謝プロジェクト',
   metaResult: '放送中に完売',
@@ -95,7 +95,7 @@ const DEFAULT_NS_HERO_FALLBACK: NsHeroFallback = {
 export const metadata: Metadata = {
   title: 'On-Air特設ページ — テレビショッピング放送スケジュール・見逃し配信',
   description:
-    'NSホームショッピング（韓国のテレビショッピング）で放送された大羅天「眞」沈香オイルの放送スケジュール・見逃し配信。完売のお知らせと次回放送のご案内をご確認ください。',
+    'NSホームショッピング（韓国のテレビショッピング）でご紹介する大羅天「眞」沈香オイルの放送予定と見逃し配信。完売のお知らせと次回放送のご案内をご確認ください。',
   keywords: [
     '沈香 テレビショッピング', '大羅天 テレビショッピング', 'ZOEL LIFE テレビショッピング',
     'NSホームショッピング 沈香', 'NS Shop+ 沈香',
@@ -109,7 +109,7 @@ export const metadata: Metadata = {
     siteName: '大羅天 ZOEL LIFE',
     locale: 'ja_JP',
     title: 'On-Air特設ページ — テレビショッピング放送スケジュール・見逃し配信',
-    description: 'NSホームショッピングで放送された大羅天「眞」沈香オイルの放送スケジュール・見逃し配信と完売のお知らせ。',
+    description: 'NSホームショッピングでの大羅天「眞」沈香オイルの放送予定、見逃し配信、完売のお知らせ。',
     images: ['/opengraph-image.jpg'],
   },
   twitter: {
@@ -138,7 +138,7 @@ function buildBroadcastJsonLd(broadcasts: Broadcast[]) {
       item: {
         '@type': 'BroadcastEvent',
         name: `${b.channel} — ${b.description ?? '沈香の放送'}`,
-        inLanguage: 'ja-JP',
+        inLanguage: 'ko-KR',
         startDate: start,
         endDate: end,
         ...(eventStatus ? { eventStatus } : {}),
@@ -223,7 +223,7 @@ const DEFAULT_BROADCASTS: Broadcast[] = [
     specialPrice: 218000,
     regularPrice: 248000,
     discountRate: 12,
-    description: '大羅天「眞」沈香オイルカプセル ローンチ放送 — 過去の放送の見逃し配信。',
+    description: '大羅天「眞」沈香オイルカプセル 発売記念放送の見逃し配信。',
     status: 'ended',
     salesCount: 0,
     feedback: '',
@@ -240,7 +240,7 @@ const DEFAULT_BROADCASTS: Broadcast[] = [
     specialPrice: 398000,
     regularPrice: 480000,
     discountRate: 17,
-    description: '気宝丹（キボダン）— 25年ものの沈香・冬虫夏草・燕の巣を使った最高級の丸薬。',
+    description: '気宝丹（キボダン）— 25年ものの沈香、冬虫夏草、燕の巣を使用した丸粒タイプの食品。',
     status: 'ended',
     salesCount: 0,
     feedback: '',
@@ -274,7 +274,7 @@ const DEFAULT_BROADCASTS: Broadcast[] = [
     specialPrice: 398000,
     regularPrice: 498000,
     discountRate: 20,
-    description: '大羅天「眞」沈香オイルカプセル＋沈香丹（チンヒャンダン）のダブルセット限定構成。',
+    description: '大羅天「眞」沈香オイルカプセル＋沈香丹（チンヒャンダン）の2商品を組み合わせた限定セット。',
     status: 'scheduled',
     salesCount: 0,
     feedback: '',
@@ -325,7 +325,7 @@ const DEFAULT_BROADCASTS: Broadcast[] = [
     specialPrice: 438000,
     regularPrice: 480000,
     discountRate: 9,
-    description: '気宝丹 — 25年ものの沈香・冬虫夏草・燕の巣を合わせた丸薬の限定放送。',
+    description: '気宝丹 — 25年ものの沈香、冬虫夏草、燕の巣を配合した丸粒タイプの食品を特別放送でご紹介。',
     status: 'scheduled',
     salesCount: 0,
     feedback: '',
@@ -342,7 +342,7 @@ const DEFAULT_BROADCASTS: Broadcast[] = [
     specialPrice: 188000,
     regularPrice: 215000,
     discountRate: 13,
-    description: '沈香パラミニャ茶＋沈香水 デイリーウェルネスセット — ギフト向けのプレミアム構成。',
+    description: '沈香パラミニャ茶＋沈香水 デイリーウェルネスセット — 贈り物に適したプレミアムセット。',
     status: 'scheduled',
     salesCount: 0,
     feedback: '',
@@ -415,7 +415,7 @@ const NS_BRAND_VIDEOS_FALLBACK: NsBrandVideo[] = [
   {
     id: 'ns-title',
     kicker: 'OPENING',
-    title: '大羅天沈香 — タイトル',
+    title: '大羅天沈香 — オープニング映像',
     url: 'https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/ns-brand-videos/ns-title-5zHJXMWFYrgkS9w071NjKlJypJLIje.mp4',
   },
   {
@@ -766,7 +766,7 @@ export default async function HomeShoppingPage({
                       )}
                       {si.panels && si.panels.length > 0 && (
                         <div className={styles.synopsisRow}>
-                          <dt>パネル</dt>
+                          <dt>パネリスト</dt>
                           <dd>{si.panels.join(' · ')}</dd>
                         </div>
                       )}
@@ -802,7 +802,7 @@ export default async function HomeShoppingPage({
                 ZOEL LIFEが<em>協賛した番組</em>
               </h2>
               <p className={styles.sponsoredLede}>
-                健やかな中高年のライフスタイルを扱う情報・教養番組『パーフェクト・ライフ』で紹介された「本物の沈香」について、ぜひご覧ください。
+                中高年の健康的な暮らしをテーマにした情報・教養番組『パーフェクト・ライフ』で紹介された「本物の沈香」について、ぜひご覧ください。
               </p>
             </div>
 
@@ -811,7 +811,7 @@ export default async function HomeShoppingPage({
                 const si = b.showInfo ?? {};
                 const cast: Array<{ label: string; names: string[] }> = [];
                 if (si.hosts?.length) cast.push({ label: '司会', names: si.hosts });
-                if (si.panels?.length) cast.push({ label: 'パネル', names: si.panels });
+                if (si.panels?.length) cast.push({ label: 'パネリスト', names: si.panels });
                 if (si.guests?.length) cast.push({ label: 'ゲスト', names: si.guests });
                 if (si.experts?.length) cast.push({ label: '専門家', names: si.experts });
 
@@ -948,7 +948,7 @@ function BroadcastPreviewBlock({ preview }: { preview: NonNullable<Broadcast['pr
 
       {keyPoints.length > 0 && (
         <div className={styles.previewKeys}>
-          <div className={styles.previewKeysHead}>この放送で押さえる沈香のポイント</div>
+          <div className={styles.previewKeysHead}>この放送でご紹介した沈香のポイント</div>
           <ul className={styles.previewKeysList}>
             {keyPoints.map((kp, i) => (
               <li key={i}>{kp}</li>

@@ -1,12 +1,10 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
 import HtmlLang from './HtmlLang';
 
-// 일본어판은 URL 직접 확인 단계 — 검색 노출·언어 전환 버튼 없이 공개 전 검수용으로 둔다.
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+// 일본어판은 검색 노출 대상이다(언어 전환 버튼은 아직 두지 않음).
+// 한국어↔일본어 hreflang 은 sitemap.xml(src/lib/ja/sitemap.ts)이 선언한다.
+// 페이지별 noindex(예: agarwood-edition)는 각 페이지 metadata 가 그대로 유지한다.
 
 // 루트 레이아웃은 Noto Sans/Serif KR 이라 한자가 한국식 자형으로 나온다.
 // /ja 아래에서는 일본어 자형(Noto Sans/Serif JP)을 쓴다. next/font 가 빌드 때 받아 셀프호스트한다(런타임 외부 CDN 없음).

@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/ja/process`,
     siteName: '大羅天 ZOEL LIFE',
     locale: 'ja_JP',
-    title: '沈香農場・生産工程 — ベトナム5農場・200ha直営',
-    description: 'ベトナム5つの直営農場、200ha・400万本。苗木から蒸留までの生産現場。',
+    title: '沈香農場・生産工程 — ベトナムの直営農場5か所・総面積200ha',
+    description: 'ベトナムにある5つの直営農場。総面積200haに400万本の沈香樹が育ちます。苗木から蒸留までの生産現場。',
     images: [{
       url: 'https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/agarwood-farm-hatinh.jpg',
       alt: 'ベトナム5地域・200haの直営沈香農場 — 大羅天の生産工程',
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '沈香農場・生産工程 — ベトナム5農場・200ha直営',
-    description: 'ベトナム5つの直営農場、200ha・400万本。苗木から蒸留までの生産現場。',
+    title: '沈香農場・生産工程 — ベトナムの直営農場5か所・総面積200ha',
+    description: 'ベトナムにある5つの直営農場。総面積200haに400万本の沈香樹が育ちます。苗木から蒸留までの生産現場。',
     images: ['https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/hero/agarwood-farm-hatinh.jpg'],
   },
 };
@@ -84,11 +84,11 @@ interface ProcessData {
 
 const DEFAULT_HERO: ProcessHero = {
   kicker: '沈香農場のお話 · Farm Story',
-  titleLine1: 'ベトナム5農場の',
+  titleLine1: 'ベトナムにある5つの直営農場の',
   titleEmphasis: '200ヘクタール、25年の歳月',
   latLabel: 'Lat 18° N · Ha Tinh, Vietnam',
   lede:
-    'ホーチミンから北へ500km、ベトナム中部のハティン（Ha Tinh）— 年間平均湿度84%、標高300〜600mの亜熱帯林。沈香樹が最も深い樹脂をつくる唯一の気候です。大羅天はこの地で25年にわたり直営農場を運営しています。',
+    'ホーチミンから北へ500km、ベトナム中部のハティン（Ha Tinh）— 年平均湿度84%、標高300〜600mの亜熱帯林。沈香樹の内部に樹脂がじっくりと蓄積するのに適した気候です。大羅天はこの地で25年にわたり直営農場を運営しています。',
 };
 
 // 폴백 기본값 — 데이터(pages.process.chapters)가 비었을 때만 쓰인다.
@@ -97,8 +97,8 @@ const DEFAULT_CHAPTERS: ProcessChapter[] = [
   {
     num: '01',
     tag: 'Location',
-    title: '北緯18° — 沈香の最後の気候帯',
-    body: 'アキラリア・アガロチャ（Aquilaria agallocha Roxburgh）は、北緯10°〜22°の亜熱帯林でのみ天然の樹脂をつくります。ベトナムのハティンはその中でも年間平均降水量2,400mm、霧の日が180日 — 樹脂が最も深く沈着する微気候を備えた、世界最北端の沈香産地です。',
+    title: '北緯18° — 沈香を育む亜熱帯の気候',
+    body: 'アクイラリア・アガロチャ（Aquilaria agallocha Roxburgh）は、北緯10°〜22°の亜熱帯林でのみ天然の樹脂をつくります。ベトナムのハティンはその中でも年平均降水量は2,400mm、年間の霧日数は180日 — 樹脂が木の内部にじっくりと蓄積するのに適した微気候に恵まれた、ベトナム北中部を代表する沈香の産地です。',
     imageAlt: 'ベトナム・ハティン（Ha Tinh）の直営農場',
     imageCaption: 'ハティン · Ha Tinh · 直営農場',
   },
@@ -106,7 +106,7 @@ const DEFAULT_CHAPTERS: ProcessChapter[] = [
     num: '02',
     tag: 'Scale',
     title: '直営200ha · 約400万本',
-    body: '農場は、CITES（絶滅のおそれのある野生動植物の種の国際取引に関する条約）番号 VN-2008-AAR-003で登録された公式の造林地です。平均樹齢18年以上の成木400万本が自然沈着の環境で育っており、毎年平均180本だけを収穫します。',
+    body: '農場は、CITES（ワシントン条約）に基づき、登録番号VN-2008-AAR-003で登録された造林地です。平均樹齢18年以上の成木400万本が、樹脂が自然に蓄積する環境で育っており、収穫するのは年間平均わずか180本です。',
     stats: [
       { value: '200', label: 'ha' },
       { value: '4M', label: 'trees' },
@@ -118,7 +118,7 @@ const DEFAULT_CHAPTERS: ProcessChapter[] = [
     num: '03',
     tag: 'Partnership',
     title: '現地コミュニティとの25年',
-    body: '農場の管理は、ハティン地域62世帯の現地パートナー家族が担っています。25年間ともに働いてきた彼らには、ベトナム現地で最高水準の医療・教育福祉を提供しています。「本物の沈香は、人と自然の両方が健やかであるときにだけ生まれます」',
+    body: '農場の管理は、ハティン地域で提携する地元の62世帯が担っています。25年間ともに働いてきた彼らには、現地で充実した医療・教育面の支援を行っています。「本物の沈香は、人と自然の両方が健やかであるときにだけ生まれます」',
     stats: [{ value: '62', label: 'families' }],
     imageAlt: 'ニャチャン（Nha Trang）の高品質原料産地',
     imageCaption: 'ニャチャン · Nha Trang · 高品質原料産地',
@@ -127,25 +127,25 @@ const DEFAULT_CHAPTERS: ProcessChapter[] = [
     num: '04',
     tag: 'Verification',
     title: '4段階の産地検証',
-    body: 'GPS座標で木ごとの位置を記録し、収穫時には木のIDと樹脂含有量をデータベースに入力します。ベトナム農業省の検査証を取得した後、韓国食品医薬品安全処（MFDS）の輸入通関時にもう一度検証します。製品のLot番号で、これらすべての履歴をどなたでも照会できます。',
+    body: 'GPS座標で木ごとの位置を記録し、収穫時には木のIDと樹脂含有量をデータベースに入力します。ベトナム農業省の検査証を取得した後、韓国への輸入時には、韓国食品医薬品安全処（MFDS）による検査の段階で再度確認します。製品のロット番号で、これらすべての履歴をどなたでも照会できます。',
     stats: [{ value: '4', label: 'steps' }],
-    imageAlt: 'ラムドン（Lam Dong）の高山地帯特化農場',
-    imageCaption: 'ラムドン · Lam Dong · 高山地帯特化農場',
+    imageAlt: 'ラムドン（Lam Dong）の高地栽培に特化した農場',
+    imageCaption: 'ラムドン · Lam Dong · 高地栽培に特化した農場',
   },
 ];
 
 const DEFAULT_VIDEOS: NonNullable<ProcessData['productionVideos']> = {
   num: '05',
   tag: 'Videos',
-  title: '生産映像 — 農場の現場',
-  body: 'ベトナム5地域の直営農場で、植樹から25年の自然熟成まで、Aquilaria agallocha Roxburghの一日を映像で公開します。',
+  title: '映像で見る沈香の生産現場',
+  body: 'ベトナム5地域の直営農場で、植樹から25年にわたる自然熟成まで、沈香樹（Aquilaria agallocha Roxburgh）が育つ農場の様子を映像でご紹介します。',
   items: [
     { id: '1nhqc4UMyUUgBJKwMBX8pPabVgj_M231g', title: 'ハティン省の大規模栽培地 ドローン撮影' },
-    { id: '1oKXg0SyCbFy63C8hzQrPBs7THV4xIROE', title: '沈香樹の植樹・灌水ルーティン' },
+    { id: '1oKXg0SyCbFy63C8hzQrPBs7THV4xIROE', title: '沈香樹の植え付けと日々の水やり' },
     { id: '1p8OQBwzt57lH6mF8zZFDMuAGttqNATze', title: 'ドンナイ省の戦略栽培拠点' },
     { id: '1IuUk2qrtyhE831wIZhFZkGngDx_hfON7', title: 'ニャチャンの高品質原料産地' },
     { id: '1dBm27G-X2cLWy5ISGCMcpRXRzsFlLlwg', title: 'フーコックの海洋性気候の栽培地' },
-    { id: '13zJY7WQ6rVNQVAROdcgle4M5FQhvQ1fJ', title: 'ラムドンの高山地帯特化農場' },
+    { id: '13zJY7WQ6rVNQVAROdcgle4M5FQhvQ1fJ', title: 'ラムドンの高地栽培に特化した農場' },
   ],
 };
 
@@ -153,15 +153,15 @@ const DEFAULT_CERTS: NonNullable<ProcessData['certifications']> = {
   num: '06',
   tag: 'Certifications',
   title: '信頼の証 — 世界が認める品質',
-  body: 'CITES栽培施設の登録から、TSL ISO/IEC 17025:2017の安全性試験、重金属8種すべて不検出まで。大羅天のすべての製品は、Lot番号で履歴を照会できます。',
+  body: 'CITES栽培施設の登録から、ISO/IEC 17025:2017に基づくTSLの試験体制で実施した安全性試験、重金属8種すべて不検出まで。大羅天のすべての製品は、ロット番号で履歴を照会できます。',
   sections: [
     {
       title: '国際取引・技術特許',
-      items: ['CITES IIA-DNI-007', '樹脂誘導特許 #12835'],
+      items: ['CITES IIA-DNI-007', '樹脂誘導特許 第12835号'],
     },
     {
       title: '品質保証',
-      items: ['Organic', 'HACCP', 'OCOP', '2025 アジア10大ブランド'],
+      items: ['Organic', 'HACCP', 'OCOP', '2025年 アジアのトップ10ブランドに選出'],
     },
     {
       title: '安全性試験',
@@ -233,7 +233,7 @@ export default async function JaProcessPage() {
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '沈香農場・生産工程 — ベトナム5農場・200ha直営',
+    headline: '沈香農場・生産工程 — ベトナムの直営農場5か所・総面積200ha',
     description: hero.lede,
     image: hero.heroImage ?? chapters[0]?.imageSrc,
     inLanguage: 'ja-JP',
@@ -587,7 +587,7 @@ export default async function JaProcessPage() {
           { href: jaHref('/vietnam-agarwood'), label: 'ベトナム沈香', desc: '千年の文献が記す沈香の主産地、ベトナム' },
           { href: jaHref('/agarwood-oil'), label: '沈香オイル', desc: 'ドンナイ直営工場の72時間蒸留工程' },
           { href: jaHref('/about-agarwood'), label: '沈香とは？', desc: '学名・形成過程・文献で見る沈香' },
-          { href: jaHref('/showroom'), label: '大羅天 ショールーム', desc: 'ベトナム・ドンナイの直営沈香展示場' },
+          { href: jaHref('/showroom'), label: '大羅天 ショールーム', desc: 'ベトナム・ドンナイの沈香直営ショールーム' },
         ]}
       />
     </>

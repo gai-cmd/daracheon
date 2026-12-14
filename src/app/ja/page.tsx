@@ -7,6 +7,7 @@ import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
 import { isOwnAsset, parseEmphasis, safeHref } from '@/lib/home-main';
 import { collectOfficialVideos } from '@/lib/home-videos';
+import { withJaVideoTitles } from '@/lib/ja/video-titles';
 import { YOUTUBE_STORE, type YoutubeStore } from '@/lib/youtube-sync';
 import { feedDateKey, feedDateLabel, type FeedItem } from '@/lib/home-feed';
 import JsonLd from '@/components/ui/JsonLd';
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
   // Naver 검색엔진 사이트 설명 가이드라인: 80자 이내.
   // (긴 본문은 OG description / FAQ schema / 본문 카피로 보강.)
   description:
-    'ベトナム5地域の直営農場で25年以上育てた学名 Aquilaria agallocha Roxburgh の沈香。沈香オイル・沈香丹・沈香水。',
+    'ベトナムにある5か所の直営農場で25年以上育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる沈香。沈香オイル・沈香丹・沈香水。',
   alternates: { canonical: '/ja' },
   openGraph: {
     type: 'website',
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     siteName: '大羅天 ZOEL LIFE',
     title: 'ZOEL LIFE 大羅天「眞」沈香｜ベトナム沈香・沈香オイル',
     description:
-      'ベトナム5地域の直営農場で25年以上育てた学名 Aquilaria agallocha Roxburgh の沈香。沈香オイル・沈香丹・沈香水。',
+      'ベトナムにある5か所の直営農場で25年以上育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる沈香。沈香オイル・沈香丹・沈香水。',
     images: ['https://zoellife.com/opengraph-image.jpg'],
   },
 };
@@ -94,7 +95,7 @@ const homeJsonLd = {
     imageObject({
       id: `${PAGE_URL}#primary-image`,
       url: `${SITE_URL}/opengraph-image.jpg`,
-      caption: '大羅天 ZOEL LIFE ― ベトナム直営25年以上、学名 Aquilaria agallocha Roxburgh の正規品沈香',
+      caption: '大羅天 ZOEL LIFE ― ベトナムで25年以上にわたり直営農場で育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる正規品の沈香',
     }),
     {
       '@type': 'BreadcrumbList',
@@ -114,7 +115,7 @@ const TOPIC_LINKS = [
   { href: '/vietnam-agarwood', label: 'ベトナム沈香 ― 産地と歴史' },
   { href: '/agarwood-oil', label: '沈香オイル ― 蒸留と選び方' },
   { href: '/agarwood-benefits', label: '沈香の効能 ― 研究と伝統文献' },
-  { href: '/agarwood-hwan', label: '沈香丸 ― 沈香丹の含有量と召し上がり方' },
+  { href: '/agarwood-hwan', label: '沈香丸（チンヒャンファン） ― 沈香丹（チンヒャンダン）の沈香含有量とお召し上がり方' },
   { href: '/agarwood-tea', label: '沈香茶 ― 淹れ方と選び方' },
   { href: '/about-agarwood#tab-1', label: '本物の沈香の見分け方' },
 ];
@@ -175,18 +176,17 @@ function renderTitle(src: string): ReactNode[] {
 
 /**
  * 인트로 부제 표기 → JSX. 줄바꿈은 데스크톱에서만 꺾이고(brDesk), *구절* 은 한 줄로 묶는다(nowrap).
- * 모바일에서는 줄바꿈이 사라지므로 줄바꿈 뒤 글자 앞에 공백 한 칸을 둬 앞뒤 글자가 붙지 않게 한다.
+ * 일본어는 단어 사이 공백이 없으므로 모바일에서 줄바꿈이 사라져도 공백을 넣지 않는다.
  */
 function renderSubline(src: string): ReactNode[] {
   const tokens = parseEmphasis(src);
   return tokens.map((t, i) => {
-    const afterBreak = tokens[i - 1]?.type === 'br';
     if (t.type === 'br') return <br key={i} className={styles.brDesk} />;
     if (t.type === 'em') {
       const span = <span className={styles.nowrap}>{t.value}</span>;
-      return <Fragment key={i}>{afterBreak ? ' ' : null}{span}</Fragment>;
+      return <Fragment key={i}>{span}</Fragment>;
     }
-    return afterBreak && !/^\s/.test(t.value) ? ` ${t.value}` : t.value;
+    return t.value;
   });
 }
 
@@ -272,7 +272,10 @@ export default async function JaHomePage() {
         }
       : null;
 
-  const { snsKo, videoSources, videos } = collectOfficialVideos(hm, ytStore?.videos);
+  // 유튜브 제목은 한국어로 동기화되므로 영상 id 별 일본어 제목으로 바꾼다 (없으면 기본 문구).
+  const official = collectOfficialVideos(hm, ytStore?.videos);
+  const { snsKo, videoSources } = official;
+  const videos = withJaVideoTitles(official.videos);
 
   // '새로 올라온 소식' 통합 칸 — 블로그 글 + 유튜브 영상. 블로그 표지가 우리 자산이 아니면 기본 이미지.
   const feedItems: FeedItem[] = [
@@ -404,7 +407,7 @@ export default async function JaHomePage() {
             <div className={`${styles.tile} ${styles.tProducts}`} data-tile="" data-reveal="">
               <div className={styles.tileHead}>
                 <span>
-                  <span className={styles.cardTitle}>代表製品</span>
+                  <span className={styles.cardTitle}>主な製品</span>
                   <span className={styles.cardSub}>大羅天「眞」沈香</span>
                 </span>
                 <Link href={jaHref('/products')} className={styles.more}>
@@ -464,7 +467,7 @@ export default async function JaHomePage() {
                         >
                           <span className={styles.pressOutlet}>
                             {m.outlet}
-                            {m.date ? <span className={styles.pressDate}> · {m.date}</span> : null}
+                            {m.date ? <span className={styles.pressDate}>・{m.date}</span> : null}
                           </span>
                           <span className={styles.pressTitle}>{m.title || m.outlet}</span>
                         </a>
@@ -630,7 +633,7 @@ export default async function JaHomePage() {
               沈香の基礎知識
             </span>
             <h2 id="home-faq-title" className={styles.h2}>
-              沈香について、よくあるご質問
+              沈香に関するよくあるご質問
             </h2>
           </header>
           <div className={styles.faqList}>

@@ -15,7 +15,7 @@ import { jaHref } from '@/lib/ja/href';
 // admin (scriptureIntro) 에서 덮어쓸 수 있고, 빈 줄(\n\n)로 문단 구분.
 const DEFAULT_SCRIPTURE_INTRO = `沈香は、単なる香料ではありません。仏典や聖書、イスラムの文献、そして東洋の主要な古典・経典に神聖な香りとして記されてきた貴重な香木であり、古くから供養や瞑想、儀礼といった聖なる場で用いられてきました。数千年の歴史のなかで、沈香は王室や寺院、宗教儀式に用いられるほど特別な価値を認められてきたのです。
 
-とりわけ、経典にその名が残るほど尊ばれてきたという事実は、沈香の品格と象徴性を物語っています。香りのよい素材という枠を超え、神聖さと尊さを宿す香りとして受け継がれてきました。長い歳月にわたり東西の文化と信仰のなかで大切にされてきた沈香の価値は、今日もプレミアム原料として高い評価を受けています。`;
+とりわけ、経典にその名が残るほど尊ばれてきたという事実は、沈香の品格と象徴性を物語っています。香りのよい素材という枠を超え、神聖さと尊さを宿す香りとして受け継がれてきました。長い歳月にわたり東西の文化と信仰のなかで大切にされてきた沈香は、今日でも高級な原料として高く評価されています。`;
 
 // 스크롤 기반 reveal 애니메이션 제거 — 71곳의 IntersectionObserver가 랙을 유발하던 문제 해결.
 // 외부 호환을 위해 동일 시그니처를 유지하지만 단순 wrapper 로 동작.
@@ -141,23 +141,23 @@ function renderMarkedGold(text: string): ReactNode {
 
 const DEFAULT_AUTHENTICITY: AuthenticityTab = {
   subtitle: '偽物が出回る市場だからこそ、この3点を必ずご確認ください。',
-  intro: '韓国でも数多くの沈香製品が紹介されてきましたが、大切なのは「本物とは何か」という定義です。偽物ではなく本物を選ぶべきなのに、その基準があいまいなのが実情です。本物の沈香は、大きく3つの方法 — 学名・産地・証明書類 — で確かめることができます。',
+  intro: '韓国でも数多くの沈香製品が紹介されてきましたが、大切なのは「本物とは何か」という定義です。しかし、本物を見分ける基準は、必ずしも広く知られているわけではありません。本物の沈香は、大きく3つの方法 — 学名・産地・証明書類 — で確かめることができます。',
   check01Title: '学名を確かめる',
-  check01Body: '韓国政府の4つの公式文書に共通して登録されている沈香は、Aquilaria agallocha Roxburgh（アクイラリア・アガロチャ・ロクスバーグ）です。',
+  check01Body: '韓国の公定書や公的研究機関の資料など、以下の4つの資料に共通して記載されている沈香の学名は、Aquilaria agallocha Roxburgh（アクイラリア・アガロチャ・ロクスバーグ）です。',
   check01Sources: [
     { label: '大韓民国薬典外韓薬（生薬）規格集', value: '沈香の学名を Aquilaria agallocha Roxburgh と明確に定義。' },
-    { label: '韓国食品医薬品安全処（MFDS）食品公典', value: '食用可能な沈香の学名2種 — Aquilaria agallocha Roxburgh / Aquilaria malaccensis Lam.' },
+    { label: '韓国食品医薬品安全処（MFDS）食品公典', value: '韓国で食品原料として認められている沈香の学名2種 — Aquilaria agallocha Roxburgh / Aquilaria malaccensis Lam.' },
     { label: 'MFDS 韓薬材官能検査解説書', value: '沈香樹を Aquilaria agallocha Roxburgh と定義。' },
-    { label: '韓国韓医学研究院 韓薬資源研究センター', value: '沈香を常緑高木 Aquilaria agallocha Roxburgh として解説。' },
+    { label: '韓国韓医学研究院 韓薬資源研究センター', value: '沈香樹を常緑高木のAquilaria agallocha Roxburghとして解説。' },
   ],
   check01Summary: {
     line1: 'VIHECO中央製薬の成分明細書には、**Aquilaria agallocha Roxburgh** の学名が明記されています。',
-    line2: '医薬品グレードの原料として正式に登録された沈香であることを証明する公式文書です。',
+    line2: '同社の成分明細書には、医薬品原料としての登録に関する情報が記載されています。',
   },
   check02Title: '産地を確かめる',
-  check02Body: '古文献が記した最高の産地はベトナムです。ベトナム産は歴史的に最も高い品質を認められ、現在も最も高値で取引されています。',
-  check02QuoteSource: '香乗 · 明代 1611年',
-  check02QuoteBody: '明代の周嘉胄が香について記した書物です。沈香の品質を産地ごとに詳しく記し、最上品を真臘（眞臘）、上品を占城と区分しました。真臘は現在のカンボジアとベトナム南部、占城はベトナム中部にあたります。このほかにも交趾、安南などベトナムの産地を最上品として記録しています。',
+  check02Body: '古い文献では、現在のベトナムにあたる地域が沈香の優れた産地として紹介されています。ベトナム産は歴史的に最も高い品質を認められ、現在も高値で取引されています。',
+  check02QuoteSource: '『香乗』・明代（1611年）',
+  check02QuoteBody: '明代の周嘉胄が香について記した書物です。沈香の品質を産地ごとに詳しく記し、真臘（眞臘）産を最上品、占城産を上品と位置づけています。真臘は現在のカンボジアとベトナム南部、占城はベトナム中部にあたります。このほかにも交趾、安南などベトナムの産地を最上品として記録しています。',
   check02EraIntro: "歴史的な記録では、*「ベトナム産」*が最高とされてきました。数千年にわたる文献が、その価値を証明しています。",
   check02Eras: [
     { era: '唐代', body: '沈香の主な産地を交趾・林邑と記録しており、これらの地域は現在のベトナムにあたります。' },
@@ -169,12 +169,12 @@ const DEFAULT_AUTHENTICITY: AuthenticityTab = {
   ],
   check02EraOutro: 'このように、時代をさかのぼっても、さまざまな国の記録をひもといても、共通して登場する中心地は*現在のベトナム地域*です。だからこそ、今日もベトナム産の沈香が高い価値を認められているのです。',
   check03Title: '書類を確かめる',
-  check03Body: '本物の沈香であれば、以下の証明書類がそろっているはずです。特にCITES書類は、原料が国際取引の規定に従って正式に輸出入されたことを示します。',
+  check03Body: '本物の沈香であれば、以下の証明書類がそろっているはずです。特にCITES関連の書類では、ワシントン条約に基づく取引の許可内容を確認できます。',
   check03Docs: [
-    { doc: '原産地証明書', desc: 'ベトナムの正統な産地であることを確認', highlight: false },
+    { doc: '原産地証明書', desc: '原産国がベトナムであることを確認', highlight: false },
     { doc: '正式輸入の証明書類', desc: '適正な通関・検疫・輸入を確認', highlight: false },
-    { doc: '有機認証書', desc: '食用の可否、農薬・化学物質の管理を確認', highlight: false },
-    { doc: 'CITES認証書', desc: '国際取引の規定に従って正式に輸出入された原料であることを確認する書類', highlight: true },
+    { doc: '有機認証書', desc: '有機栽培の基準への適合状況や、農薬・化学物質の使用管理を確認', highlight: false },
+    { doc: 'CITESに基づく許可書・証明書', desc: 'ワシントン条約に基づく取引の許可内容を確認する書類', highlight: true },
     { doc: '成分検査書', desc: '実際の沈香成分の含有量を確認', highlight: false },
     { doc: '有害物質試験成績書', desc: '重金属・残留農薬・微生物などを確認', highlight: false },
   ],
@@ -222,7 +222,7 @@ const DEFAULT_SCRIPTURES: Scripture[] = [
     year: '聖書・新約',
     topic: 'イエスの埋葬に用いられた沈香',
     description:
-      '「以前、夜にイエスのもとを訪ねたニコデモも、没薬と沈香を混ぜたものを百リトラほど持って来た。」イエスが亡くなった後、その亡骸を葬る場面に沈香が登場します。これは沈香の殺菌・防腐作用を裏づけるもので、実際に沈香はエジプトのミイラでも遺体の保存に用いられていました。',
+      '「以前、夜にイエスのもとを訪ねたニコデモも、没薬と沈香を混ぜたものを百リトラほど持って来た。」イエスが亡くなった後、その亡骸を葬る場面に沈香が登場します。古代エジプトでも、ミイラの保存に沈香が用いられたと伝えられています。',
   },
   {
     title: '薬師経',
@@ -230,7 +230,7 @@ const DEFAULT_SCRIPTURES: Scripture[] = [
     year: '仏教経典',
     topic: '修行と供養の浄香',
     description:
-      '薬師経にまつわる諸儀軌には、修行の前後に浄香として沈香を用いると記されています。供養を捧げる際には最上の香料として沈香を用い、心を清め、病を癒やすとされました。香り高い沈香は修行者の心身を澄ませるものと考えられ、儀式のなかで浄化・治癒・瞑想の集中を助ける象徴的な香料として、とりわけ薬師如来信仰において重要な役割を担っています。',
+      '薬師経にまつわる諸儀軌には、修行の前後に浄香として沈香を用いると記されています。供養を捧げる際には最上の香料として沈香を用い、心の清めや病気平癒を願う儀式に用いられました。香り高い沈香は修行者の心身を澄ませるものと考えられ、儀式のなかで浄化・治癒・瞑想の集中を助ける象徴的な香料として、とりわけ薬師如来信仰において重要な役割を担っています。',
   },
   {
     title: '法華経 — 第19品 説法行者品',
@@ -254,7 +254,7 @@ const DEFAULT_SCRIPTURES: Scripture[] = [
     year: '伝統の偈頌',
     topic: '沈香に宿る禅の情趣',
     description:
-      '受創之木 獨立孤峙 — 傷を負った木がひとり孤高に立ち、傷中生露 滴香成寶 — 傷から流れた樹液が香りとなり、山中の香のなかの宝となった。生中之死 死中之生, 是謂沈香 — 生のなかの死、死のなかの生、それこそを沈香という。久生香氣 入人入定 — 火のなかから立ちのぼる香煙は人を瞑想へと導き、一香萬靜 無聲之樂 — ひとつの香りが万の静けさを呼び、音なき喜びを生み、念觀觀音 隨香入定 — その香りに従って観世音菩薩を念ずれば、香のなかに静寂が宿る。唵嘛呢叭咪吽 — オン・マニ・ペメ・フムと唱えれば、自滅業障 消盡欲染 — おのずと業障が消え、欲望の炎が静まり、氣淸心靜 沈香悠然 — 気は澄み心は静まり、沈香に包まれて俗世を忘れさせる。',
+      '受創之木 獨立孤峙 — 傷を負った木がひっそりと立ち、傷中生露 滴香成寶 — 傷から流れた樹液が香りとなり、山に香る宝となった。生中之死 死中之生, 是謂沈香 — 生のなかの死、死のなかの生、それこそを沈香という。久生香氣 入人入定 — 火のなかから立ちのぼる香煙は人を瞑想へと導き、一香萬靜 無聲之樂 — ひとつの香りが万の静けさを呼び、音なき喜びを生み、念觀觀音 隨香入定 — その香りに従って観世音菩薩を念ずれば、香のなかに静寂が宿る。唵嘛呢叭咪吽 — オン・マニ・ペメ・フムと唱えれば、自滅業障 消盡欲染 — おのずと業障が消え、欲望の炎が静まり、氣淸心靜 沈香悠然 — 気は澄み心は静まり、沈香に包まれ、俗世を忘れる。',
   },
 ];
 
@@ -398,7 +398,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                   )}
                   <RevealOnScroll delay={100}>
                     <p className={styles.chapterSubtitle}>
-                      {definition?.subtitle ?? '良質な沈香を収穫するまでには、少なくとも26年以上の長い歳月が必要です。'}
+                      {definition?.subtitle ?? '良質な沈香を収穫するまでには、少なくとも26年の歳月が必要です。'}
                     </p>
                   </RevealOnScroll>
                   {tabHeroes.tab0 && (
@@ -426,7 +426,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                   <RevealOnScroll delay={200}>
                     <p>
                       {definition?.body ??
-                        '大羅天「眞」沈香は、独自の有機栽培特許技術を用いた他にない方法で生産され、そのすべての工程をモニタリングし、透明性をもってお客様にお届けしています。大羅天「眞」沈香は、当面だれにもまねのできない「逸品」となるでしょう。'}
+                        '大羅天「眞」沈香は、有機栽培に関する独自の特許技術を用いて生産され、そのすべての工程をモニタリングし、透明性をもってお客様にお届けしています。大羅天「眞」沈香は、長年培ってきた独自の技術とこだわりから生まれた逸品です。'}
                     </p>
                   </RevealOnScroll>
                   {definition?.images && definition.images.filter(Boolean).length > 0 && (
@@ -478,10 +478,10 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                       }}
                     >
                       <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 'clamp(0.95rem, 3vw, 1.08rem)', color: '#fff', marginBottom: 8, fontWeight: 600, wordBreak: 'normal' }}>
-                        本物の沈香は、学名・品種を必ずご確認ください。
+                        本物の沈香を選ぶ際は、必ず学名と品種をご確認ください。
                       </p>
                       <p style={{ fontSize: 'clamp(0.82rem, 2.5vw, 0.92rem)', color: 'rgba(255,255,255,0.7)', lineHeight: 1.85, wordBreak: 'normal', overflowWrap: 'break-word' }}>
-                        公式の沈香は{' '}
+                        韓国の生薬規格集に記載されている沈香の学名は{' '}
                         <span style={{ color: 'var(--accent)', fontWeight: 700 }}>
                           アクイラリア・アガロチャ・ロクスバーグ{' '}
                           ({definition?.officialNameCallout ?? 'Aquilaria agallocha Roxburgh'})
@@ -523,7 +523,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                       ? formationSteps
                       : [
                           { step: '01', title: '外部からの刺激', description: '沈香樹が外傷やカビの感染などの刺激を受けます。' },
-                          { step: '02', title: '樹脂の分泌', description: '傷を癒やすため、木がみずから防御のための樹脂を分泌します。' },
+                          { step: '02', title: '樹脂の分泌', description: '木は傷口を守るために樹脂を分泌します。' },
                           { step: '03', title: '沈着', description: '分泌された樹脂が数十年をかけて木の内部にゆっくりと沈着します。' },
                           { step: '04', title: '形成', description: '樹脂が十分に沈着した部分が香木 — 沈香となります。' },
                         ]
@@ -594,8 +594,8 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                       : [
                           { title: '数十年の歳月', description: '20年以上の長い歳月がつくり出した自然の結晶です。' },
                           { title: '希少な樹脂', description: '世界的に生産量が限られた貴重な香木です。' },
-                          { title: '学名に基づく品質', description: 'MFDS告示の学名 Aquilaria agallocha Roxburgh。' },
-                          { title: '東西の医学書', description: '『東医宝鑑』『本草綱目』など、数千年にわたり薬材として記録。' },
+                          { title: '学名による原料の確認', description: 'MFDS告示の学名 Aquilaria agallocha Roxburgh。' },
+                          { title: '東西の医学書', description: '『東医宝鑑』『本草綱目』など、数千年にわたり生薬として記録されてきました。' },
                         ]
                     ).map((card, i) => (
                       <RevealOnScroll key={card.title + i} delay={i * 90}>
@@ -651,7 +651,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                 </div>
                 <div className={styles.chapterBody}>
                   <RevealOnScroll>
-                    <h2>{data?.benefitsSectionTitle ?? '沈香の効能に注目'}</h2>
+                    <h2>{data?.benefitsSectionTitle ?? '伝統医学と現代の研究にみる沈香'}</h2>
                   </RevealOnScroll>
                   <div
                     style={{
@@ -664,12 +664,12 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                     {(benefits.length > 0
                       ? benefits
                       : [
-                          { title: '気血の巡り', description: '滞った気の巡りを整え、五臓六腑の働きをサポートするとされています。' },
-                          { title: '滋養強壮', description: '冷えを遠ざけ、体を温めて補うとされています。' },
-                          { title: '心の安定', description: '張りつめた神経をゆるめ、穏やかな眠りをサポート。' },
-                          { title: '抗炎症 · 血管', description: '炎症の抑制と血管の健康に関する研究が報告されています。' },
-                          { title: '脳の健康', description: '脳血流や脳細胞の保護に関する研究が報告されています。' },
-                          { title: '消化 · 腹部の不調', description: '胃を温め、消化の働きをサポート。' },
+                          { title: '気血の巡り', description: '伝統医学の文献では、沈香は気の巡りに関わる生薬として紹介されています。' },
+                          { title: '伝統医学における位置づけ', description: '伝統医学の文献には、沈香は体を温める性質を持つと記されています。' },
+                          { title: '心の安定', description: '沈香の香りとリラックスや睡眠との関係について、研究が行われています。' },
+                          { title: '炎症・血管に関する研究', description: '炎症の抑制と血管の健康に関する研究が報告されています。' },
+                          { title: '脳の健康', description: '脳血流や神経細胞への影響について、基礎研究が行われています。ヒトでの有効性を示す臨床的な根拠はまだ限られています。' },
+                          { title: '消化 · 腹部の不調', description: '伝統医学の文献には、沈香と消化の関係についての記述があります。' },
                         ]
                     ).map((b, i) => (
                       <RevealOnScroll key={b.title + i} delay={(i % 6) * 70}>
@@ -1452,7 +1452,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                 </RevealOnScroll>
                 <RevealOnScroll delay={100}>
                   <p className={styles.chapterSubtitle}>
-                    沈香は、数千年にわたり東西の医学文献でその価値を認められてきた貴重な薬材です。
+                    沈香は、数千年にわたり東西の医学文献に貴重な生薬として記されてきました。
                   </p>
                 </RevealOnScroll>
                 {tabHeroes.tab2 && (
@@ -1582,7 +1582,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                 </RevealOnScroll>
                 <RevealOnScroll delay={100}>
                   <p className={styles.chapterSubtitle}>
-                    現代の科学論文でもその価値が認められてきた貴重な薬材です。
+                    現代の科学論文でも、沈香の成分やその特性について研究が進められています。
                   </p>
                 </RevealOnScroll>
                 {tabHeroes.tab3 && (
@@ -1649,7 +1649,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                                 </span>
                                 {paper.citations && paper.citations !== '-' && (
                                   <span style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.45)' }}>
-                                    被引用 {paper.citations}
+                                    被引用数 {paper.citations}件
                                   </span>
                                 )}
                               </div>
@@ -1755,7 +1755,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                     </div>
                     <RevealOnScroll>
                       <p style={{ textAlign: 'center', marginTop: 50, fontSize: '0.86rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.85, fontWeight: 300 }}>
-                        上記の論文は、沈香の伝統的・科学的な価値を裏づける代表的な資料です。
+                        上記は、沈香の伝統的な利用法や科学的な研究動向を知るための代表的な論文です。
                       </p>
                     </RevealOnScroll>
                   </>
@@ -1952,7 +1952,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                                     (e.currentTarget as HTMLElement).style.background = 'transparent';
                                   }}
                                 >
-                                  {item.outlet} の原文を見る →
+                                  {item.outlet}の原文を見る →
                                 </a>
                               </div>
                             )}
@@ -1976,7 +1976,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                           wordBreak: 'normal',
                         }}
                       >
-                        上記は、各報道機関が発行した記事のタイトルと短い要約のみを引用し、原文へのリンクを併記した報道引用リストです。
+                        上記では、各報道機関の記事の見出しを引用し、当社による要約と原文へのリンクを掲載しています。
                         記事の著作権は各報道機関に帰属します。全文は原文リンクからご確認いただけます。
                       </p>
                     </RevealOnScroll>
@@ -2121,7 +2121,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
               {paperSummaryOpen.citations && paperSummaryOpen.citations !== '-' && (
                 <>
                   <span aria-hidden style={{ color: 'rgba(212,168,67,0.4)' }}>·</span>
-                  <span>被引用 {paperSummaryOpen.citations}</span>
+                  <span>被引用数 {paperSummaryOpen.citations}件</span>
                 </>
               )}
             </div>

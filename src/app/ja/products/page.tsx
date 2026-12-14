@@ -15,7 +15,7 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   title: { absolute: '沈香製品 — 沈香オイル・沈香丹・沈香水・沈香茶 | 大羅天「眞」沈香' },
   description:
-    '大羅天「眞」沈香のオイル・丸・水・茶・スティック・線香・念珠の全ラインアップ。樹齢25年以上のAquilaria agallocha Roxburgh正規品で、Lot番号から農場・加工・検査の履歴を確認できます。',
+    '大羅天「眞」沈香オイル・沈香丸・沈香水・沈香茶・沈香スティック・沈香線香・念珠の全ラインアップ。25年以上熟成させたAquilaria agallocha Roxburghの正規品で、ロット番号から農場・加工・検査の履歴を確認できます。',
   keywords: [
     '大羅天 製品', 'ZOEL LIFE 製品', '大羅天 沈香 ラインアップ',
     '沈香オイル', '「眞」沈香オイルカプセル', '沈香カプセル',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: '製品紹介 — 大羅天 沈香製品ラインアップ',
-    description: 'オイル・丸・水・茶・スティック・線香・念珠 — 25年熟成の沈香製品全ラインアップ。',
+    description: '沈香オイル・沈香丸・沈香水・沈香茶・沈香スティック・沈香線香・念珠 — 25年熟成の沈香製品全ラインアップ。',
     url: `${JA_SITE_URL}/products`,
     siteName: JA_SITE_NAME,
     locale: JA_LOCALE,
@@ -62,9 +62,9 @@ interface ProductsHero {
 
 const DEFAULT_PRODUCTS_HERO: ProductsHero = {
   kicker: '製品紹介 · Products',
-  titleLine1: '数十年の熟成の時を',
+  titleLine1: '数十年にわたる熟成の時を',
   titleEmphasis: '閉じ込めた、気品ある製品',
-  lede: 'ベトナムの直営農場で25年にわたり研究してきた沈香を、伝統製法と現代科学で仕上げたラインアップです。すべての製品はLot番号から農場・加工・検査の履歴を確認できます。',
+  lede: 'ベトナムの直営農場で25年にわたり研究してきた沈香を、伝統製法と現代科学で仕上げたラインアップです。すべての製品について、ロット番号から農場・加工・検査の履歴をご確認いただけます。',
 };
 
 export default async function JaProductsPage() {
@@ -84,7 +84,7 @@ export default async function JaProductsPage() {
     '@id': `${JA_SITE_URL}/products#page`,
     name: '製品紹介 — 大羅天 沈香製品ラインアップ',
     url: `${JA_SITE_URL}/products`,
-    description: '大羅天「眞」沈香のオイル・丸・水・茶・スティック・線香・念珠の全ラインアップ。',
+    description: '大羅天「眞」沈香オイル・沈香丸・沈香水・沈香茶・沈香スティック・沈香線香・念珠の全ラインアップ。',
     inLanguage: 'ja-JP',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#brand` },
@@ -124,11 +124,11 @@ export default async function JaProductsPage() {
         title="沈香製品を選ぶ前に、ぜひお読みください"
         links={[
           { href: '/agarwood-oil', label: '沈香オイルの選び方', desc: '学名・原産地・樹齢・含有量で見る良質な沈香オイル' },
-          { href: '/agarwood-hwan', label: '沈香丸・沈香丹の選び方', desc: 'ラベルで沈香の含有量を読み解く方法と召し上がり方' },
+          { href: '/agarwood-hwan', label: '沈香丸・沈香丹の選び方', desc: 'ラベルで沈香の含有量を確認する方法とお召し上がり方' },
           { href: '/agarwood-tea', label: '沈香茶の淹れ方', desc: '製品ごとの淹れ方と選ぶときの確認ポイント' },
           { href: '/vietnam-agarwood', label: 'ベトナムの沈香', desc: '古文献が記す沈香の主産地と5つの直営農場' },
           { href: '/about-agarwood#tab-1', label: '本物の沈香の見分け方', desc: '学名・産地・証明書類で確かめる3つの方法' },
-          { href: '/guide', label: 'お召し上がり方・保管ガイド', desc: '製品ごとの召し上がり方とご注意点' },
+          { href: '/guide', label: 'お召し上がり方・保管ガイド', desc: '製品ごとのお召し上がり方と注意事項' },
         ].map((l) => ({ ...l, href: jaHref(l.href) }))}
       />
     </>

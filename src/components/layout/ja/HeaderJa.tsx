@@ -33,10 +33,10 @@ const STATIC_PAGE_TABS_JA: Record<string, { key: string; label: string }[]> = {
     { key: '0', label: 'ブランドストーリー' },
     { key: '1', label: '各種認証' },
     { key: '2', label: '生産工程' },
-    { key: '3', label: '召し上がり方・使い方' },
+    { key: '3', label: 'お召し上がり方・ご使用方法' },
   ],
   '/media': [
-    { key: 'story', label: '沈香農園ストーリー' },
+    { key: 'story', label: '沈香農場の物語' },
     { key: 'gallery', label: '動画・写真ギャラリー' },
   ],
 };

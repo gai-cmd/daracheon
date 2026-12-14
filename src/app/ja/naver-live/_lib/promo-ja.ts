@@ -8,9 +8,9 @@ const BASE = '/naver-live';
 
 export const PROMO_VIDEO_JA = {
   ...PROMO_VIDEO,
-  title: '大羅天「眞」沈香オイル——ひと粒に込めるまで',
+  title: '大羅天「眞」沈香オイル ― ひと粒に込めるまで',
   description:
-    'ベトナム直営農場の沈香樹から樹脂の部位を選び、72時間連続で蒸留。栽培施設・DNA樹種・食品安全の認証を経て、カプセルひと粒に込めるまでを収めた90秒の映像です。',
+    'ベトナムの直営農場で育てた沈香樹から、樹脂を含む部分を選び、72時間連続で蒸留。栽培施設の登録、DNA分析による樹種の確認、食品安全管理の認証を経て、カプセルひと粒に込めるまでを収めた90秒の映像です。',
 };
 
 const scene = (file: string, at: number, caption: string): PromoScene => ({
@@ -38,9 +38,9 @@ export const PROMO_CHAPTERS_JA: PromoChapter[] = [
   },
   {
     title: '抽出',
-    desc: '木質を取り除いて樹脂の部位だけを選び、72時間連続で蒸留してオイルを得ます。',
+    desc: '余分な木質部を取り除き、樹脂を含む部分だけを選び、72時間連続で蒸留してオイルを得ます。',
     scenes: [
-      scene('select.jpg', 33, '木質の除去 · 樹脂部位の選別'),
+      scene('select.jpg', 33, '木質の除去 · 樹脂を含む部分の選別'),
       scene('distill.jpg', 36, '72時間連続蒸留'),
       scene('oil.jpg', 39, '沈香オイル'),
     ],
@@ -50,7 +50,7 @@ export const PROMO_CHAPTERS_JA: PromoChapter[] = [
     desc: '栽培施設の登録からDNAによる樹種分析、食品安全管理の認証まで、書類で確認しています。',
     scenes: [
       scene('facility.jpg', 48, '登録・管理された沈香栽培施設'),
-      scene('dna.jpg', 57, 'DNA分析による沈香樹種の確認'),
+      scene('dna.jpg', 57, 'DNA分析による沈香樹の樹種確認'),
       scene('haccp.jpg', 63, 'HACCP · ISO 22000 · OCOP 4つ星'),
     ],
   },

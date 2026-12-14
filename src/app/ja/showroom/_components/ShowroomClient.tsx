@@ -108,7 +108,7 @@ export default function JaShowroomClient({ data }: Props) {
                 </div>
                 <div className={styles.visitCard}>
                   <div className={styles.visitLabel}>ご来場案内 · Visit</div>
-                  <div className={styles.visitValue}>韓国語通訳付きのドーセント案内<br />事前のご予約をおすすめします</div>
+                  <div className={styles.visitValue}>韓国語の通訳付きガイドツアー<br />事前のご予約をおすすめします</div>
                 </div>
               </div>
               {visit?.note && <p className={styles.visitNote}>{visit.note}</p>}
@@ -125,7 +125,7 @@ export default function JaShowroomClient({ data }: Props) {
             <h2 className={styles.galleryTitle}>
               全<em style={{ color: 'var(--accent)', fontStyle: 'normal', fontFamily: "var(--font-serif), serif", fontWeight: 400 }}>
                 {gallery.length}
-              </em>カットの現地記録
+              </em>枚のショールーム写真
             </h2>
           </div>
 

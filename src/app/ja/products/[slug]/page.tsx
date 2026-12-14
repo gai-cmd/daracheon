@@ -139,7 +139,7 @@ export default async function JaProductDetailPage(
       ? [{ href: '/agarwood-oil', label: '沈香オイルの選び方', desc: '72時間蒸留の工程と、良質な沈香オイルの基準' }]
       : []),
     ...(isCategoryEn(product, 'Pill')
-      ? [{ href: '/agarwood-hwan', label: '沈香丸・沈香丹の選び方', desc: 'ラベルで沈香の含有量を読み解く方法と召し上がり方' }]
+      ? [{ href: '/agarwood-hwan', label: '沈香丸・沈香丹の選び方', desc: 'ラベルで沈香の含有量を確認する方法とお召し上がり方' }]
       : []),
     ...(isCategoryEn(product, 'Tea') || isSameProductSlug(product.slug, 'agarwood-stick-100g')
       ? [{ href: '/agarwood-tea', label: '沈香茶の淹れ方', desc: '製品ごとの淹れ方と選ぶときの確認ポイント' }]
@@ -192,9 +192,9 @@ export default async function JaProductDetailPage(
       <div className={styles.wrap}>
         {/* Crumb */}
         <nav className={styles.crumb} aria-label="パンくずリスト">
-          <Link href={jaHref('/')}>Home</Link>
+          <Link href={jaHref('/')}>ホーム</Link>
           <span className={styles.crumbSep}>/</span>
-          <Link href={jaHref('/products')}>Products</Link>
+          <Link href={jaHref('/products')}>製品紹介</Link>
           <span className={styles.crumbSep}>/</span>
           <b>{product.name}</b>
         </nav>
@@ -261,7 +261,7 @@ export default async function JaProductDetailPage(
               </a>
               {guide && (
                 <Link href={jaHref(`/guide#${pageSlug}`)} className={styles.btnOutline}>
-                  📖 お召し上がり方・取扱説明
+                  📖 お召し上がり方・お取り扱い方法
                 </Link>
               )}
               <Link href={jaHref('/home-shopping')} className={styles.btnOutline}>
@@ -310,7 +310,7 @@ export default async function JaProductDetailPage(
               ))}
             </div>
             <p className={styles.guideNote}>
-              パッケージの食品表示（韓国語表記）を翻訳して掲載しています。大きな文字で見る：{' '}
+              パッケージの食品表示（韓国語表記）を翻訳して掲載しています。大きな文字でご覧になるには、こちらへ。{' '}
               <Link href={jaHref(`/guide#${pageSlug}`)}>お召し上がり方ガイド</Link>
             </p>
           </section>

@@ -24,11 +24,11 @@ const ROLES = [
 function jaErrorMessage(status: number, message?: string): string {
   if (status === 429) {
     return message && /이메일/.test(message)
-      ? '同じメールアドレスで最近お申し込みいただいています。受信トレイをご確認ください。（1時間後に再申請できます）'
+      ? '同じメールアドレスで最近お申し込みいただいています。受信トレイをご確認ください。（1時間後に再度お申し込みいただけます）'
       : 'リクエストが集中しています。しばらくしてから再度お試しください。';
   }
   if (status === 400) return 'お名前とメールアドレスを正しくご入力ください。';
-  return '申請の処理中にエラーが発生しました。';
+  return 'お申し込みの処理中にエラーが発生しました。';
 }
 
 export default function JaAgarwoodEditionForm() {
@@ -157,7 +157,7 @@ export default function JaAgarwoodEditionForm() {
         </div>
         <div>
           <label htmlFor="role" style={labelStyle}>
-            ご役職
+            役職・ご担当業務
           </label>
           <select
             id="role"
@@ -208,7 +208,7 @@ export default function JaAgarwoodEditionForm() {
           transition: 'background 200ms',
         }}
       >
-        {submitting ? '処理中...' : 'デジタルエディションを受け取る →'}
+        {submitting ? '処理中…' : 'デジタルエディションを受け取る →'}
       </button>
 
       <p
@@ -219,7 +219,7 @@ export default function JaAgarwoodEditionForm() {
           marginTop: 4,
         }}
       >
-        送信いただくと、大羅天の個人情報保護方針に同意したものとみなされます。マーケティングメールの受信は
+        フォームをご送信いただくと、大羅天の個人情報保護方針に同意したものとみなされます。マーケティングメールの受信は
         いつでも解除できます。
       </p>
     </form>

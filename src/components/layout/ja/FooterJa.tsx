@@ -31,7 +31,7 @@ interface Props {
 type JaCompany = Partial<Record<'ceo' | 'privacyOfficer' | 'address' | 'mailOrderReg' | 'importBizReg' | 'brandDesc' | 'description', string>>;
 
 const DEFAULT_BRAND_DESC_JA =
-  'ZOEL LIFEの大羅天「眞」沈香は、ベトナムの直営農場を基盤とする沈香専門企業が生産しています。原産地から製品まですべての工程を自社で運営し、韓国食品医薬品安全処（MFDS）告示の『大韓民国薬典外韓薬（生薬）規格集』と『食品公典』に登録された公式の沈香のみを取り扱っています。';
+  'ZOEL LIFEの大羅天「眞」沈香は、ベトナムの直営農場を基盤とする沈香専門企業が生産しています。産地での栽培から製品化までの全工程を自社で一貫して手がけ、韓国食品医薬品安全処（MFDS）告示の『大韓民国薬典外韓薬（生薬）規格集』と『食品公典』に記載されている学名の沈香のみを取り扱っています。';
 
 function pick(ja: string | undefined, live: string | undefined): string {
   return (ja ?? '').trim() || (live ?? '').trim();
@@ -47,7 +47,7 @@ export default function FooterJa({ socialLinks = [], company }: Props) {
     .filter(Boolean)
     .join(' | ');
   const infoItems = [
-    { key: 'ceo', label: '代表取締役', value: pick(ja.ceo, company.ceo) },
+    { key: 'ceo', label: '代表者', value: pick(ja.ceo, company.ceo) },
     { key: 'businessReg', label: '事業者登録番号', value: company.businessReg },
     { key: 'mailOrderReg', label: '通信販売業申告番号', value: pick(ja.mailOrderReg, company.mailOrderReg) },
     { key: 'importBizReg', label: '輸入・販売業 営業登録証', value: pick(ja.importBizReg, company.importBizReg) },
@@ -94,7 +94,7 @@ export default function FooterJa({ socialLinks = [], company }: Props) {
               {infoItems.map((item, i) => (
                 <span key={item.key} style={{ display: 'contents' }}>
                   {i > 0 && (
-                    <span className={styles.infoSep} aria-hidden>·</span>
+                    <span className={styles.infoSep} aria-hidden>・</span>
                   )}
                   <span className={styles.infoBlock}>
                     {item.raw ? item.value : `${item.label}：${item.value}`}

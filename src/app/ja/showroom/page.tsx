@@ -14,10 +14,10 @@ const OG_IMAGE = 'https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/upload
 export const metadata: Metadata = {
   title: { absolute: '大羅天 沈香ショールーム — ZOEL LIFE Showroom | 大羅天「眞」沈香' },
   description:
-    'ベトナム直営農場25年の結実 — 原木・樹脂・蒸留オイル・完成品の全ラインアップから香りの体験まで、大羅天「眞」沈香ショールームを写真でご覧ください。',
+    'ベトナムの直営農場で歩んだ25年の集大成 — 原木・樹脂・蒸留オイル・完成品の全ラインアップから香りの体験まで、大羅天「眞」沈香ショールームを写真でご覧ください。',
   keywords: [
     '大羅天 沈香 ショールーム', '大羅天 ショールーム', 'ZOEL LIFE ショールーム',
-    'ベトナム 沈香 展示館', 'ドンナイ 大羅天', 'Áo dài ドーセント', '沈香 香り体験',
+    'ベトナム 沈香 展示館', 'ドンナイ 大羅天', 'アオザイ姿のガイド', '沈香 香り体験',
     'Daeracheon Agarwood Showroom', '大羅天 沈香 展示場', 'ショールーム',
   ],
   alternates: { canonical: `${JA_SITE_URL}/showroom` },
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     type: 'article',
     title: '大羅天「眞」沈香ショールーム — 千年の香りを直接体験',
     description:
-      'ベトナム・ドンナイ省の直営本館で出会う、大羅天沈香の全ラインアップ・原木・蒸留・香りの体験。写真でお伝えする本物の沈香の空間です。',
+      'ベトナム・ドンナイ省の直営本館で出会う、大羅天沈香の全ラインアップ・原木・蒸留・香りの体験。本物の沈香に触れられるショールームを写真でご紹介します。',
     url: `${JA_SITE_URL}/showroom`,
     siteName: JA_SITE_NAME,
     locale: JA_LOCALE,
     images: [{
       url: OG_IMAGE,
-      alt: '大羅天「眞」沈香ショールーム — ベトナム直営本館の沈香ラインアップ・原木・蒸留・香りの体験',
+      alt: '大羅天「眞」沈香ショールーム — ベトナム直営本館の沈香製品や原木の展示、蒸留工程の紹介、香りの体験',
     }],
   },
   twitter: {

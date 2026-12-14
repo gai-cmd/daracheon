@@ -252,17 +252,17 @@ export default function BroadcastCountdown({
           <div className="cd-sep">:</div>
           <div className="cd-box">
             <div className="cd-num">{pad(cdValues.h)}</div>
-            <div className="cd-label">Hours</div>
+            <div className="cd-label">時間</div>
           </div>
           <div className="cd-sep">:</div>
           <div className="cd-box">
             <div className="cd-num">{pad(cdValues.m)}</div>
-            <div className="cd-label">Min</div>
+            <div className="cd-label">分</div>
           </div>
           <div className="cd-sep cd-sep--dim">:</div>
           <div className="cd-box cd-box--sm">
             <div className="cd-num cd-num--sm">{pad(cdValues.s)}</div>
-            <div className="cd-label">Sec</div>
+            <div className="cd-label">秒</div>
           </div>
         </div>
       )}

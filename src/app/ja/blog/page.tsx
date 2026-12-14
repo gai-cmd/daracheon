@@ -24,11 +24,11 @@ export async function generateMetadata({ searchParams }: BlogSearchParams): Prom
   const page = parseBlogPage((await searchParams).page);
   const canonical = page > 1 ? `${SITE_URL}/ja/blog?page=${page}` : `${SITE_URL}/ja/blog`;
   const pageSuffix = page > 1 ? ` — ${page}ページ目` : '';
-  const title = `大羅天ブログ — 沈香のお話・農場の記録・効能資料${pageSuffix}`;
+  const title = `大羅天ブログ — 沈香のお話・農場の記録・沈香に関する研究資料${pageSuffix}`;
   return {
     title: { absolute: `${title}${JA_BRAND_SUFFIX}` },
     description:
-      '大羅天 ZOEL LIFE の沈香ブログ（沈香コラム）。ベトナム・ハティンの直営農場の生産記録、沈香の効能と使い方、正統な沈香の知識をまとめて公開しています。',
+      '大羅天 ZOEL LIFE の沈香ブログ（沈香コラム）。ベトナム・ハティンの直営農場の生産記録、沈香の効能と使い方、本物の沈香を見極めるための知識をまとめて公開しています。',
     keywords: ['大羅天 ブログ', 'ZOEL LIFE ブログ', '沈香 ブログ', '沈香 コラム', '沈香 効能', '沈香 農場', '沈香 知識'],
     alternates: { canonical },
     openGraph: {
@@ -37,13 +37,13 @@ export async function generateMetadata({ searchParams }: BlogSearchParams): Prom
       siteName: JA_SITE_NAME,
       locale: 'ja_JP',
       title,
-      description: 'ベトナム・ハティン直営農場の記録・沈香の効能・正統な沈香の知識。',
+      description: 'ベトナム・ハティン直営農場の記録・沈香の効能・本物の沈香を見極めるための知識。',
       images: ['/opengraph-image.jpg'],
     },
     twitter: {
       card: 'summary_large_image',
       title: '大羅天ブログ',
-      description: '沈香のお話、農場の記録、効能資料。',
+      description: '沈香のお話、農場の記録、沈香に関する研究資料。',
       images: ['/twitter-image.jpg'],
     },
   };
@@ -83,7 +83,7 @@ export default async function JaBlogListPage({ searchParams }: BlogSearchParams)
     '@id': `${SITE_URL}/ja/blog#blog`,
     name: '大羅天ブログ',
     url: `${SITE_URL}/ja/blog`,
-    description: 'ベトナム・ハティン直営の沈香農場の記録・沈香の効能・正統な沈香の知識。',
+    description: 'ベトナム・ハティン直営の沈香農場の記録・沈香の効能・本物の沈香を見極めるための知識。',
     inLanguage: 'ja-JP',
     publisher: { '@id': `${SITE_URL}/#organization` },
     blogPost: published.map((p) => {
@@ -127,7 +127,7 @@ export default async function JaBlogListPage({ searchParams }: BlogSearchParams)
             <p className="text-xs uppercase tracking-[0.3em] text-luxury-gold">JOURNAL</p>
             <h1 className="mt-3 text-3xl font-semibold md:text-5xl">大羅天ブログ</h1>
             <p className="mt-3 max-w-2xl text-sm text-luxury-cream/70 md:text-base">
-              ベトナム・ハティンの直営農場で積み重ねてきた記録、沈香の歴史と効能、そして正統な沈香とは何かを、
+              ベトナム・ハティンの直営農場で積み重ねてきた記録、沈香の歴史と効能、そして本物の沈香とは何かを、
               コラムとして丁寧にお届けしています。
             </p>
           </div>

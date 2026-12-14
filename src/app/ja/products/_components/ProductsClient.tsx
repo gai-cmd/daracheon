@@ -29,7 +29,7 @@ function getVariantDisplay(product: Product): {
   const source = inStockVariants.length > 0 ? inStockVariants : variants;
   const cheapest = source.reduce((a, b) => (a.price > 0 && a.price <= b.price ? a : b), source[0]);
   const minPrice = cheapest?.price ?? 0;
-  const badge = `${variants.length}種類のオプション`;
+  const badge = `${variants.length}種類から選択可能`;
   const priceLabel = minPrice > 0 ? `${formatJaPrice(minPrice)}〜` : jaPriceText(product.priceDisplay);
   return {
     badge,
@@ -101,8 +101,8 @@ export default function JaProductsClient({ products, productCategories, activeCa
             <span className={styles.count}>
               全<b>{filtered.length}</b>点
             </span>
-            <select aria-label="並び替え" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)}>
-              <option value="featured">Featured</option>
+            <select aria-label="並べ替え" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)}>
+              <option value="featured">おすすめ順</option>
               <option value="new">新着順</option>
               <option value="price-asc">価格の安い順</option>
               <option value="price-desc">価格の高い順</option>

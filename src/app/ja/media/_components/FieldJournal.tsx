@@ -213,7 +213,7 @@ export default function FieldJournal({ posts, active = true }: { posts: FieldPos
           <div className={styles.chapterBody}>
             <h3>現地便り</h3>
             <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.92rem', marginTop: 8 }}>
-              ベトナム・ハティンの直営農場から届く、ありのままの現場の記録です。カードを押すと全文が開きます。
+              ベトナム・ハティンの直営農場から、現地の様子をありのままにお届けします。カードを選択すると全文が表示されます。
             </p>
             {posts.length > 0 ? (
               <div

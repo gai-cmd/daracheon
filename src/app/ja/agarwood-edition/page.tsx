@@ -92,7 +92,7 @@ export default async function JaAgarwoodEditionLandingPage({
             <em style={{ color: 'var(--accent-soft)', fontStyle: 'normal' }}>
               Aquilaria agallocha Roxburgh
             </em>
-            {' '}の本当の物語を、一冊にまとめました。
+            {' '}にまつわる記録を一冊にまとめました。
           </p>
           <p
             style={{
@@ -145,7 +145,7 @@ export default async function JaAgarwoodEditionLandingPage({
                 'ベトナム5省・25年以上にわたる直営農場の映像記録',
                 '韓国食品医薬品安全処（MFDS）の公式文書4種に記載された沈香の学名',
                 '本物の沈香を見極める3つの基準（学名・産地・証明書類）',
-                'CITES・ISO・GMPなど保有認証書の原本',
+                'CITES関連の許可書やISO・GMPなどの認証書の原本',
                 '製品ラインアップ7種・お召し上がり方と使い方ガイド',
               ].map((line) => (
                 <li key={line} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>

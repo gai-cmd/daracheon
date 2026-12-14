@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-// 일본어판 404 — 원본 src/app/not-found.tsx 와 같은 모양. noindex 는 /ja 레이아웃이 건다.
+// 일본어판 404 — 원본 src/app/not-found.tsx 와 같은 모양. 404 응답이라 색인되지 않는다.
 export const metadata: Metadata = {
   title: 'ページが見つかりません（404）',
   description: 'お探しのページは存在しないか、移動した可能性があります。',

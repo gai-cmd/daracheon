@@ -13,13 +13,14 @@ export const metadata: Metadata = {
   description:
     '大羅天沈香のNAVERショッピングライブ（韓国NAVERのライブコマース）定期放送の番組表です。毎回19時（韓国時間）、NAVERショッピングライブでお会いしましょう。',
   alternates: { canonical: `${SITE_URL}/ja/naver-live` },
+  openGraph: { locale: 'ja_JP', type: 'website', url: `${SITE_URL}/ja/naver-live`, title: 'NAVERショッピングライブ | 大羅天沈香' },
 };
 
 export default function NaverLivePage() {
   const events = NAVER_LIVE_SESSIONS_JA.map((s) => ({
     '@type': 'Event',
     name: `大羅天 NAVERショッピングライブ 第${s.round}回`,
-    inLanguage: 'ja-JP',
+    inLanguage: 'ko-KR',
     startDate: s.startAt,
     endDate: s.endAt,
     eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
@@ -32,7 +33,7 @@ export default function NaverLivePage() {
     '@type': 'VideoObject',
     name: PROMO_VIDEO_JA.title,
     description: PROMO_VIDEO_JA.description,
-    inLanguage: 'ja-JP',
+    inLanguage: 'ko-KR',
     thumbnailUrl: `${SITE_URL}${PROMO_VIDEO_JA.poster}`,
     contentUrl: `${SITE_URL}${PROMO_VIDEO_JA.src}`,
     uploadDate: `${PROMO_VIDEO_JA.uploadDate}T00:00:00+09:00`,
@@ -47,7 +48,7 @@ export default function NaverLivePage() {
       <section className={styles.hero}>
         <p className={styles.kicker}>NAVER SHOPPING LIVE</p>
         <h1 className={styles.title}>
-          大羅天沈香、<em>ライブで出会う</em>
+          大羅天の沈香に、<em>ライブで出会う</em>
         </h1>
         <p className={styles.lede}>
           大羅天（タラチョン）が、NAVERショッピングライブ（韓国NAVERのライブコマース）で定期放送を始めます。

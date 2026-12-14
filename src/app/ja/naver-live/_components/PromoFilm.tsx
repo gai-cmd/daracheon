@@ -44,7 +44,7 @@ export default function PromoFilm() {
         ひと粒に込めるまで
       </h2>
       <p className={styles.lede}>
-        ライブでご紹介する大羅天「眞」沈香オイルが、農場からカプセルになるまでを90秒の映像に収めました。
+        ライブでご紹介する大羅天「眞」沈香オイルの原料が農場で育ち、カプセルに封入されるまでを90秒の映像に収めました。
       </p>
 
       <div className={styles.player}>
@@ -97,7 +97,7 @@ export default function PromoFilm() {
       </ol>
 
       <div className={styles.closing}>
-        <p className={styles.closingText}>映像の中のストーリーを、ライブで直接質問しながらお聞きください。</p>
+        <p className={styles.closingText}>映像でご紹介した内容について、ライブ配信中に直接ご質問いただけます。</p>
         <a className={styles.cta} href={NAVER_LIVE_URL} target="_blank" rel="noopener noreferrer">
           NAVERで通知を受け取る
         </a>

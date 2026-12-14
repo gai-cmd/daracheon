@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { readSingleSafe } from '@/lib/db';
 import { resolveHomeMain } from '@/lib/home-main';
 import { collectOfficialVideos } from '@/lib/home-videos';
+import { withJaVideoTitles } from '@/lib/ja/video-titles';
 import { YOUTUBE_STORE, type YoutubeStore } from '@/lib/youtube-sync';
 import { JaVideoRoot } from './_components/VideoRoot';
 import VideoGrid from './_components/VideoGrid';
@@ -30,11 +31,13 @@ export const metadata: Metadata = {
 export default async function VideosPage() {
   const [pagesData, ytStore] = await Promise.all([
     // homeMain(유튜브·인스타 채널 설정)은 일본어판 스냅샷(src/content/ja/pages.json)에 없고 번역할 문구도 없어
-    // 원본을 그대로 읽는다. 유튜브 동기화 저장소도 원본 — 영상 제목은 한국어로 남는다.
+    // 원본을 그대로 읽는다. 유튜브 동기화 저장소도 원본 — 제목은 아래에서 일본어 제목표로 바꾼다.
     readSingleSafe<{ homeMain?: unknown }>('pages'),
     readSingleSafe<YoutubeStore>(YOUTUBE_STORE),
   ]);
-  const { videoSources, videos } = collectOfficialVideos(resolveHomeMain(pagesData?.homeMain), ytStore?.videos);
+  const official = collectOfficialVideos(resolveHomeMain(pagesData?.homeMain), ytStore?.videos);
+  const { videoSources } = official;
+  const videos = withJaVideoTitles(official.videos);
 
   return (
     <JaVideoRoot videos={videos} className="min-h-screen bg-[#0b0b0d] text-[#fdfbf7]">
@@ -43,7 +46,7 @@ export default async function VideosPage() {
           <p className="text-xs uppercase tracking-[0.3em] text-[#d4a853]">VIDEO</p>
           <h1 className="mt-3 text-3xl font-semibold md:text-5xl">大羅天 YouTube</h1>
           <p className="mt-3 max-w-2xl text-sm text-[#fdfbf7]/70 md:text-base">
-            大羅天（タラチョン）公式チャンネルに投稿された沈香の動画を、新しい順にまとめました。カードを押すとすぐに再生されます。
+            大羅天（タラチョン）公式チャンネルに投稿された沈香の動画を、新しい順にまとめました。動画を選択すると、すぐに再生されます。
           </p>
         </div>
       </section>

@@ -91,18 +91,18 @@ const DEFAULT_USAGE: UsageTab = {
   title: 'お召し上がり方・使用方法',
   subtitle: '沈香製品ごとの正しいお召し上がり方と使用方法をご案内します。',
   introLines: [
-    '沈香の1日の摂取目安量は、アキラリア・アガロチャ・ロクスバーグ（AAR）から抽出した正規品の場合、オイルで3mg、粉末で0.5gです。製品ごとのお召し上がり方は、以下のご案内と包装の表示事項に従ってください。',
-    '採取した沈香はその形のまま使うのが最も良いため、お客様からのご要望がない限り、形を変えたり加工したりすることはありません。',
-    '大羅天「眞」沈香は製品トレーサビリティ制度を導入し、生産から流通まで品質を保証しています。',
+    '当社の食用沈香製品（Aquilaria agallocha Roxburgh由来）の1日当たりの摂取目安量は、オイルで3mg、粉末で0.5gです。製品ごとのお召し上がり方は、以下のご案内と包装の表示事項に従ってください。',
+    '採取した沈香本来の形を大切にするため、お客様からのご要望がない限り、形を変えたり加工したりすることはありません。',
+    '大羅天では、「眞」沈香にトレーサビリティシステムを導入し、生産から流通まで品質を保証しています。',
   ],
   items: [
-    { product: '沈香カプセル', instruction: '1日1回、1回1カプセルを十分な水と一緒にお召し上がりください。食事に関係なく、毎日同じ時間にお召し上がりいただくことをおすすめします（1カプセルに沈香オイル3mg）。' },
-    { product: '沈香オイル（樹脂）', instruction: '1日1〜2回、手首や鼻の下、首の後ろに塗るか、少量をお召し上がりください。' },
-    { product: '沈香水', instruction: '1日1回20mlずつお飲みいただくほか、加湿器などを使って香りを取り入れてお楽しみいただくこともできます。' },
-    { product: '沈香スティック', instruction: '少しずつ砕いて温熱プレートにのせ、香りをお楽しみください。その後は「お茶」のように再びお使いいただけます。' },
-    { product: '沈香茶', instruction: '1日1回、25〜30片を熱湯で抽出してお飲みください。2煎目、3煎目もお楽しみいただけます。（熱湯を注いで最初に立ちのぼる香りは、ぜひ味わっていただくことをおすすめします）' },
-    { product: '沈香丹', instruction: '1日1回、夕食後に沈香丹をゆっくり噛んでお召し上がりください。' },
-    { product: '沈香線香', instruction: '香りを楽しむ部屋を決めて線香を十分に焚き、約30分後に入室して、瞑想しながら香りをお楽しみください。' },
+    { product: '「眞」沈香オイルカプセル', instruction: '1日1回、1回1カプセルを十分な水と一緒にお召し上がりください。食事に関係なく、毎日同じ時間にお召し上がりいただくことをおすすめします（1カプセルに沈香オイル3mg）。' },
+    { product: '沈香オイル（樹脂）', instruction: '外用の場合は、製品の表示に従い、1日1〜2回、手首や鼻の下、首の後ろに塗布してください。お召し上がりいただけるのは、食用と明記された製品に限ります。' },
+    { product: '沈香水（チンヒャンス）', instruction: '1日1回20mlずつお飲みいただくほか、対応する加湿器などで香りをお楽しみいただくこともできます。' },
+    { product: '沈香スティック', instruction: '少しずつ砕いて温熱プレートにのせ、香りをお楽しみください。香りを楽しんだ後は、お茶のようにお湯で抽出してお使いいただけます。' },
+    { product: '沈香茶', instruction: '1日1回、25〜30片を熱湯で抽出してお飲みください。2煎目、3煎目もお楽しみいただけます（熱湯を注いだ瞬間に立ちのぼる香りも、ぜひお楽しみください）' },
+    { product: '沈香丹（チンヒャンダン）', instruction: '1日1回、夕食後に沈香丹をゆっくり噛んでお召し上がりください。' },
+    { product: '沈香線香', instruction: '香りを楽しむお部屋で線香を焚き、約30分後に入室して、瞑想しながら香りをお楽しみください。' },
   ],
 };
 
@@ -415,7 +415,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
             </h1>
             <p className={storyStyles.lede}>
               {hero?.subtitle ??
-                'ZOEL LIFEの大羅天「眞」沈香は、単なる製品ではありません。自然が許した数十年以上の歳月という贈り物です。'}
+                'ZOEL LIFEの大羅天「眞」沈香は、単なる製品ではありません。自然が数十年もの歳月をかけて育んだ贈り物です。'}
             </p>
           </div>
         </div>
@@ -443,7 +443,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
               </div>
               <div>
                 <h2 className={styles.chapterTitle}>
-                  {renderMarkedGold(brandStoryTab?.headlineTitle ?? '100% ベトナム産、アガロチャ沈香樹だけ！', 'ch01-title', true)}
+                  {renderMarkedGold(brandStoryTab?.headlineTitle ?? 'ベトナム産のアガロチャ種の沈香樹のみを使用', 'ch01-title', true)}
                 </h2>
                 <p className={styles.chapterSubtitle}>
                   {brandStoryTab?.headlineSubtitle ?? '200haの敷地に400万本以上の沈香樹が育つ、生命の地'}
@@ -451,7 +451,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                 <div className={styles.line} style={{ margin: '20px 0 28px' }} />
                 {(() => {
                   const fullBody = brandStoryTab?.sourceBody ??
-                    'ベトナム5省（ハティン・ドンナイ・ニャチャン・フーコック・ラムドン）に広がる大羅天の直営農場。\n\n200haの敷地で400万本以上の沈香樹を自ら管理し、25年にわたり育ててきました。';
+                    'ベトナム5地域（ハティン・ドンナイ・ニャチャン・フーコック・ラムドン）に広がる大羅天の直営農場。\n\n200haの敷地で400万本以上の沈香樹を自ら管理し、25年にわたり育ててきました。';
                   const paragraphs = fullBody.split('\n\n');
                   const firstPara = paragraphs[0] ?? '';
                   const remaining = paragraphs.slice(1).join('\n\n');
@@ -506,7 +506,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                   </p>
                   <p className={`${styles.proofHeadline} ${styles.proofHeadlineEm}`}>
                     {(() => {
-                      const raw = principle.headlineBold || '確認できる沈香であるかどうかが大切です。';
+                      const raw = principle.headlineBold || '産地や生産履歴を確認できる沈香であることが大切です。';
                       // *…* 마커가 없고 '確認できる沈香'(또는 미번역 데이터의 한국어 구절)이 있으면 그 부분만 골드 처리(하위 호환).
                       const goldPhrase = raw.includes('확인 가능한 침향') ? '확인 가능한 침향' : '確認できる沈香';
                       const processed = raw.includes('*') ? raw : raw.replace(goldPhrase, `*${goldPhrase}*`);
@@ -658,7 +658,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                 </div>
                 <div>
                   <h2 className={styles.chapterTitle}>
-                    {showroom.intro?.title ?? '大羅天「眞」沈香 展示場'}
+                    {showroom.intro?.title ?? '大羅天「眞」沈香 ショールーム'}
                   </h2>
                   {showroom.intro?.tag && (
                     <p className={styles.chapterSubtitle}>{showroom.intro.tag}</p>
@@ -681,7 +681,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                   {showroom.gallery && showroom.gallery.length > 0 && (
                     <ChapterCarousel
                       images={showroom.gallery.map((g) => g.src).filter(Boolean)}
-                      alt="大羅天「眞」沈香 展示場"
+                      alt="大羅天「眞」沈香 ショールーム"
                       caption={showroom.visit?.address}
                     />
                   )}
@@ -839,7 +839,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                             <FeaturedYouTubePlayer
                               videoId={fid}
                               start={fStart}
-                              title={promoVideos.featuredVideoTitle ?? '大羅天 沈香 代表映像'}
+                              title={promoVideos.featuredVideoTitle ?? '大羅天の沈香を紹介する動画'}
                             />
                           ) : (
                             <iframe
@@ -848,7 +848,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
                               allowFullScreen
                               loading="lazy"
                               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-                              title={promoVideos.featuredVideoTitle ?? '大羅天 沈香 代表映像'}
+                              title={promoVideos.featuredVideoTitle ?? '大羅天の沈香を紹介する動画'}
                             />
                           )}
                         </div>

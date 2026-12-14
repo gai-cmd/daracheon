@@ -109,7 +109,7 @@ export default function JaSentPage() {
               textTransform: 'uppercase',
             }}
           >
-            ← 申し込み画面へ
+            ← お申し込み画面へ
           </Link>
           <Link
             href="/ja"

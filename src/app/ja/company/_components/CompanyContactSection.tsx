@@ -14,7 +14,7 @@ interface CompanyContactSectionProps {
 }
 
 const TOPICS = [
-  '製品相談',
+  '製品に関するご相談',
   'ご注文・配送',
   '大口注文',
   'メディア取材',
@@ -24,7 +24,7 @@ const TOPICS = [
 // 토픽 라벨 → 서버 스키마의 category 코드.
 // 매핑이 없으면 카테고리 라벨이 항상 "제품"으로 고정되어 시트·메일·텔레그램에서 구분이 안 된다.
 const TOPIC_TO_CATEGORY: Record<(typeof TOPICS)[number], 'product' | 'order' | 'wholesale' | 'media' | 'other'> = {
-  '製品相談': 'product',
+  '製品に関するご相談': 'product',
   'ご注文・配送': 'order',
   '大口注文': 'wholesale',
   'メディア取材': 'media',
@@ -292,7 +292,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="お問い合わせ内容をできるだけ詳しくご記入ください。大口注文の場合は、ご希望の数量と納期もあわせてお知らせいただくと、スムーズにご回答できます。"
+                    placeholder="お問い合わせ内容をできるだけ詳しくご記入ください。大口注文の場合は、ご希望の数量と納期もあわせてお知らせいただくと、よりスムーズに回答いたします。"
                     minLength={10}
                     maxLength={2000}
                     required
@@ -303,7 +303,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
                   <input type="checkbox" id="cs" required />
                   <label htmlFor="cs">
                     個人情報の収集・利用に同意します。収集した情報はお問い合わせへの回答のみに使用し、3年間保管した後に
-                    破棄します。
+                    削除または廃棄します。
                   </label>
                 </div>
 
@@ -317,7 +317,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
                   <button type="submit" className={styles.submitBtn} disabled={formState === 'sending'}>
                     {formState === 'sending' ? '送信中...' : 'お問い合わせを送信 →'}
                   </button>
-                  <span className={styles.hintTxt}>* は必須項目 · 24時間以内にご返信</span>
+                  <span className={styles.hintTxt}>* は必須項目です。24時間以内にご返信いたします。</span>
                 </div>
               </form>
 

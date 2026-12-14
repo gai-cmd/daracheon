@@ -14,9 +14,9 @@ export const dynamic = 'force-dynamic';
 
 // 대라천 브랜드 공식 허브 — '대라천' 검색 시 공식 사이트임을 제목·설명에서 바로 드러낸다.
 // 제목에 이미 '대라천'이 들어가므로 layout 템플릿 접미사(| 대라천 '참'침향)를 붙이지 않는다(absolute).
-const BRAND_HUB_TITLE = '大羅天 沈香 公式ブランド — ベトナム直営農場からZOEL LIFEへ';
+const BRAND_HUB_TITLE = '沈香ブランド「大羅天」公式サイト — ベトナム直営農場からZOEL LIFEへ';
 // OG 제목 40자 이내(네이버 권고).
-const BRAND_HUB_OG_TITLE = '大羅天 沈香 公式ブランド — ZOEL LIFE';
+const BRAND_HUB_OG_TITLE = '沈香ブランド「大羅天」公式サイト — ZOEL LIFE';
 
 export const metadata: Metadata = {
   title: { absolute: BRAND_HUB_TITLE },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     'ベトナム沈香', 'ハティン省 農場', 'ベトナム ハティン省 沈香', '直営農場 沈香',
     '200ha 農場', '400万本',
     // 学名・工程
-    'Aquilaria agallocha Roxburgh', 'アキラリア・アガロチャ・ロクスバーグ',
+    'Aquilaria agallocha Roxburgh', 'アクイラリア・アガロチャ・ロクスバーグ',
     '沈香 農場', '沈香 生産工程', '沈香 栽培', '沈香 樹脂誘導',
     '沈香 蒸留', 'HACCP 沈香', 'GMP 沈香',
     // 信頼・カテゴリー
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: BRAND_HUB_OG_TITLE,
-    description: 'ベトナム5地域・200haの直営農場で25年以上育ててきた、大羅天 沈香の農場・工程・歴史の物語。',
+    description: 'ベトナム5地域に広がる総面積200haの直営農場で、25年以上にわたり沈香を育ててきた大羅天の歩みと生産工程をご紹介します。',
     images: ['https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/pages/brand/brand-story-hero.jpg'],
   },
 };

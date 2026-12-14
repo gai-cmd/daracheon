@@ -74,8 +74,13 @@ export default function JaReviewFormModal() {
   // 제품 목록 fetch
   useEffect(() => {
     if (!open) return;
-    fetch('/api/products')
-      .then((r) => r.json())
+    // 일본어판: 원본 /api/products 는 한국어 상품명을 주므로 일본어 상품 데이터를 쓴다.
+    import('@/content/ja/products.json')
+      .then(({ default: list }) => ({
+        products: list
+          .filter((p) => p.published !== false)
+          .map((p) => ({ id: p.id, name: p.name })),
+      }))
       .then((data: { products?: ProductOption[] }) => {
         if (Array.isArray(data.products)) {
           setProducts(data.products);
@@ -88,7 +93,7 @@ export default function JaReviewFormModal() {
         // 실패 시 정적 목록 사용
         const fallback: ProductOption[] = [
           { id: 'p1', name: '「眞」沈香オイルカプセル' },
-          { id: 'p2', name: '沈香丹（丸）' },
+          { id: 'p2', name: '沈香丹（チンヒャンダン）' },
           { id: 'p3', name: '沈香線香' },
           { id: 'p4', name: '沈香水' },
           { id: 'p5', name: '沈香茶' },
@@ -218,7 +223,7 @@ export default function JaReviewFormModal() {
                 <h3 className="font-serif text-xl mb-3">レビューを受け付けました</h3>
                 <p className="text-sm text-neutral-500 leading-7">
                   貴重なご感想をありがとうございます。<br />
-                  管理者による確認後、<span className="text-neutral-700 font-medium">1〜2営業日以内</span>に掲載されます。
+                  内容を確認し、承認後に掲載いたします。掲載までに通常<span className="text-neutral-700 font-medium">1〜2営業日</span>ほどかかります。
                 </p>
                 <p className="text-xs text-neutral-400 mt-4">3秒後に自動で閉じます。</p>
               </div>
@@ -227,7 +232,7 @@ export default function JaReviewFormModal() {
               <form onSubmit={handleSubmit} className="px-8 py-6 space-y-5">
                 {/* 안내 문구 */}
                 <div className="bg-amber-50 border border-amber-100 px-4 py-3 text-xs text-amber-700 leading-6">
-                  お寄せいただいたレビューは、管理者の承認後に掲載されます（1〜2営業日ほどかかります）
+                  お寄せいただいたレビューは、内容を確認し、承認後に掲載いたします（通常1〜2営業日程度）。
                 </div>
 
                 {/* 이름 */}
@@ -248,7 +253,7 @@ export default function JaReviewFormModal() {
                 {/* 나이대 (optional) */}
                 <div>
                   <label className="block text-sm font-medium text-neutral-700 mb-1">
-                    年代 <span className="text-neutral-400 text-xs font-normal">（任意）</span>
+                    年代<span className="text-neutral-400 text-xs font-normal">（任意）</span>
                   </label>
                   <select
                     value={age}
@@ -264,7 +269,7 @@ export default function JaReviewFormModal() {
                 {/* 구매한 제품 */}
                 <div>
                   <label className="block text-sm font-medium text-neutral-700 mb-1">
-                    ご購入の製品 <span className="text-red-400">*</span>
+                    ご購入いただいた製品 <span className="text-red-400">*</span>
                   </label>
                   <select
                     value={product}
