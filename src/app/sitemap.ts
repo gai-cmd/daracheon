@@ -18,6 +18,7 @@ import { AGARWOOD_OIL } from '@/content/topics/agarwood-oil';
 import { AGARWOOD_TEA } from '@/content/topics/agarwood-tea';
 import { VIETNAM_AGARWOOD } from '@/content/topics/vietnam-agarwood';
 import { NAVER_LIVE_PAGE_UPDATED, PROMO_IMAGES, PROMO_VIDEO } from '@/lib/naver-live-promo';
+import { withJapaneseAlternates } from '@/lib/ja/sitemap';
 
 // 코드로 정의한 주제 허브 — 콘텐츠 파일의 dateModified(JSON-LD 와 같은 값)와 대표 이미지를 sitemap 에 싣는다.
 // 날짜는 허브 내용을 고치는 커밋에서 콘텐츠 파일 쪽을 올린다(여기서 따로 적지 않는다).
@@ -225,5 +226,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /* 미디어 데이터 로드 실패 시 이미지 없이 */
   }
 
-  return [...staticRoutes, ...productDetailRoutes, ...blogRoutes];
+  // 일본어판(/ja)이 있는 URL 은 ko-KR ↔ ja-JP hreflang 을 걸고 /ja 항목을 추가한다.
+  return withJapaneseAlternates([...staticRoutes, ...productDetailRoutes, ...blogRoutes], baseUrl);
 }
