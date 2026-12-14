@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { isJaPath } from '@/lib/ja/href';
 import styles from './ShippingNoticePopup.module.css';
 
 // 2026 추석 연휴 배송 지연 안내 팝업.
@@ -15,6 +17,7 @@ function endOfTodayKst(): number {
 }
 
 export default function ShippingNoticePopup() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -37,7 +40,8 @@ export default function ShippingNoticePopup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (!open) return null;
+  // 국내 배송 안내라 일본어판(/ja)에서는 띄우지 않는다.
+  if (!open || isJaPath(pathname)) return null;
 
   const hideToday = () => {
     try {

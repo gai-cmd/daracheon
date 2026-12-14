@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { NavItem } from '@/data/navigation';
 import { SMARTSTORE_PRODUCT_URL } from '@/data/store';
+import { isJaPath } from '@/lib/ja/href';
+import HeaderJa from './ja/HeaderJa';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -95,6 +97,11 @@ export default function Header({ mainNav, brandLogo, productCategories = [] }: H
   // public nav bar is fixed/blur/z-9999 and any hydration glitch that lets it
   // through visibly covers the admin sidebar logo. Self-hide regardless.
   if (isImmersivePath(pathname)) return null;
+
+  // 일본어판(/ja) — 같은 마크업·CSS 의 일본어 헤더. 한국어 경로의 출력은 바뀌지 않는다.
+  if (isJaPath(pathname)) {
+    return <HeaderJa mainNav={mainNav} brandLogo={brandLogo} productCategories={productCategories} />;
+  }
 
   return (
     <header>

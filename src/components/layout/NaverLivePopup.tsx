@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { isJaPath } from '@/lib/ja/href';
 import { NAVER_LIVE_SESSIONS, formatSessionKst, popupNotice, type PopupNotice } from '@/lib/naver-live';
 import { PROMO_TEASER } from '@/lib/naver-live-promo';
 import styles from './NaverLivePopup.module.css';
@@ -48,7 +49,8 @@ export default function NaverLivePopup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (!notice) return null;
+  // 한국 네이버 쇼핑라이브 안내라 일본어판(/ja)에서는 띄우지 않는다.
+  if (!notice || isJaPath(pathname)) return null;
   const { session, eyebrow, titleLines, lead, cta, state } = notice;
 
   const hideToday = () => {

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { SMARTSTORE_PRODUCT_URL } from '@/data/store';
+import FooterJa from './ja/FooterJa';
+import FooterLangGate from './ja/FooterLangGate';
 import styles from './Footer.module.css';
 
 interface CompanyInfo {
@@ -45,7 +47,9 @@ export default function Footer({ socialLinks = [], company }: Props) {
     { key: 'contact', label: '', value: contactCombined, raw: true },
   ].filter((item) => item.value && item.value.trim() !== '');
 
+  // 일본어판(/ja)에서는 FooterLangGate 가 일본어 푸터로 바꿔 낸다. 한국어 마크업은 그대로다.
   return (
+    <FooterLangGate ja={<FooterJa socialLinks={socialLinks} company={company} />}>
     <footer className={styles.footer}>
       <div className={styles.inner}>
         {/* Brand */}
@@ -127,5 +131,6 @@ export default function Footer({ socialLinks = [], company }: Props) {
         </div>
       </div>
     </footer>
+    </FooterLangGate>
   );
 }
