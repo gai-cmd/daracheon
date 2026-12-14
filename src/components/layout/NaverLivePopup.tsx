@@ -7,7 +7,8 @@ import { PROMO_TEASER } from '@/lib/naver-live-promo';
 import styles from './NaverLivePopup.module.css';
 
 // 네이버 쇼핑라이브 방송 안내 팝업 — 진행 중이거나 다음 회차를 안내한다.
-// 마지막 회차 종료 시각이 지나면 자동으로 렌더링되지 않는다 (코드 삭제 전까지 무해).
+// 노출 기간은 해당 회차 방송일 전날 00:00 KST ~ 방송 종료 시각까지 (lib/naver-live popupNotice).
+// 그 밖의 기간과 마지막 회차 종료 뒤에는 자동으로 렌더링되지 않는다.
 const DISMISS_KEY = 'zl_naverlive_first_hide_until';
 
 function endOfTodayKst(): number {
