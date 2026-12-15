@@ -143,3 +143,5 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 (Recommended)",
 - 운영 메모: Vercel `GA4_IMPERSONATE_SUBJECT` 삭제, `GA4_SERVICE_ACCOUNT_EMAIL`·`GA4_PRIVATE_KEY` 교체(사용자, 2026-12-15). 운영은 다음 배포부터 새 값을 쓴다.
 - Gaps: ESLint 미실행(워크트리가 `.claude/` 아래라 전 파일 무시됨, CI에서 실행). 실데이터 화면 스크린샷 없음(미리보기 배포 보호, HTML로 대체). `/ja/about-agarwood`가 정적이면 `unstable_cache` 때문에 1시간 ISR로 바뀔 수 있음(빌드로 미확인).
 - 감사(moai-audit, `1431f224`): 조건부 통과. F1(만료 캐시의 백그라운드 재검증 실패 시 REQ-7 쿨다운 미적용)을 재현 테스트로 확인하고 `loadUncached` 안에서 쿨다운을 검사·기록하도록 고쳤다(테스트 29건 통과). 남은 비차단 항목: F2 about-agarwood 렌더 방식(빌드 미확인), F3 상품 목록 인라인 비율 계산 직접 테스트 없음, F4 GA4 limit 1000은 경로 약 500개, F5 숫자 줄이 링크 이름에 포함됨.
+- 후속(2026-12-15, 사용자 지시 "일본어 모든 페이지에 지표"): REQ-13 추가 구현. `/ja` 레이아웃이 경로별 지표를 한 번 읽고 `PageStat`(클라이언트)이 현재 경로의 `このページ 30日 N PV · AI流入 N`을 오른쪽 아래에 고정 표시한다(누적은 title). 지표가 없으면 렌더하지 않는다. 로컬 확인: `/ja/brand-story`, `/ja/company`, `/ja/products`, 블로그 상세 모두 `data-page-stat` 1개. 테스트 30건 통과, typecheck exit 0.
+- Q8: 모든 페이지 표시 방식? → A: 모든 페이지에 자기 수치 (Recommended)

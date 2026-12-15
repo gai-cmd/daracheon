@@ -50,3 +50,13 @@ describe('metricsByKey', () => {
     expect(metricsByKey([['p', '/ja/products/p']], null)).toBeUndefined();
   });
 });
+
+describe('PageStat path key (REQ-13)', () => {
+  it('matches the server-side normalizeGaPath rule', async () => {
+    const { pagePathKey } = await import('@/app/ja/_components/PageStat');
+    const { normalizeGaPath } = await import('@/lib/ja/page-metrics');
+    for (const p of ['/ja', '/ja/', '/ja/blog/a/', '/ja/blog/%E6%B2%88', '/ja/blog/%E0%A4%A', '/']) {
+      expect(pagePathKey(p)).toBe(normalizeGaPath(p));
+    }
+  });
+});

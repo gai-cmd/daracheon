@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
 import HtmlLang from './HtmlLang';
+import PageStat from './_components/PageStat';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 
 // 일본어판은 검색 노출 대상이다(언어 전환 버튼은 아직 두지 않음).
 // 한국어↔일본어 hreflang 은 sitemap.xml(src/lib/ja/sitemap.ts)이 선언한다.
@@ -36,12 +38,16 @@ const JA_FONT_CSS =
   `html:root{--font-sans:${notoSansJp.style.fontFamily};--font-serif:${notoSerifJp.style.fontFamily};}` +
   'html:root *{word-break:normal!important;line-break:strict;}';
 
-export default function JaLayout({ children }: { children: ReactNode }) {
+// SPEC-20261215-ja-view-bar REQ-13: 모든 /ja 페이지에 그 페이지 자신의 지표를 띄운다.
+// 지표는 캐시된 경로별 맵(1시간)을 한 번 읽고, 현재 경로는 클라이언트(PageStat)가 고른다.
+export default async function JaLayout({ children }: { children: ReactNode }) {
+  const metrics = await getJaPageMetrics();
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: JA_FONT_CSS }} />
       <HtmlLang lang="ja" />
       {children}
+      <PageStat metrics={metrics} />
     </>
   );
 }
