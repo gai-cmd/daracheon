@@ -4,6 +4,7 @@ title: "일본어판 목록 썸네일 조회수·AI 유입 바 (1단계)"
 status: approved
 revision: 1
 created: 2026-12-15
+branch: spec/ja-admin-view-bar-20261215
 approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recommended)", digest: "sha256:a9b5534380db0d6a8c356101f20c64bf1840d89799457780d03d75faa35b61cd"}
 ---
 
