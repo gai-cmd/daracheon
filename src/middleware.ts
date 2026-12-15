@@ -206,10 +206,13 @@ button{width:100%;padding:11px;background:#4493f8;color:#fff;border:0;border-rad
     if (koTarget && (request.method === 'GET' || request.method === 'HEAD')) {
       const koSession = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
       if (!koSession) {
-        const res = NextResponse.redirect(new URL(koTarget, request.url), 302);
+        const dest = new URL(koTarget, request.url);
+        dest.search = request.nextUrl.search; // keep UTM etc. (QR stickers carry them)
+        const res = NextResponse.redirect(dest, 302);
         res.headers.set('Cache-Control', 'no-store');
         return res;
       }
+      return withRenewedSession(NextResponse.next(), koSession);
     }
     return NextResponse.next();
   }

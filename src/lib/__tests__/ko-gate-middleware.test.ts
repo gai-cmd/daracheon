@@ -17,6 +17,9 @@ describe('Korean admin gate in middleware', () => {
     expect(res.headers.get('location')).toBe('https://zoellife.com/ja/products');
     expect(res.headers.get('cache-control')).toBe('no-store');
     expect((await middleware(req('/'))).headers.get('location')).toBe('https://zoellife.com/ja');
+    expect((await middleware(req('/products/x?utm_source=qr', undefined, 'HEAD'))).headers.get('location')).toBe(
+      'https://zoellife.com/ja/products?utm_source=qr',
+    );
   });
 
   it('lets the Japanese site, QR links and non-GET requests through', async () => {
