@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
+import { getJaPageMetrics, normalizeGaPath, type JaPageMetric } from '@/lib/ja/page-metrics';
 import type { Product } from '@/data/products';
 import JsonLd from '@/components/ui/JsonLd';
 import TopicLinks from '@/components/seo/TopicLinks';
@@ -68,15 +69,26 @@ const DEFAULT_PRODUCTS_HERO: ProductsHero = {
 };
 
 export default async function JaProductsPage() {
-  const [dbProducts, dbCategories, pagesData] = await Promise.all([
+  const [dbProducts, dbCategories, pagesData, pageMetrics] = await Promise.all([
     readJaList<Product>('products'),
     readJaList<ProductCategory>('productCategories'),
     readJaSingle<{ products?: { hero?: ProductsHero } }>('pages'),
+    getJaPageMetrics(),
   ]);
   const productsHero: ProductsHero = { ...DEFAULT_PRODUCTS_HERO, ...pagesData?.products?.hero };
 
   // 공개 목록은 published === false 인 제품 제외.
   const products = dbProducts.filter((p) => p.published !== false);
+
+  // slug 별 지표(평범한 객체). 비율은 클라이언트가 현재 걸러진 목록 기준으로 계산한다.
+  const viewMetrics: Record<string, JaPageMetric> | undefined = pageMetrics
+    ? Object.fromEntries(
+        products.map((p) => [
+          p.slug,
+          pageMetrics[normalizeGaPath(jaHref(`/products/${p.slug}`))] ?? { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 },
+        ]),
+      )
+    : undefined;
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -119,7 +131,12 @@ export default async function JaProductsPage() {
     <>
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ProductsPageClient products={products} productCategories={productCategories} hero={productsHero} />
+      <ProductsPageClient
+        products={products}
+        productCategories={productCategories}
+        hero={productsHero}
+        viewMetrics={viewMetrics}
+      />
       <TopicLinks
         title="沈香製品を選ぶ前に、ぜひお読みください"
         links={[

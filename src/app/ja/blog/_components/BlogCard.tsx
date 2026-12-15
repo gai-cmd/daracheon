@@ -1,15 +1,36 @@
 import Link from 'next/link';
 import type { BlogCategory } from '@/types/blog';
 import type { BlogPostListItem } from '@/lib/blog/store';
+import ViewBar, { type ViewBarProps } from '../../_components/ViewBar';
+import { normalizeGaPath, toRatios, type JaPageMetrics } from '@/lib/ja/page-metrics';
 import { formatJaDate } from '../_lib/blog-ja';
+
+/**
+ * 한 화면에 보이는 글들의 바 지표. 비율은 그 글들 안의 최대 30일 조회수 기준이다.
+ * metrics 가 null(GA4 미설정·실패)이면 빈 Map 을 돌려줘 바를 그리지 않는다.
+ */
+export function blogCardMetrics(
+  posts: readonly Pick<BlogPostListItem, 'slug'>[],
+  metrics: JaPageMetrics | null,
+): Map<string, ViewBarProps> {
+  const out = new Map<string, ViewBarProps>();
+  if (!metrics) return out;
+  const zero = { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 };
+  const bySlug = new Map(posts.map((p) => [p.slug, metrics[normalizeGaPath(`/ja/blog/${p.slug}`)] ?? zero]));
+  const ratios = toRatios(Object.fromEntries([...bySlug].map(([slug, m]) => [slug, m.pv30])));
+  for (const [slug, m] of bySlug) out.set(slug, { ratio: ratios[slug] ?? 0, ...m });
+  return out;
+}
 
 interface BlogCardProps {
   // 카드는 본문을 쓰지 않는다 — 본문 없는 목록용 글도 받는다.
   post: BlogPostListItem;
   category?: BlogCategory;
+  // 목록 페이지만 넘긴다. 없으면 바를 그리지 않는다 (관련 글 레일 등).
+  metrics?: ViewBarProps;
 }
 
-export default function BlogCard({ post, category }: BlogCardProps) {
+export default function BlogCard({ post, category, metrics }: BlogCardProps) {
   const date = post.publishedAt ?? post.createdAt;
   return (
     <Link
@@ -26,6 +47,11 @@ export default function BlogCard({ post, category }: BlogCardProps) {
         />
       ) : (
         <div className="aspect-[16/9] w-full bg-gradient-to-br from-luxury-slate to-luxury-bronze/40" />
+      )}
+      {metrics && (
+        <div className="px-5">
+          <ViewBar {...metrics} />
+        </div>
       )}
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center gap-2 text-xs text-luxury-gold">

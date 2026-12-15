@@ -7,7 +7,8 @@ import { readJaList } from '@/lib/ja/data';
 import type { AdminUser } from '@/lib/admin-users';
 import { authorDisplayName } from '@/lib/blog/post-seo';
 import { type BlogCategory, type BlogPost } from '@/types/blog';
-import BlogCard from './_components/BlogCard';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
+import BlogCard, { blogCardMetrics } from './_components/BlogCard';
 import BlogPagination, { parseBlogPage } from './_components/BlogPagination';
 import { BLOG_INDEX_HUBS_JA, isBrandAuthorJa, JA_BRAND_SUFFIX, JA_SITE_NAME } from './_lib/blog-ja';
 
@@ -52,9 +53,10 @@ export async function generateMetadata({ searchParams }: BlogSearchParams): Prom
 
 export default async function JaBlogListPage({ searchParams }: BlogSearchParams) {
   const page = parseBlogPage((await searchParams).page);
-  const [posts, categories] = await Promise.all([
+  const [posts, categories, pageMetrics] = await Promise.all([
     readJaList<BlogPost>('blogPosts'),
     readJaList<BlogCategory>('blogCategories'),
+    getJaPageMetrics(),
   ]);
 
   const published = posts
@@ -66,6 +68,7 @@ export default async function JaBlogListPage({ searchParams }: BlogSearchParams)
   const totalPages = Math.max(1, Math.ceil(published.length / POSTS_PER_PAGE));
   if (page > totalPages) notFound();
   const pagePosts = published.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+  const viewMetrics = blogCardMetrics(pagePosts, pageMetrics);
 
   const categoryMap = new Map(categories.map((c) => [c.id, c]));
   const usedCategoryIds = new Set(published.map((p) => p.categoryId));
@@ -180,7 +183,12 @@ export default async function JaBlogListPage({ searchParams }: BlogSearchParams)
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {pagePosts.map((p) => (
-                  <BlogCard key={p.id} post={p} category={categoryMap.get(p.categoryId)} />
+                  <BlogCard
+                    key={p.id}
+                    post={p}
+                    category={categoryMap.get(p.categoryId)}
+                    metrics={viewMetrics.get(p.slug)}
+                  />
                 ))}
               </div>
             )}

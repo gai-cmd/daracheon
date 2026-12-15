@@ -5,7 +5,8 @@ import JsonLd from '@/components/ui/JsonLd';
 import { readJaList } from '@/lib/ja/data';
 import { type BlogCategory, type BlogPost } from '@/types/blog';
 import { categoryOgImage } from '@/lib/blog/post-seo';
-import BlogCard from '../../_components/BlogCard';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
+import BlogCard, { blogCardMetrics } from '../../_components/BlogCard';
 import BlogPagination, { parseBlogPage } from '../../_components/BlogPagination';
 import { categoryMetaDescriptionJa, JA_BRAND_SUFFIX, JA_SITE_NAME } from '../../_lib/blog-ja';
 
@@ -71,7 +72,11 @@ export default async function JaBlogCategoryPage({
 }) {
   const { id } = await params;
   const page = parseBlogPage((await searchParams).page);
-  const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
+  const [posts, categories, pageMetrics] = await Promise.all([
+    getPosts(),
+    getCategories(),
+    getJaPageMetrics(),
+  ]);
   const category = categories.find((c) => c.id === id);
   if (!category) notFound();
 
@@ -84,6 +89,7 @@ export default async function JaBlogCategoryPage({
   const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
   if (page > totalPages) notFound();
   const pagePosts = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+  const viewMetrics = blogCardMetrics(pagePosts, pageMetrics);
 
   const usedCategoryIds = new Set(
     posts.filter((p) => p.status === 'published').map((p) => p.categoryId)
@@ -184,7 +190,12 @@ export default async function JaBlogCategoryPage({
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {pagePosts.map((p) => (
-                  <BlogCard key={p.id} post={p} category={categoryMap.get(p.categoryId)} />
+                  <BlogCard
+                    key={p.id}
+                    post={p}
+                    category={categoryMap.get(p.categoryId)}
+                    metrics={viewMetrics.get(p.slug)}
+                  />
                 ))}
               </div>
             )}
