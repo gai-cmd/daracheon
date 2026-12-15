@@ -39,6 +39,16 @@
   padding-right: 12px;
 }
 .scroller::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) {
+  /* 데스크톱은 탭이 한 줄을 넘치면 줄바꿈해 모두 보이게 한다. 가로 스크롤로 두면
+     활성 탭 가운데 정렬 때문에 앞쪽 탭이 잘리고, 스크롤바가 숨겨져 있어 알아챌 수 없다
+     (긴 일본어 탭명에서 발생, 2026-12-15). 모바일은 한 줄 가로 스크롤 유지. */
+  .scroller {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-right: 0;
+  }
+}
 
 .tab {
   flex: 0 0 auto;
