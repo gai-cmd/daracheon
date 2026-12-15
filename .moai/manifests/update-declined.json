@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "declined": {
+    "claude-settings-merge": {
+      "source_sha256": "sha256:b6a3160d7ede83526c28ec963c2cad2b540243aee9eb10ce984d24d8f814bd72"
+    }
+  }
+}

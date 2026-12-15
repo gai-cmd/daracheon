@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "settings_path": ".claude/settings.json",
+  "owned": {
+    "statusLine": {
+      "type": "command",
+      "command": "moai statusline"
+    },
+    "permissions": {
+      "allow": [
+        "Bash(xargs -I {} find {} -name \"page.tsx\")",
+        "Bash(echo \"exit=$?\")",
+        "Bash(git show *)"
+      ],
+      "ask": [
+        "Bash(rm:*)",
+        "Bash(sudo:*)",
+        "Bash(chmod:*)",
+        "Bash(chown:*)",
+        "Read(./.env)",
+        "Read(./.env.*)"
+      ],
+      "defaultMode": "default",
+      "deny": [
+        "Read(./secrets/**)",
+        "Read(~/.ssh/**)",
+        "Read(~/.aws/**)",
+        "Read(~/.config/gcloud/**)",
+        "Edit(./secrets/**)",
+        "Edit(~/.ssh/**)",
+        "Edit(~/.aws/**)",
+        "Edit(~/.config/gcloud/**)",
+        "Bash(rm -rf /)",
+        "Bash(rm -rf /*:*)",
+        "Bash(rm -rf ~)",
+        "Bash(rm -rf ~/*:*)",
+        "Bash(rm -rf C\\:/:*)",
+        "Bash(rm -rf C\\:/*:*)",
+        "Bash(del /S /Q C\\:/:*)",
+        "Bash(rmdir /S /Q C\\:/:*)",
+        "Bash(Remove-Item -Recurse -Force C\\:/:*)",
+        "Bash(Clear-Disk:*)",
+        "Bash(Format-Volume:*)",
+        "Bash(git push --force:*)",
+        "Bash(git push -f:*)",
+        "Bash(git push --force-with-lease:*)",
+        "Bash(git reset --hard:*)",
+        "Bash(git clean -fd:*)",
+        "Bash(git clean -fdx:*)",
+        "Bash(git rebase -i:*)",
+        "Bash(format:*)",
+        "Bash(chmod -R 777:*)",
+        "Bash(chmod 777:*)",
+        "Bash(dd:*)",
+        "Bash(mkfs:*)",
+        "Bash(fdisk:*)",
+        "Bash(reboot:*)",
+        "Bash(shutdown:*)",
+        "Bash(init:*)",
+        "Bash(systemctl:*)",
+        "Bash(kill -9:*)",
+        "Bash(killall:*)",
+        "Bash(DROP DATABASE:*)",
+        "Bash(DROP TABLE:*)",
+        "Bash(TRUNCATE:*)",
+        "Bash(DELETE FROM:*)",
+        "Bash(mongo:*)",
+        "Bash(mongosh:*)",
+        "Bash(redis-cli FLUSHALL:*)",
+        "Bash(redis-cli FLUSHDB:*)",
+        "Bash(psql -c DROP:*)",
+        "Bash(mysql -e DROP:*)"
+      ]
+    },
+    "hooks": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "moai hook-dispatch --host claude --event session-check",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "moai claim-verify . --hook",
+              "timeout": 10
+            }
+          ]
+        },
+        {
+          "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "moai hook-dispatch --host claude --event tool-preflight",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "moai hook-receipt --host claude",
+              "timeout": 10
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "settings_sha256": "sha256:6b923a2a102c18c21233ba6eab83c1c53b9ad1f79b397d80d1039ab78dcdf2c4"
+}

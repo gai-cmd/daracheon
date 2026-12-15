@@ -2,7 +2,6 @@
 # MoAI-ADK Package Distribution .gitignore
 # ============================================
 # Version: 0.33.0
-# Updated: 2026-01-10
 # Purpose: Essential patterns for user projects
 # ============================================
 
@@ -119,9 +118,6 @@ logs/*
 *.backup/
 *-backup/
 *_backup_*/
-# `*-backup/` 이 크론 라우트 디렉터리(src/app/api/cron/daily-backup/)에 오탐으로
-# 걸려 새 파일 추가 시마다 -f 가 필요했다. 소스 트리는 백업 산출물이 아니므로 재포함.
-!src/**/*-backup/
 
 # ===========================================
 # Secrets and Credentials (CRITICAL)
@@ -175,6 +171,8 @@ secret-*.*
 # ===========================================
 # Claude Code Configuration
 # ===========================================
+/AGENTS.local.md
+/CLAUDE.local.md
 .claude/settings.local.json
 .claude/settings.local.*.json
 .claude/.env.local*
@@ -189,8 +187,45 @@ secret-*.*
 .claude/skills/*/*/*secret*
 .claude/skills/*/*/*key*
 .claude/skills/*/*/*token*
-# Re-include legitimate skill module files containing "token" in their name
+# Re-include legitimate skill module/reference files containing "token" in their name
 !.claude/skills/*/modules/*token*.md
+!.claude/skills/*/references/*token*.md
+
+# ===========================================
+# Skill Mirror (build product, not source)
+# ===========================================
+# The skill catalog is deployed to .claude/skills/ and exposed a second time
+# under .agents/skills/ so agent runtimes that scan that path can see it. The
+# mirror is regenerated on every deploy, and on a checkout without symlink
+# support each entry materializes as a plain text file — neither belongs in
+# version control.
+#
+# Only the generated entries are ignored. The .agents/ root itself is NOT:
+# entries you create there, and source files placed there later, stay tracked.
+.agents/skills/moai*
+#
+# The published /moai command skills (committed template-managed content,
+# not deploy-time build products) share this root under moai-<command>
+# names. The publisher's collision guard keeps those names disjoint from
+# the canonical mirror names above, so each published entry is re-included
+# explicitly; a new command must extend this list alongside its source.
+!.agents/skills/moai-clean/
+!.agents/skills/moai-codemaps/
+!.agents/skills/moai-e2e/
+!.agents/skills/moai-feedback/
+!.agents/skills/moai-fix/
+!.agents/skills/moai-gate/
+!.agents/skills/moai-goal/
+!.agents/skills/moai-gtd/
+!.agents/skills/moai-harness/
+!.agents/skills/moai-loop/
+!.agents/skills/moai-mx/
+!.agents/skills/moai-plan/
+!.agents/skills/moai-project/
+!.agents/skills/moai-review/
+!.agents/skills/moai-run/
+!.agents/skills/moai-sync/
+!.agents/skills/moai-todo/
 
 # ===========================================
 # Local-Only Files (never sync via git pull)
@@ -208,11 +243,40 @@ secret-*.*
 .moai/cache/
 
 # ===========================================
-# Plan Audit Reports (local artifacts)
-# Plan-audit verdict reports are local artifacts; only .gitkeep is tracked.
+# Runtime Logs (per-machine, never tracked)
+# The root-anchored `logs/*` rule above cannot reach this directory — a pattern
+# with a mid-slash is relative to the .gitignore's own directory, so it matches
+# `<root>/logs/` only. `*.log` covers the log files but not the ledgers written
+# beside them (*.jsonl and friends), so the directory needs its own rule.
+# Only the .gitkeep scaffold is tracked.
 # ===========================================
+.moai/logs/*
+!.moai/logs/.gitkeep
+
+# ===========================================
+# Reports (local artifacts)
+# Everything under .moai/reports/ — plan-audit verdicts, per-card evidence
+# directories, generated analyses — is a local artifact produced by a run on
+# this machine, not source. Only the plan-audit/ scaffold is tracked, so the
+# directory ships with the project while its contents stay local.
+#
+# Rule order is load-bearing: `.moai/reports/*` excludes the plan-audit
+# DIRECTORY, and git cannot re-include a file whose parent directory is
+# excluded — so the directory must be re-included before the rule that narrows
+# what inside it is ignored.
+# ===========================================
+.moai/reports/*
+!.moai/reports/plan-audit/
 .moai/reports/plan-audit/*.md
 !.moai/reports/plan-audit/.gitkeep
+
+# ===========================================
+# Architecture Report (regenerating derived artifact)
+# `moai graph report` rewrites this file on every run — it is the latest view
+# of the edge layers, never an analysis to keep. Rebuild it with
+# `moai graph report` instead of tracking it.
+# ===========================================
+.moai/reports/graph-report.md
 
 # ===========================================
 # Evolution Telemetry (local-only usage data)
@@ -220,6 +284,43 @@ secret-*.*
 # ===========================================
 .moai/evolution/telemetry/*.jsonl
 !.moai/evolution/telemetry/.gitkeep
+
+# Hook duration metrics (local-only). No .gitkeep and no directory scaffold:
+# creating the directory is what opts a machine in to hook recording, so
+# shipping one would flip that opt-in to opt-out for every deployed project.
+.moai/observability/*.jsonl
+
+# ===========================================
+# Harness State + Learning History (per-machine, never tracked)
+# The usage log and the lessons inbox are unbounded per-machine runtime
+# state; the monthly learning-history archives are append-only retention
+# output whose authoritative copies live where they were produced. The
+# corrupt-file rule reaches any depth under .moai/ so a damaged archive
+# never re-enters an index.
+# ===========================================
+.moai/harness/usage-log.jsonl
+.moai/lessons-inbox.jsonl
+.moai/**/*.corrupt*
+.moai/harness/learning-history/archive/*.jsonl.gz
+
+# Harness runtime data (rewritten by live session hooks; a tracked copy keeps
+# the checkout permanently dirty). Mirrors the repository root .gitignore.
+.moai/harness/observations.yaml
+.moai/harness/usage-log.jsonl.prune-state
+.moai/harness/usage-log.jsonl.prune-heal
+.moai/harness/learning-history/
+
+# ===========================================
+# Generated Code-Graph Layer (rebuilt on demand, never committed)
+# `moai graph build` writes edges.jsonl + edges.meta.json here. edges.jsonl is
+# a machine-generated index that runs to six figures of lines on a mid-sized
+# repository, so a single `git add -A` turns it into an unreviewable diff.
+# Rebuild it with `moai graph build` instead of tracking it.
+#
+# Deliberately NOT a blanket `.moai/project/` rule: product.md, structure.md,
+# tech.md, and the codemaps/ set under the same parent ARE meant to be tracked.
+# ===========================================
+.moai/project/graph/
 
 # ===========================================
 # Node.js (for docs/Nextra)
@@ -243,5 +344,92 @@ dist-ssr/
 .vercel/
 .netlify/
 .firebase/
+
+# User Custom Patterns (preserved by moai update)
+!src/**/*-backup/
+
 # 팀 콘솔(SPEC-CONSOLE-001) 로컬 개발 데이터 — 직원 email·내부 주소가 들어가므로 커밋 금지
 data/db/console-*.json
+
+# moai:managed:begin id=moai-local
+.moai/receipts/
+.moai/*
+.moai/local/
+!.moai/project.yaml
+!.moai/moai-cli.json
+!.moai/moai.json
+!.moai/manifests/
+.moai/manifests/*
+!.moai/manifests/*.json
+!.moai/workflows/
+.moai/workflows/*
+!.moai/workflows/*/
+!.moai/config/
+!.moai/decisions/
+.moai/decisions/*
+!.moai/decisions/*.jsonl
+!.moai/docs/
+!.moai/specs/
+!.moai/tools/
+!.moai/evals/
+!.moai/decisions/adr-template.md
+!.moai/decisions/lsp-client-choice.md
+!.moai/workflows/README.md
+!.moai/workflows/clean.md
+!.moai/workflows/codemaps.md
+!.moai/workflows/design.md
+!.moai/workflows/e2e.md
+!.moai/workflows/factory.md
+!.moai/workflows/feedback.md
+!.moai/workflows/fix.md
+!.moai/workflows/gate.md
+!.moai/workflows/goal.md
+!.moai/workflows/gtd.md
+!.moai/workflows/harness-build-entry.md
+!.moai/workflows/harness-builder.md
+!.moai/workflows/harness.md
+!.moai/workflows/loop.md
+!.moai/workflows/moai.md
+!.moai/workflows/mx.md
+!.moai/workflows/plan.md
+!.moai/workflows/project.md
+!.moai/workflows/review.md
+!.moai/workflows/run.md
+!.moai/workflows/sync.md
+.moai/**/credentials.yaml
+.moai/**/credentials.json
+.moai/**/*.credentials
+.moai/**/.env
+.moai/**/.env.*
+.moai/**/.git-credentials
+.moai/**/.netrc
+.moai/**/_netrc
+.moai/**/.pgpass
+.moai/**/pgpass.conf
+.moai/**/.pypirc
+.moai/**/.credentials.json
+.moai/**/credentials.tfrc.json
+.moai/**/application_default_credentials.json
+.moai/**/credentials.toml
+.moai/**/.vault-token
+.moai/**/.mylogin.cnf
+.moai/**/master.key
+.moai/**/keystore.properties
+.moai/**/id_rsa
+.moai/**/id_dsa
+.moai/**/id_ecdsa
+.moai/**/id_ecdsa_sk
+.moai/**/id_ed25519
+.moai/**/id_ed25519_sk
+.moai/**/id_mldsa44_ed25519
+.moai/**/*.ppk
+.moai/**/*.tfstate
+.moai/**/*.tfstate.*
+.moai/**/.dev.vars
+.moai/**/.dev.vars.*
+.moai/**/.aws/credentials
+.moai/**/.cargo/credentials
+.moai/**/.gem/credentials
+.moai/**/.streamlit/secrets.toml
+.moai.rust-*/
+# moai:managed:end id=moai-local

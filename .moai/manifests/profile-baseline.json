@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "profile_digest": "sha256:74723aadac4888712161b0879a0b46d89e66d456223dbc60c7b4a2c3894a9062",
+  "profile": {
+    "schema_version": 2,
+    "project_id": "xjhp2hdm2edz6kfeyfksb2pdwu",
+    "purpose": "HOLD",
+    "tools": [
+      "typescript",
+      "javascript",
+      "node",
+      "npm"
+    ],
+    "development_methods": [
+      "TDD"
+    ],
+    "hosts": [
+      "claude"
+    ],
+    "decisions": [
+      {
+        "id": "purpose",
+        "topic": "purpose",
+        "value": "HOLD",
+        "source": "default",
+        "scope": "project"
+      },
+      {
+        "id": "run_check",
+        "topic": "run_check",
+        "value": "none",
+        "source": "default",
+        "scope": "project"
+      },
+      {
+        "id": "protected",
+        "topic": "protected",
+        "value": "secret and key files are never changed or committed",
+        "source": "default",
+        "scope": "project"
+      },
+      {
+        "id": "review_blocks",
+        "topic": "review_blocks",
+        "value": "a secret in code or logs; a change without a test; a change outside the task's scope",
+        "source": "default",
+        "scope": "project"
+      },
+      {
+        "id": "autonomy",
+        "topic": "autonomy",
+        "value": "reads, tests and edits inside the task's scope run without asking; anything hard to undo, or touches money, secrets or deletion, is asked first",
+        "source": "default",
+        "scope": "project"
+      },
+      {
+        "id": "done",
+        "topic": "done",
+        "value": "the project's own tests pass",
+        "source": "default",
+        "scope": "project"
+      }
+    ],
+    "language": {
+      "commit_messages": "en",
+      "documents": "ko",
+      "instruction_files": "ko",
+      "user_chat": "ko"
+    },
+    "detected": {
+      "project_kind": "existing",
+      "manifests": [
+        "data/zoel-life-source/package.json",
+        "data/zoel-life-source/tsconfig.json",
+        "package.json",
+        "public/tinymce/composer.json",
+        "public/tinymce/package.json",
+        "tsconfig.json"
+      ],
+      "languages": [
+        "javascript",
+        "php",
+        "python",
+        "typescript"
+      ],
+      "lsp": [
+        "intelephense",
+        "pyright",
+        "typescript-language-server"
+      ],
+      "mcp_servers": [
+        "context7"
+      ],
+      "databases": [
+        "postgres"
+      ],
+      "web_frontend": true
+    }
+  }
+}
