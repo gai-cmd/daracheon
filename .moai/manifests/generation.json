@@ -20,9 +20,14 @@
       "baseline_sha256": "sha256:50dfc3b443dd2f9637c2f93ff1c3efa2ae90783f4e7d08d19211c950b40a25ee"
     },
     {
+      "path": "CLAUDE.md",
+      "section_id": "moai-workflow",
+      "baseline_sha256": "sha256:6efa0b3a853b67df90657208abedb1a19056adabd4e799451a6c5e0359fc8691"
+    },
+    {
       "path": ".gitignore",
       "section_id": "moai-local",
-      "baseline_sha256": "sha256:1926077e001713b5d343905d62a53d78bbc2c0b1755685be3fde0b186b35daa2",
+      "baseline_sha256": "sha256:861746f9343ba8625fd8a11430b287d2fcdc61f87bf53af3c29f8b2a4e6ad930",
       "kind": "agents:ignore-state"
     }
   ],
