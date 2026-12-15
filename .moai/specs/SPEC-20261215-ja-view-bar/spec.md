@@ -128,3 +128,17 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 (Recommended)",
 - Q5: SPEC 초안 1판(approval_digest sha256:a9b5534380db0d6a8c356101f20c64bf1840d89799457780d03d75faa35b61cd)을 승인하고 구현을 시작할까? → A: 승인하고 구현 시작
 - Q6: 대상 범위를 넓힐까? → A: 일본어 전 페이지 전부 반영
 - Q7: SPEC 2판(approval_digest sha256:5c9a5dffd24b3a8383c2f216d17ba420578be74f0223e92374d985ffcb26d1d9)을 승인할까? → A: 승인하고 구현
+
+## Result
+
+- 구현 리비전: `b971c851` (코드), SPEC 정리 `3f9bbfc9`. 기준 `fdefd8c0`(origin/main).
+- 대상: REQ-1의 모든 화면에 `ViewBar` 연결. 홈 제품 이름 칩 줄, 토픽 허브의 `JaTopicLinks` 칩 줄과 본문 속 `s.links`는 목록 블록이 아닌 칩·문장 링크라 넣지 않았다.
+- 검증(이번 실행, 이 워크트리):
+  - `npm run typecheck` → exit 0.
+  - `vitest run` ja-view-bar, ja-view-bar-surfaces, ja-page-metrics, ga4-page-metrics, ja-sitemap → 5 files, 28 tests passed.
+  - `moai trailer-check fdefd8c0..HEAD` → failing 0.
+  - consistency `check.py` → 위반 0건.
+  - 미리보기 배포 `daracheon-tryn-peb9gcelv` (GA4 실데이터): `/ja` 22, `/ja/products` 10, `/ja/blog` 24, `/ja/agarwood-oil` 20, `/ja/about-agarwood` 14, 상품 상세 6, 블로그 상세 30개의 `data-view-bar`. 로그 `[ga4] ja page metrics fetched` 1회(AC-8, AC-9). 수치는 대부분 0~1(일본어판 2026-12-14 공개 직후).
+  - GA4 실패 시 대체 동작(REQ-6): 인증 오류(`invalid_grant`) 상태의 미리보기에서 200 응답, 바 0개 확인.
+- 운영 메모: Vercel `GA4_IMPERSONATE_SUBJECT` 삭제, `GA4_SERVICE_ACCOUNT_EMAIL`·`GA4_PRIVATE_KEY` 교체(사용자, 2026-12-15). 운영은 다음 배포부터 새 값을 쓴다.
+- Gaps: ESLint 미실행(워크트리가 `.claude/` 아래라 전 파일 무시됨, CI에서 실행). 실데이터 화면 스크린샷 없음(미리보기 배포 보호, HTML로 대체). `/ja/about-agarwood`가 정적이면 `unstable_cache` 때문에 1시간 ISR로 바뀔 수 있음(빌드로 미확인).
