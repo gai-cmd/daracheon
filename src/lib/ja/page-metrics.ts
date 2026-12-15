@@ -1,0 +1,115 @@
+import { unstable_cache } from 'next/cache';
+import { fetchJaPageMetrics, getGa4Config, type Ga4JaPageMetricsReport, type Ga4PathValue } from '@/lib/ga4';
+
+/**
+ * 일본어판 목록 카드의 조회수·AI 유입 지표 (SPEC-20261215-ja-view-bar).
+ * GA4 Data API 를 unstable_cache 로 1시간 묶고, 실패는 캐시하지 않으며 5분 동안 다시 부르지 않는다.
+ */
+
+/**
+ * GA4 sessionSource 에 PARTIAL_REGEXP(대소문자 무시)로 거는 AI 서비스 출처 정규식(RE2).
+ * @cc:later AI 서비스가 늘거나 출처 표기가 바뀌면 이 목록을 손본다.
+ */
+export const AI_SOURCE_PATTERN =
+  'chatgpt|chat\\.openai\\.com|perplexity|gemini\\.google|bard\\.google|claude\\.ai|copilot\\.microsoft|deepseek|grok|meta\\.ai|mistral';
+
+/** 일본어판 공개일 — 누적 기간의 시작. */
+export const JA_METRICS_SINCE = '2026-12-14';
+
+const CACHE_KEY = ['ga4', 'ja-page-metrics', 'v1'];
+const CACHE_TAG = 'ga4:ja-page-metrics';
+const CACHE_REVALIDATE_S = 3600;
+const FETCH_TIMEOUT_MS = 3000;
+const FAILURE_COOLDOWN_MS = 5 * 60 * 1000;
+
+export interface JaPageMetric {
+  pv30: number;
+  ai30: number;
+  pvAll: number;
+  aiAll: number;
+}
+
+export type JaPageMetrics = Record<string, JaPageMetric>;
+
+/** 쿼리·해시 제거, 안전한 decodeURIComponent, 끝 슬래시 제거. GA4 경로와 카드 href 양쪽에 쓴다. */
+export function normalizeGaPath(raw: string): string {
+  let p = raw.split('#')[0].split('?')[0];
+  try {
+    p = decodeURIComponent(p);
+  } catch {
+    // 잘못된 인코딩은 원문 그대로 둔다.
+  }
+  while (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  return p;
+}
+
+/** GA4 보고서를 정규화된 경로별 지표로 합산한다. */
+export function toMetricMap(report: Ga4JaPageMetricsReport): JaPageMetrics {
+  const out: JaPageMetrics = {};
+  const add = (rows: Ga4PathValue[], field: keyof JaPageMetric) => {
+    for (const { path, value } of rows) {
+      const key = normalizeGaPath(path);
+      const m = (out[key] ??= { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 });
+      m[field] += value;
+    }
+  };
+  add(report.pageViews.last30, 'pv30');
+  add(report.aiSessions.last30, 'ai30');
+  add(report.pageViews.sinceLaunch, 'pvAll');
+  add(report.aiSessions.sinceLaunch, 'aiAll');
+  return out;
+}
+
+/** 최댓값 대비 선형 비율(0–1). 최댓값이 0 이하면 모두 0. */
+export function toRatios(values: Record<string, number>): Record<string, number> {
+  const max = Math.max(0, ...Object.values(values));
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(values)) out[k] = max > 0 ? Math.max(0, v) / max : 0;
+  return out;
+}
+
+/** keys(화면에 보이는 목록)만 골라 그 안의 최댓값 기준으로 비율을 다시 계산한다. 없는 키는 0. */
+export function rescale(values: Record<string, number>, keys: readonly string[]): Record<string, number> {
+  const subset: Record<string, number> = {};
+  for (const k of keys) subset[k] = values[k] ?? 0;
+  return toRatios(subset);
+}
+
+let failedAt: number | null = null;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`GA4 timeout after ${ms}ms`)), ms);
+  });
+  return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function loadUncached(): Promise<JaPageMetrics> {
+  // 실패·타임아웃은 throw 해서 unstable_cache 가 저장하지 않게 한다 (db.ts blobReadRaw 와 같은 방식).
+  const report = await withTimeout(
+    fetchJaPageMetrics({ prefix: '/ja/', since: JA_METRICS_SINCE, aiSourcePattern: AI_SOURCE_PATTERN }),
+    FETCH_TIMEOUT_MS,
+  );
+  console.info('[ga4] ja page metrics fetched');
+  return toMetricMap(report);
+}
+
+/** 경로별 지표. GA4 미설정·실패·타임아웃·쿨다운 중이면 null (throw 하지 않음). */
+export async function getJaPageMetrics(): Promise<JaPageMetrics | null> {
+  if (!getGa4Config().ready) return null;
+  if (failedAt !== null && Date.now() - failedAt < FAILURE_COOLDOWN_MS) return null;
+  try {
+    const cached = unstable_cache(loadUncached, CACHE_KEY, {
+      revalidate: CACHE_REVALIDATE_S,
+      tags: [CACHE_TAG],
+    });
+    const metrics = await cached();
+    failedAt = null;
+    return metrics;
+  } catch (err) {
+    failedAt = Date.now();
+    console.warn('[ga4] ja page metrics unavailable:', err instanceof Error ? err.message : err);
+    return null;
+  }
+}

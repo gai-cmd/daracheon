@@ -100,10 +100,22 @@ interface DateRange {
   endDate: string;
 }
 
+type StringMatchType = 'EXACT' | 'BEGINS_WITH' | 'ENDS_WITH' | 'CONTAINS' | 'FULL_REGEXP' | 'PARTIAL_REGEXP';
+
+type FilterExpression =
+  | {
+      filter: {
+        fieldName: string;
+        stringFilter: { matchType: StringMatchType; value: string; caseSensitive?: boolean };
+      };
+    }
+  | { andGroup: { expressions: FilterExpression[] } };
+
 interface RunReportRequest {
   dimensions?: { name: string }[];
   metrics: { name: string }[];
   dateRanges: DateRange[];
+  dimensionFilter?: FilterExpression;
   orderBys?: Array<{ metric?: { metricName: string }; desc?: boolean }>;
   limit?: number;
 }
@@ -257,4 +269,84 @@ export async function fetchDailyReport(): Promise<Ga4DailyReport> {
     })),
     dateLabel: yesterday,
   };
+}
+
+/* ───────── 일본어판 경로별 지표 (조회수·AI 유입) ───────── */
+
+export interface Ga4PathValue {
+  path: string;
+  value: number;
+}
+
+/** 두 기간(최근 30일, since 이후 누적)의 경로별 값. */
+export interface Ga4RangedPathValues {
+  last30: Ga4PathValue[];
+  sinceLaunch: Ga4PathValue[];
+}
+
+export interface Ga4JaPageMetricsReport {
+  pageViews: Ga4RangedPathValues;
+  aiSessions: Ga4RangedPathValues;
+}
+
+/**
+ * prefix 아래 경로별 screenPageViews(pagePath)와 AI 출처 세션(landingPage)을
+ * 최근 30일·since 이후 누적 두 기간으로 가져온다. runReport 두 번을 병렬로 부른다.
+ */
+export async function fetchJaPageMetrics(opts: {
+  prefix: string;
+  since: string;
+  aiSourcePattern: string;
+}): Promise<Ga4JaPageMetricsReport> {
+  // dateRanges 가 2개면 GA4 는 행마다 dateRange 차원(date_range_0, date_range_1)을 끝에 붙인다.
+  const dateRanges: DateRange[] = [
+    { startDate: '30daysAgo', endDate: 'yesterday' },
+    { startDate: opts.since, endDate: 'yesterday' },
+  ];
+  const beginsWith = (fieldName: string): FilterExpression => ({
+    filter: { fieldName, stringFilter: { matchType: 'BEGINS_WITH', value: opts.prefix } },
+  });
+
+  const [pvRes, aiRes] = await Promise.all([
+    runReport({
+      dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'screenPageViews' }],
+      dateRanges,
+      dimensionFilter: beginsWith('pagePath'),
+      limit: 1000,
+    }),
+    runReport({
+      dimensions: [{ name: 'landingPage' }],
+      metrics: [{ name: 'sessions' }],
+      dateRanges,
+      dimensionFilter: {
+        andGroup: {
+          expressions: [
+            beginsWith('landingPage'),
+            {
+              filter: {
+                fieldName: 'sessionSource',
+                stringFilter: { matchType: 'PARTIAL_REGEXP', value: opts.aiSourcePattern, caseSensitive: false },
+              },
+            },
+          ],
+        },
+      },
+      limit: 1000,
+    }),
+  ]);
+
+  return { pageViews: splitByDateRange(pvRes.rows), aiSessions: splitByDateRange(aiRes.rows) };
+}
+
+function splitByDateRange(rows?: ReportRow[]): Ga4RangedPathValues {
+  const out: Ga4RangedPathValues = { last30: [], sinceLaunch: [] };
+  for (const r of rows ?? []) {
+    const dims = r.dimensionValues ?? [];
+    const range = dims[dims.length - 1]?.value;
+    const target = range === 'date_range_0' ? out.last30 : range === 'date_range_1' ? out.sinceLaunch : null;
+    if (!target) continue;
+    target.push({ path: dims[0]?.value ?? '', value: Number(r.metricValues?.[0]?.value ?? 0) || 0 });
+  }
+  return out;
 }
