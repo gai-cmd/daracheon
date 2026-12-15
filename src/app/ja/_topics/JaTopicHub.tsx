@@ -10,7 +10,10 @@ import type { FurtherReadingPost } from '@/lib/blog/further-reading';
 import { buildCitations, doiUrl } from '@/lib/blog/references';
 import type { BlogReference } from '@/content/blog-references';
 import { jaHref } from '@/lib/ja/href';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 import { imageObjectJa } from '@/app/ja/blog/_lib/blog-ja';
+import ViewBar, { type ViewBarProps } from '../_components/ViewBar';
+import { viewBarsByKey } from '../_components/view-metrics';
 
 /**
  * src/components/seo/TopicHub(+FaqSection·TopicLinks·FurtherReading)의 일본어판.
@@ -63,7 +66,13 @@ function JaTopicLinks({ title, links }: { title: string; links: TopicHubContent[
   );
 }
 
-function JaFurtherReading({ posts }: { posts: FurtherReadingPost[] }) {
+function JaFurtherReading({
+  posts,
+  viewBars,
+}: {
+  posts: FurtherReadingPost[];
+  viewBars?: Record<string, ViewBarProps>;
+}) {
   if (posts.length === 0) return null;
   return (
     <section className={story.chapter} aria-labelledby="further-reading-title">
@@ -76,6 +85,7 @@ function JaFurtherReading({ posts }: { posts: FurtherReadingPost[] }) {
             <li key={p.slug}>
               <Link href={`/ja/blog/${p.slug}`} className={styles.relatedCard}>
                 <span className={styles.relatedLabel}>{p.title}</span>
+                {viewBars?.[p.slug] && <ViewBar {...viewBars[p.slug]} />}
               </Link>
             </li>
           ))}
@@ -90,7 +100,7 @@ function jaAuthors(authors: string): string {
   return authors.replace(/\s외$/, ' ほか');
 }
 
-export default function JaTopicHub({
+export default async function JaTopicHub({
   content,
   products,
   furtherReading = [],
@@ -103,6 +113,16 @@ export default function JaTopicHub({
 }) {
   const url = `${SITE_URL}/ja${content.path}`;
   const showProducts = Boolean(content.productsTitle);
+
+  // 허브 5곳이 공유하는 조회수 바 — 페이지 렌더마다 지표를 한 번 읽고, 비율은 블록(제품·関連記事)별로 계산한다.
+  const pageMetrics = await getJaPageMetrics();
+  const productBars = showProducts
+    ? viewBarsByKey(products.map((p) => [p.slug, jaHref(`/products/${p.slug}`)] as const), pageMetrics)
+    : undefined;
+  const readingBars = viewBarsByKey(
+    furtherReading.map((p) => [p.slug, `/ja/blog/${p.slug}`] as const),
+    pageMetrics,
+  );
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -348,6 +368,11 @@ export default function JaTopicHub({
                         <Image src={p.image} alt={`${p.name} — 大羅天「眞」沈香`} fill sizes="(max-width: 640px) 50vw, 260px" style={{ objectFit: 'cover' }} />
                       )}
                     </span>
+                    {productBars?.[p.slug] && (
+                      <div style={{ padding: '0 16px' }}>
+                        <ViewBar {...productBars[p.slug]} />
+                      </div>
+                    )}
                     {p.category && <span className={styles.productCat}>{p.category}</span>}
                     <h3 className={styles.productName}>{p.name}</h3>
                     {p.shortDescription && <p className={styles.productDesc}>{p.shortDescription}</p>}
@@ -389,7 +414,7 @@ export default function JaTopicHub({
       )}
 
       <JaTopicLinks title="あわせて読みたい沈香のお話" links={content.related} />
-      <JaFurtherReading posts={furtherReading} />
+      <JaFurtherReading posts={furtherReading} viewBars={readingBars} />
     </>
   );
 }

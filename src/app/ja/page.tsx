@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { readSingleSafe } from '@/lib/db';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 import { isOwnAsset, parseEmphasis, safeHref } from '@/lib/home-main';
 import { collectOfficialVideos } from '@/lib/home-videos';
 import { withJaVideoTitles } from '@/lib/ja/video-titles';
@@ -27,6 +28,8 @@ import {
   LatestVideo,
   NewsFeed,
 } from './_home/BentoClientJa';
+import ViewBar from './_components/ViewBar';
+import { metricsByKey, viewBarsByKey } from './_components/view-metrics';
 import styles from '@/app/page.module.css';
 
 /**
@@ -213,13 +216,14 @@ function Go() {
 }
 
 export default async function JaHomePage() {
-  const [pagesData, productsRaw, posts, announcement, ytStore] = await Promise.all([
+  const [pagesData, productsRaw, posts, announcement, ytStore, pageMetrics] = await Promise.all([
     readJaSingle<{ aboutAgarwood?: { mediaTab?: MediaTabData }; homeMain?: unknown }>('pages'),
     readJaList<ProductLite>('products'),
     // 블로그 최신 발행글 5개 — '新着情報' 통합 칸용.
     readLatestJaPosts(5),
     readJaSingle<Partial<Announcement>>('announcement'),
     readSingleSafe<YoutubeStore>(YOUTUBE_STORE),
+    getJaPageMetrics(),
   ]);
 
   // 어드민 '메인 페이지'에서 저장한 문구·링크·미디어. 저장 전이면 전부 기본값.
@@ -245,6 +249,11 @@ export default async function JaHomePage() {
 
   // 어드민 제품 목록 순서를 그대로 따른다 — 앞의 5개가 대표 제품.
   const products = productsRaw.filter((p) => p.published !== false && isOwnAsset(p.image)).slice(0, 5);
+  // 대표 제품 타일의 조회수 바 — 비율은 이 5개 안의 최대 30일 조회수 기준 (GA4 없으면 undefined).
+  const productBars = viewBarsByKey(
+    products.map((p) => [p.slug, jaHref(`/products/${p.slug}`)] as const),
+    pageMetrics,
+  );
   // 대표 제품 타일은 5개만 흐르므로, 공개 제품 전체를 이름 링크로 한 줄 더 둔다(어드민 순서 그대로).
   const allProductLinks = productNameLinks(productsRaw).map((l) => ({ ...l, href: jaHref(l.href) }));
   // 기사 링크는 공지와 같은 검사(사이트 내부 경로·http(s))를 통과한 것만 싣는다.
@@ -306,6 +315,11 @@ export default async function JaHomePage() {
       };
     }),
   ];
+  // 소식 피드의 블로그 글 지표(slug 별 원시값). 비율은 NewsFeed 가 지금 보이는 글들 기준으로 계산한다.
+  const feedMetrics = metricsByKey(
+    posts.map((p) => [p.slug, jaHref(`/blog/${p.slug}`)] as const),
+    pageMetrics,
+  );
   const ig = snsKo.instagram;
 
   return (
@@ -373,6 +387,7 @@ export default async function JaHomePage() {
             <div className={`${styles.tile} ${styles.tFeed}`} data-tile="" data-reveal="">
               <NewsFeed
                 items={feedItems}
+                viewMetrics={feedMetrics}
                 head={
                   <span>
                     <span className={styles.cardTitle}>ブログ・YouTube</span>
@@ -430,6 +445,7 @@ export default async function JaHomePage() {
                               style={{ objectFit: 'cover' }}
                             />
                           </span>
+                          {productBars?.[p.slug] && <ViewBar {...productBars[p.slug]} />}
                           {p.category && <span className={styles.cardSub}>{jaCategoryLabel(p.category)}</span>}
                           <span className={styles.prodName}>{p.name}</span>
                         </Link>

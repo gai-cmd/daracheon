@@ -13,6 +13,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { pickFeed, type FeedFilter, type FeedItem } from '@/lib/home-feed';
 import { jaHref } from '@/lib/ja/href';
+// 타입만 가져온다 — page-metrics 는 서버 전용(next/cache·crypto)이라 값 import 를 하면 클라이언트 번들로 끌려온다.
+import type { JaPageMetric } from '@/lib/ja/page-metrics';
+import ViewBar from '../_components/ViewBar';
 import styles from '@/app/page.module.css';
 
 /**
@@ -306,12 +309,28 @@ const FEED_TABS: { key: FeedFilter; label: string }[] = [
  * 블로그 글과 유튜브 영상을 한 칸에 최신순으로 섞어 보여 준다.
  * '전체'는 영상이 몰려도 블로그가 최소 2개 남는다(pickFeed). 영상 카드는 공용 유튜브 모달로 연다.
  */
-export function NewsFeed({ items, limit = 5, head }: { items: FeedItem[]; limit?: number; head?: ReactNode }) {
+export function NewsFeed({
+  items,
+  limit = 5,
+  head,
+  viewMetrics,
+}: {
+  items: FeedItem[];
+  limit?: number;
+  head?: ReactNode;
+  /** 블로그 글 slug(FeedItem.key) 별 조회수 지표. 없으면 바를 그리지 않는다. */
+  viewMetrics?: Record<string, JaPageMetric>;
+}) {
   const { open } = useContext(VideoContext);
   const [filter, setFilter] = useState<FeedFilter>('all');
   const shown = pickFeed(items, filter, limit);
+  // 바 길이: 지금 보이는 블로그 글들 안의 최대 30일 조회수 대비 비율 (page-metrics 의 toRatios 와 같은 계산).
+  const maxPv30 = viewMetrics
+    ? Math.max(0, ...shown.filter((it) => it.kind === 'blog').map((it) => viewMetrics[it.key]?.pv30 ?? 0))
+    : 0;
 
   const card = (it: FeedItem) => {
+    const vm = it.kind === 'blog' ? viewMetrics?.[it.key] : undefined;
     const body = (
       <>
         <span className={styles.feedThumb}>
@@ -327,6 +346,7 @@ export function NewsFeed({ items, limit = 5, head }: { items: FeedItem[]; limit?
             </span>
           )}
         </span>
+        {vm && <ViewBar ratio={maxPv30 > 0 ? Math.max(0, vm.pv30) / maxPv30 : 0} {...vm} />}
         <span className={styles.feedTitle}>{it.title}</span>
         <span className={styles.feedMeta}>
           {it.date}

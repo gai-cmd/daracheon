@@ -8,10 +8,12 @@ import { isStoredImageUrl } from '@/lib/blog/image-alt';
 import { pageDateModified } from '@/lib/seo/sitemap-pages';
 import { readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 import type { AboutAgarwoodData, SolutionCta } from '@/app/about-agarwood/page';
 import AboutAgarwoodClient from './AboutAgarwoodClient';
 import FurtherReading from './_components/FurtherReading';
 import { readJaFurtherReading } from './_components/further-reading';
+import { viewBarsByKey } from '../_components/view-metrics';
 
 // 일본어판 /ja/about-agarwood — 한국어 /about-agarwood 의 번역 사본.
 // 콘텐츠는 번역된 정적 스냅샷(src/content/ja/pages.json)에서 읽는다.
@@ -149,14 +151,25 @@ const FURTHER_READING_SLUGS = [
 const AUTHENTICITY_POST_SLUGS: readonly string[] = ['real-agarwood-3-criteria', 'how-to-avoid-fake-agarwood'];
 
 export default async function JaAboutAgarwoodPage() {
-  const [pagesData, furtherReading] = await Promise.all([
+  const [pagesData, furtherReading, pageMetrics] = await Promise.all([
     readJaSingle<{
       aboutAgarwood: AboutAgarwoodData;
       home?: { solutionCta?: SolutionCta };
       brandStory: unknown;
     }>('pages'),
     readJaFurtherReading(FURTHER_READING_SLUGS),
+    getJaPageMetrics(),
   ]);
+  // 조회수 바 — 비율은 목록 블록(구별법 글 링크·더 읽을거리)별로 계산한다. GA4 없으면 undefined.
+  const authenticityPosts = furtherReading.filter((p) => AUTHENTICITY_POST_SLUGS.includes(p.slug));
+  const authenticityBars = viewBarsByKey(
+    authenticityPosts.map((p) => [p.slug, jaHref(`/blog/${p.slug}`)] as const),
+    pageMetrics,
+  );
+  const readingBars = viewBarsByKey(
+    furtherReading.map((p) => [p.slug, jaHref(`/blog/${p.slug}`)] as const),
+    pageMetrics,
+  );
   const rawAbout: AboutAgarwoodData | null = pagesData?.aboutAgarwood ?? null;
   // Legacy fallback — solutionCta 가 home.solutionCta 에만 있던 데이터 호환 (한국어판과 동일).
   const legacyHomeSolutionCta = pagesData?.home?.solutionCta;
@@ -239,11 +252,12 @@ export default async function JaAboutAgarwoodPage() {
       <AboutAgarwoodClient
         data={data}
         definitionLead={ABOUT_FAQ[0].a}
-        authenticityPosts={furtherReading.filter((p) => AUTHENTICITY_POST_SLUGS.includes(p.slug))}
+        authenticityPosts={authenticityPosts}
+        authenticityViewBars={authenticityBars}
       />
       <FaqSection title="沈香についてよくあるご質問" entries={ABOUT_FAQ} />
       <TopicLinks title="沈香をもっと深く知る" links={TOPIC_LINKS} />
-      <FurtherReading posts={furtherReading} />
+      <FurtherReading posts={furtherReading} viewBars={readingBars} />
     </>
   );
 }

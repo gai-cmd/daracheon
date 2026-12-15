@@ -22,7 +22,9 @@ import {
 } from '@/lib/blog/post-seo';
 import { buildCitations, doiUrl, referencesForSlug } from '@/lib/blog/references';
 import styles from '@/app/blog/[slug]/BlogArticle.module.css';
-import BlogCard from '../_components/BlogCard';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
+import BlogCard, { blogCardMetrics } from '../_components/BlogCard';
+import ViewBar from '../../_components/ViewBar';
 import {
   formatJaDate,
   formatShortDate,
@@ -38,6 +40,9 @@ import {
 
 const SITE_URL = 'https://zoellife.com';
 const absUrl = (u: string) => (u.startsWith('/') ? `${SITE_URL}${u}` : u);
+
+// 사이드바 글 목록의 조회수 바는 항목 너비 전체를 쓴다. .postItem 의 아래 여백(11px)을 바가 이어받는다.
+const RAIL_BAR_STYLE = { margin: '-8px 2px 0', paddingBottom: 11 } as const;
 
 export const dynamic = 'force-dynamic';
 
@@ -112,10 +117,11 @@ export default async function JaBlogPostPage({
 }) {
   const { slug: rawSlug } = await params;
   const slug = decodeSlug(rawSlug);
-  const [post, posts, categories] = await Promise.all([
+  const [post, posts, categories, pageMetrics] = await Promise.all([
     getPublishedPost(slug),
     getPublishedList(),
     getCategories(),
+    getJaPageMetrics(),
   ]);
   if (!post) notFound();
 
@@ -158,6 +164,16 @@ export default async function JaBlogPostPage({
     currentIdx >= 0 && currentIdx < published.length - 1
       ? published[currentIdx + 1]
       : null;
+
+  // 조회수 바 — 비율은 목록 블록(이전·다음 글, 인기 글, 사이드 관련 글, 하단 관련 글)별로 계산한다.
+  // GA4 가 없으면 빈 Map 이라 바를 그리지 않는다.
+  const pnBars = blogCardMetrics(
+    [olderPost, newerPost].filter((p): p is NonNullable<typeof p> => p !== null),
+    pageMetrics,
+  );
+  const popularBars = blogCardMetrics(popular, pageMetrics);
+  const railBars = blogCardMetrics(relatedRail, pageMetrics);
+  const relatedBars = blogCardMetrics(related, pageMetrics);
 
   const CITATION_HOSTS = [
     'doi.org',
@@ -381,6 +397,11 @@ export default async function JaBlogPostPage({
                     <Link href={`/ja/blog/${olderPost.slug}`} className={styles.pnCard}>
                       <span className={styles.pnLabel}>← 前の記事</span>
                       <span className={styles.pnTitle}>{olderPost.title}</span>
+                      {pnBars.has(olderPost.slug) && (
+                        <div style={{ alignSelf: 'stretch' }}>
+                          <ViewBar {...pnBars.get(olderPost.slug)!} />
+                        </div>
+                      )}
                     </Link>
                   ) : (
                     <span className={styles.pnEmpty} />
@@ -392,6 +413,11 @@ export default async function JaBlogPostPage({
                     >
                       <span className={styles.pnLabel}>次の記事 →</span>
                       <span className={styles.pnTitle}>{newerPost.title}</span>
+                      {pnBars.has(newerPost.slug) && (
+                        <div style={{ alignSelf: 'stretch' }}>
+                          <ViewBar {...pnBars.get(newerPost.slug)!} />
+                        </div>
+                      )}
                     </Link>
                   ) : (
                     <span className={styles.pnEmpty} />
@@ -430,6 +456,11 @@ export default async function JaBlogPostPage({
                               </span>
                             </span>
                           </Link>
+                          {popularBars.has(p.slug) && (
+                            <div style={RAIL_BAR_STYLE}>
+                              <ViewBar {...popularBars.get(p.slug)!} />
+                            </div>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -463,6 +494,11 @@ export default async function JaBlogPostPage({
                               </span>
                             </span>
                           </Link>
+                          {railBars.has(p.slug) && (
+                            <div style={RAIL_BAR_STYLE}>
+                              <ViewBar {...railBars.get(p.slug)!} />
+                            </div>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -479,7 +515,12 @@ export default async function JaBlogPostPage({
               <h2 className={styles.relatedHeading}>関連記事</h2>
               <div className={styles.relatedGrid}>
                 {related.map((p) => (
-                  <BlogCard key={p.id} post={p} category={categoryMap.get(p.categoryId)} />
+                  <BlogCard
+                    key={p.id}
+                    post={p}
+                    category={categoryMap.get(p.categoryId)}
+                    metrics={relatedBars.get(p.slug)}
+                  />
                 ))}
               </div>
             </div>

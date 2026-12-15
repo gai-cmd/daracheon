@@ -26,7 +26,7 @@ interface BlogCardProps {
   // 카드는 본문을 쓰지 않는다 — 본문 없는 목록용 글도 받는다.
   post: BlogPostListItem;
   category?: BlogCategory;
-  // 목록 페이지만 넘긴다. 없으면 바를 그리지 않는다 (관련 글 레일 등).
+  // GA4 지표가 있을 때만 넘긴다 (blogCardMetrics). 없으면 바를 그리지 않는다.
   metrics?: ViewBarProps;
 }
 

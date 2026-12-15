@@ -10,6 +10,7 @@ import StickyTabBar from '@/components/layout/StickyTabBar';
 import { useHashTab, setTabHash } from '@/lib/use-hash-tab';
 import type { AboutAgarwoodData, OfficialSourcesSection, AuthenticityTab, MediaTabData, Paper, Scripture } from '@/app/about-agarwood/page';
 import { jaHref } from '@/lib/ja/href';
+import ViewBar, { type ViewBarProps } from '../_components/ViewBar';
 
 // 경전 탭 — 히어로 이미지 아래, 카드 그리드 위에 들어가는 도입 문단 기본값.
 // admin (scriptureIntro) 에서 덮어쓸 수 있고, 빈 줄(\n\n)로 문단 구분.
@@ -283,11 +284,13 @@ interface Props {
   definitionLead?: string;
   /** '진짜 침향 구별' 섹션 안에 보여 줄 구별법 블로그 글(발행 글만, 저장소 제목). */
   authenticityPosts?: { slug: string; title: string }[];
+  /** 구별법 글 slug 별 조회수 바(서버에서 계산). 없으면 바 없이 예전 그대로 그린다. */
+  authenticityViewBars?: Record<string, ViewBarProps>;
 }
 
 const TABS = ['沈香とは？', '本物の沈香の見分け方', '経典にみる沈香', '文献にみる沈香', '論文にみる沈香', 'メディアが伝えた沈香'] as const;
 
-export default function AboutAgarwoodClient({ data, definitionLead, authenticityPosts = [] }: Props) {
+export default function AboutAgarwoodClient({ data, definitionLead, authenticityPosts = [], authenticityViewBars }: Props) {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [hoveredDefinitionBox, setHoveredDefinitionBox] = useState<boolean>(false);
   const [paperSummaryOpen, setPaperSummaryOpen] = useState<Paper | null>(null);
@@ -925,7 +928,20 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                   </p>
                 </RevealOnScroll>
                 {/* 구별법을 자세히 다룬 블로그 글 — 섹션 안에서 바로 이어 읽도록. */}
-                {authenticityPosts.length > 0 && (
+                {/* 조회수 바가 있으면 <p> 안에 <div> 를 둘 수 없으므로 <div> 로 감싸고, 링크마다 바를 단다. */}
+                {authenticityPosts.length > 0 && authenticityViewBars && (
+                  <div className={topic.inlineLinks}>
+                    {authenticityPosts.map((p) => (
+                      <div key={p.slug}>
+                        <Link href={jaHref(`/blog/${p.slug}`)}>
+                          {p.title} <span aria-hidden="true">→</span>
+                        </Link>
+                        {authenticityViewBars[p.slug] && <ViewBar {...authenticityViewBars[p.slug]} />}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {authenticityPosts.length > 0 && !authenticityViewBars && (
                   <p className={topic.inlineLinks}>
                     {authenticityPosts.map((p) => (
                       <Link key={p.slug} href={jaHref(`/blog/${p.slug}`)}>

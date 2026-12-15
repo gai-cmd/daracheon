@@ -37,6 +37,9 @@ import {
   jaProductSeoTitle,
   jaSpecLabel,
 } from '../_lib/ja-commerce';
+import { getJaPageMetrics } from '@/lib/ja/page-metrics';
+import ViewBar from '../../_components/ViewBar';
+import { viewBarsByKey } from '../../_components/view-metrics';
 import styles from '@/app/products/[slug]/page.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -103,10 +106,11 @@ export default async function JaProductDetailPage(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const [products, guides, categories] = await Promise.all([
+  const [products, guides, categories, pageMetrics] = await Promise.all([
     readJaList<Product>('products'),
     readJaList<ProductGuide>('product-guides'),
     readJaList<{ id: string; label: string }>('productCategories'),
+    getJaPageMetrics(),
   ]);
   const product = products.find((p) => isSameProductSlug(p.slug, slug));
   if (!product) notFound();
@@ -120,6 +124,11 @@ export default async function JaProductDetailPage(
   }
 
   const related = pickRelatedProducts(products, product, 3);
+  // 관련 제품 카드의 조회수 바 — 비율은 이 카드들 안의 최대 30일 조회수 기준 (GA4 없으면 undefined).
+  const relatedBars = viewBarsByKey(
+    related.map((p) => [p.id, jaHref(`/products/${canonicalProductSlug(p.slug)}`)] as const),
+    pageMetrics,
+  );
   const specEntries = Object.entries(product.specs ?? {});
 
   const guide = guides.find((g) => isSameProductSlug(g.slug, product.slug));
@@ -376,6 +385,7 @@ export default async function JaProductDetailPage(
                       />
                     )}
                   </div>
+                  {relatedBars?.[p.id] && <ViewBar {...relatedBars[p.id]} />}
                   <div className={styles.relatedBody}>
                     <div className={styles.relatedCat}>{p.categoryEn || categories.find((c) => c.id === p.category)?.label}</div>
                     <div className={styles.relatedTitle}>{p.name}</div>
