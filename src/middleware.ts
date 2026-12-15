@@ -3,6 +3,7 @@ import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, renewSessionToken, verifySessi
 import { PARTNER_COOKIE, verifyPartnerToken } from '@/lib/partner-auth';
 import { isConsoleConfigured } from '@/lib/console/config';
 import { CONSOLE_SESSION_COOKIE, verifyConsoleSessionToken } from '@/lib/console/session';
+import { koGateTarget } from '@/lib/ko-gate';
 
 const PUBLIC_ADMIN_PATHS = new Set([
   '/admin/login',
@@ -198,7 +199,20 @@ button{width:100%;padding:11px;background:#4493f8;color:#fff;border:0;border-rad
   const isAdminPage = pathname.startsWith('/admin');
   const isAdminApi = pathname.startsWith('/api/admin');
 
-  if (!isAdminPage && !isAdminApi) return NextResponse.next();
+  if (!isAdminPage && !isAdminApi) {
+    // SPEC-20261215-ko-admin-gate: 한국어 페이지는 관리자 세션이 있을 때만 보인다.
+    // 세션이 없으면 같은 내용의 일본어 페이지(/ja)로 보낸다. 일본어판·API·QR 등은 koGateTarget 이 열어 둔다.
+    const koTarget = koGateTarget(pathname);
+    if (koTarget && (request.method === 'GET' || request.method === 'HEAD')) {
+      const koSession = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+      if (!koSession) {
+        const res = NextResponse.redirect(new URL(koTarget, request.url), 302);
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+    }
+    return NextResponse.next();
+  }
   if (isPublicAdminPath(pathname)) return NextResponse.next();
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
