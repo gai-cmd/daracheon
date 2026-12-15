@@ -57,7 +57,7 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 (Recommended)",
 - AC-7 (REQ-1, REQ-3, REQ-4, REQ-11): `ViewBar`를 30일 PV 5·최대 10·AI 2·누적 PV 8·누적 AI 3으로 렌더한 출력에 `data-view-bar`, `width:50%`, `#c9a84c`, `30日 5 PV · AI流入 2`, `title="累計 8 PV · AI流入 3（2026-12-14〜）"`가 있고 `var(--lx`가 없다. 지표 없이 렌더한 `BlogCard`에는 `data-view-bar`가 0회다. · verify: `npx vitest run src/lib/__tests__/ja-view-bar.test.ts`
 - AC-8 (REQ-5): 운영 형태 실측. `npm run build && npm run start` 뒤 `/ja/blog`·`/ja/products`를 20번씩 요청하면 서버 로그의 `[ga4] ja page metrics fetched`가 1줄이다(GA4가 실패하면 0줄 + `console.warn` 1줄이 REQ-6·7상 정상). · verify: `grep -c '\[ga4\] ja page metrics fetched' <서버 로그>`
 - AC-9 (REQ-1, REQ-3): GA4가 응답하는 환경에서 REQ-1의 모든 화면(`/ja`, `/ja/products`, `/ja/blog`, 카테고리 1곳, 토픽 허브 5곳, `/ja/about-agarwood`, 상품 상세 1곳, 블로그 상세 1곳) HTML에 `data-view-bar`가 1개 이상 있고, 실제 화면 스크린샷에서 다크 배경 위 바·숫자 줄이 읽힌다. · verify: `curl -s localhost:3000/ja/blog | grep -c data-view-bar`
-- AC-10 (REQ-12): 한국어 쪽 파일이 diff에 없고, 새 코드에 쿠키 읽기·`dynamic`/`revalidate` 변경이 없다. · verify: `git diff --name-only fdefd8c0 | grep -vE '^(\.moai/|src/(app/ja/|lib/ja/|lib/ga4\.ts|lib/__tests__/(ga4-page-metrics|ja-page-metrics|ja-view-bar)\.test\.ts))'`
+- AC-10 (REQ-12): 한국어 쪽 파일이 diff에 없고, 새 코드에 쿠키 읽기·`dynamic`/`revalidate` 변경이 없다. · verify: `git diff --name-only fdefd8c0 | grep -vE '^(\.moai/|src/(app/ja/|lib/ja/|lib/ga4\.ts|lib/__tests__/(ga4-page-metrics|ja-page-metrics|ja-view-bar(-surfaces)?)\.test\.ts))'`
 - AC-11 (REQ-1, REQ-12): 타입 검사와 관련 테스트가 통과한다. · verify: `npm run typecheck && npx vitest run src/lib/__tests__/ga4-page-metrics.test.ts src/lib/__tests__/ja-page-metrics.test.ts src/lib/__tests__/ja-view-bar.test.ts src/lib/__tests__/ja-sitemap.test.ts`
 
 ## Scope
