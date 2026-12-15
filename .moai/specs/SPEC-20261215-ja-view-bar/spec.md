@@ -1,14 +1,14 @@
 ---
 id: SPEC-20261215-ja-view-bar
-title: "일본어판 목록 썸네일 조회수·AI 유입 바 (1단계)"
+title: "일본어판 전 페이지 썸네일·링크 목록 조회수·AI 유입 바"
 status: approved
-revision: 1
+revision: 2
 created: 2026-12-15
 branch: spec/ja-admin-view-bar-20261215
-approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recommended)", digest: "sha256:a9b5534380db0d6a8c356101f20c64bf1840d89799457780d03d75faa35b61cd"}
+approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 (Recommended)", digest: "sha256:5c9a5dffd24b3a8383c2f216d17ba420578be74f0223e92374d985ffcb26d1d9"}
 ---
 
-# 일본어판 목록 썸네일 조회수·AI 유입 바 (1단계)
+# 일본어판 전 페이지 썸네일·링크 목록 조회수·AI 유입 바
 
 ## Intent
 
@@ -16,14 +16,15 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 
 ## Docs
 
-- 무엇이 바뀌나: `/ja/products`, `/ja/blog`, `/ja/blog/category/<id>`의 카드 썸네일 아래에 바와 숫자 줄이 생긴다. 예: `30日 1,234 PV · AI流入 12`. 마우스를 올리면 `累計 2,345 PV · AI流入 30（2026-12-14〜）`이 뜬다.
+- 무엇이 바뀌나: 사이트 안 상품·글로 이어지는 `/ja`의 모든 카드·링크 목록(홈, 상품·블로그 목록과 카테고리, 토픽 허브 5곳, `/ja/about-agarwood`, 상품 상세의 관련 상품, 블로그 상세의 이전·다음 글·사이드바 목록·관련 글) 아래에 바와 숫자 줄이 생긴다. 예: `30日 1,234 PV · AI流入 12`. 마우스를 올리면 `累計 2,345 PV · AI流入 30（2026-12-14〜）`이 뜬다.
 - 데이터 출처: GA4 속성(`GA4_PROPERTY_ID`)의 `screenPageViews`(경로별)와, AI 서비스(ChatGPT·Perplexity·Gemini·Claude·Copilot 등)를 출처로 한 세션(`sessions`, 방문 시작 페이지별). 최대 1시간 늦게 반영된다.
 - AI 유입의 뜻: AI 답변 속 링크를 눌러 들어온 방문이다. AI가 인용한 횟수가 아니고, 출처 정보를 지우는 앱(ChatGPT 모바일 앱 등)에서 온 방문은 빠진다.
 - GA4가 응답하지 않으면 바와 숫자 줄이 통째로 사라지고 페이지는 평소대로 나온다.
 
 ## Non-goals
 
-- `/ja` 홈, 토픽 허브(JaTopicHub), 블로그 상세의 관련 글 레일, `/ja/agarwood-benefits`. 이 화면들은 후속 SPEC에서 다룬다.
+- 사이트 안 상품·글로 이어지지 않는 목록(미디어·영상·쇼핑라이브·홈쇼핑·외부 링크). GA4 경로로 매칭할 대상이 없다.
+- 상세 페이지 자신의 조회수 표시(카드·링크 목록에만 붙인다).
 - 한국어 페이지·컴포넌트 전체.
 - AI 답변 속 실제 인용 횟수(Bing Webmaster Tools AI Performance 등). 무료 API가 확인되지 않아 제외한다.
 - 관리자 방문 제외, 기간 선택 UI, 그 밖의 지표.
@@ -32,8 +33,8 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 
 ## Requirements
 
-- REQ-1: Where `/ja/products`, `/ja/blog`, `/ja/blog/category/[id]` 목록 페이지에서, While GA4 데이터를 쓸 수 있는 동안, 페이지는 모든 방문자에게 각 카드 썸네일 바로 아래에 그 카드가 가리키는 페이지의 최근 30일 `screenPageViews`를 길이로 나타내는 3px 가로 바를 shall 표시한다.
-- REQ-2: 바 길이는 같은 화면 목록(상품은 현재 카테고리 탭·정렬로 걸러진 목록, 블로그는 현재 페이지의 글) 안 최대 30일 조회수 대비 선형 비율(0–100%)로 shall 계산하며, 최대값이 0이면 모든 바는 빈 트랙이다.
+- REQ-1: Where `/ja` 아래에서 `/ja/products/<slug>` 또는 `/ja/blog/<slug>`로 이어지는 카드·링크 목록(홈의 상품 타일과 새 소식 피드, `/ja/products`, `/ja/blog`, `/ja/blog/category/[id]`, 토픽 허브 5곳의 상품·관련 글 카드, `/ja/about-agarwood`의 글 링크와 더 읽을거리 카드, 상품 상세의 관련 상품 카드, 블로그 상세의 이전·다음 글 카드와 사이드바 글 목록과 관련 글 카드)에서, While GA4 데이터를 쓸 수 있는 동안, 페이지는 모든 방문자에게 각 카드 썸네일 바로 아래에 그 카드가 가리키는 페이지의 최근 30일 `screenPageViews`를 길이로 나타내는 3px 가로 바를 shall 표시한다.
+- REQ-2: 바 길이는 같은 화면 목록(상품 목록은 현재 카테고리 탭·정렬로 걸러진 목록, 그 밖에는 그 목록 블록에 보이는 항목) 안 최대 30일 조회수 대비 선형 비율(0–100%)로 shall 계산하며, 최대값이 0이면 모든 바는 빈 트랙이다.
 - REQ-3: 바 아래 숫자 줄은 30일 조회수와 30일 AI 유입 세션 수를 `30日 1,234 PV · AI流入 12` 형식으로 shall 항상 표시한다.
 - REQ-4: 바와 숫자 줄을 감싼 요소의 `title`은 일본어판 공개일(2026-12-14)부터 어제까지의 누적 조회수와 누적 AI 유입 세션 수를 `累計 2,345 PV · AI流入 30（2026-12-14〜）` 형식으로 shall 담는다.
 - REQ-5: When 목록 페이지가 렌더되며 지표를 필요로 할 때, 서버는 `unstable_cache`(키 `['ga4','ja-page-metrics','v1']`, `revalidate: 3600`, 태그 `ga4:ja-page-metrics`)를 거쳐 GA4를 조회하여 같은 TTL 창 안의 반복 렌더가 GA4 `runReport` 묶음을 한 번만 호출하게 shall 한다.
@@ -55,7 +56,7 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 - AC-6 (REQ-7): 실패 직후 4분 59초까지는 fetch 없이 `null`, 5분 뒤에는 다시 fetch한다. · verify: `npx vitest run src/lib/__tests__/ja-page-metrics.test.ts`
 - AC-7 (REQ-1, REQ-3, REQ-4, REQ-11): `ViewBar`를 30일 PV 5·최대 10·AI 2·누적 PV 8·누적 AI 3으로 렌더한 출력에 `data-view-bar`, `width:50%`, `#c9a84c`, `30日 5 PV · AI流入 2`, `title="累計 8 PV · AI流入 3（2026-12-14〜）"`가 있고 `var(--lx`가 없다. 지표 없이 렌더한 `BlogCard`에는 `data-view-bar`가 0회다. · verify: `npx vitest run src/lib/__tests__/ja-view-bar.test.ts`
 - AC-8 (REQ-5): 운영 형태 실측. `npm run build && npm run start` 뒤 `/ja/blog`·`/ja/products`를 20번씩 요청하면 서버 로그의 `[ga4] ja page metrics fetched`가 1줄이다(GA4가 실패하면 0줄 + `console.warn` 1줄이 REQ-6·7상 정상). · verify: `grep -c '\[ga4\] ja page metrics fetched' <서버 로그>`
-- AC-9 (REQ-1, REQ-3): GA4가 응답하는 환경에서 `/ja/blog`와 `/ja/products` HTML에 `data-view-bar`가 1개 이상 있고, 실제 화면 스크린샷에서 다크 배경 위 바·숫자 줄이 읽힌다. · verify: `curl -s localhost:3000/ja/blog | grep -c data-view-bar`
+- AC-9 (REQ-1, REQ-3): GA4가 응답하는 환경에서 REQ-1의 모든 화면(`/ja`, `/ja/products`, `/ja/blog`, 카테고리 1곳, 토픽 허브 5곳, `/ja/about-agarwood`, 상품 상세 1곳, 블로그 상세 1곳) HTML에 `data-view-bar`가 1개 이상 있고, 실제 화면 스크린샷에서 다크 배경 위 바·숫자 줄이 읽힌다. · verify: `curl -s localhost:3000/ja/blog | grep -c data-view-bar`
 - AC-10 (REQ-12): 한국어 쪽 파일이 diff에 없고, 새 코드에 쿠키 읽기·`dynamic`/`revalidate` 변경이 없다. · verify: `git diff --name-only fdefd8c0 | grep -vE '^(\.moai/|src/(app/ja/|lib/ja/|lib/ga4\.ts|lib/__tests__/(ga4-page-metrics|ja-page-metrics|ja-view-bar)\.test\.ts))'`
 - AC-11 (REQ-1, REQ-12): 타입 검사와 관련 테스트가 통과한다. · verify: `npm run typecheck && npx vitest run src/lib/__tests__/ga4-page-metrics.test.ts src/lib/__tests__/ja-page-metrics.test.ts src/lib/__tests__/ja-view-bar.test.ts src/lib/__tests__/ja-sitemap.test.ts`
 
@@ -76,6 +77,7 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 - read-only: `src/lib/ja/data.ts`
 - read-only: `src/lib/db.ts`
 - read-only: `src/app/ja/blog/[slug]/page.tsx`
+- write: `src/app/ja/**`
 - forbidden: `src/app/products/**`
 - forbidden: `src/app/blog/**`
 - forbidden: `src/middleware.ts`
@@ -89,7 +91,8 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 4. `BlogCard.tsx`: 선택형 `metrics?` prop을 받아 썸네일 바로 뒤에 `ViewBar`를 둔다. `[slug]/page.tsx`의 관련 글 레일 호출부는 그대로다. 테스트 `ja-view-bar.test.ts`(AC-7).
 5. `blog/page.tsx`, `blog/category/[id]/page.tsx`: 기존 `Promise.all`에 `getJaPageMetrics()`를 더하고, 현재 페이지 글 기준 최대값으로 비율을 계산해 넘긴다.
 6. `products/page.tsx` → `ProductsPageClient.tsx` → `ProductsClient.tsx`: slug별 지표를 넘기고, 클라이언트가 `filtered` 기준 최대값으로 비율을 다시 계산해 `prodImg` 바로 뒤에 `ViewBar`를 둔다.
-7. 검증: AC-11·AC-10, 부하 확인(`sysctl -n vm.loadavg`) 뒤 AC-8·AC-9와 스크린샷. 전체 스위트는 CI에 맡긴다.
+7. 확장(2판): 홈(`page.tsx` 상품 타일, `BentoClientJa` 새 소식 피드), `JaTopicHub`(상품·관련 글 카드, 허브 5곳), `about-agarwood`(`FurtherReading`, `AboutAgarwoodClient` 글 링크), 상품 상세 관련 상품, 블로그 상세(이전·다음 글, 사이드바 목록, 관련 글 `BlogCard`)에 같은 방식으로 지표를 넘겨 `ViewBar`를 붙인다. 서버에서 `getJaPageMetrics()`를 한 번 부르고, 클라이언트 컴포넌트에는 평범한 객체만 넘긴다. 좁은 사이드바 목록은 바 아래 숫자 줄을 같은 형식으로 보여 준다.
+8. 검증: AC-11·AC-10, 부하 확인(`sysctl -n vm.loadavg`) 뒤 AC-8·AC-9와 스크린샷. 전체 스위트는 CI에 맡긴다.
 
 ## Risks
 
@@ -111,7 +114,7 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 | D-2 | 숫자 줄 항상 표시(30일 PV·30일 AI 유입), 누적은 툴팁 | 사용자 선택(2026-12-15) | `ViewBar`에서 숫자 줄을 뺀다 |
 | D-3 | 바 길이는 화면 목록 최댓값 대비 선형 비율 | 사용자 선택(2026-12-15) | `toRatios`를 로그 스케일로 바꾼다 |
 | D-4 | AI 지표는 GA4 AI 출처 세션(AI 유입), 실제 인용 수 아님 | 사용자 선택(2026-12-15), 무료 인용 API 미확인 | 지표 줄에서 AI 항목을 뺀다 |
-| D-5 | 1단계 대상은 `/ja/products`, `/ja/blog`, `/ja/blog/category/[id]` | 계획 기본값, 사용자 확인 대기 | 대상 페이지를 늘리는 후속 SPEC |
+| D-5 | 대상은 `/ja`의 상품·글로 이어지는 모든 카드·링크 목록 | 사용자 지시(2026-12-15 "일본어 전 페이지 전부 반영") | 화면별 `ViewBar` 렌더를 뺀다 |
 | D-6 | 숫자 표기 문구는 일본어(`30日 … PV · AI流入 …`, `累計 …（2026-12-14〜）`) | 공개 일본어 페이지라서, 리드 결정 | `ViewBar` 문구만 바꾼다 |
 | D-7 | 캐시 TTL 1시간, 실패 쿨다운 5분, GA4 타임아웃 3초, 기간 끝은 어제 | 계획 기본값(할당량 보호), 리드 결정 | 상수 값만 바꾼다 |
 | D-8 | 누적 시작일은 일본어판 공개일 2026-12-14 | 리드 결정(그 전 `/ja` 데이터 없음) | 상수 값만 바꾼다 |
@@ -123,3 +126,5 @@ approval: {by: user, at: 2026-12-15, basis: "승인하고 구현 시작 (Recomme
 - Q3: 바 길이 기준은? → A: 목록 최댓값 대비 비율
 - Q4: AI 지표 데이터 출처는? → A: GA4 AI 유입 세션
 - Q5: SPEC 초안 1판(approval_digest sha256:a9b5534380db0d6a8c356101f20c64bf1840d89799457780d03d75faa35b61cd)을 승인하고 구현을 시작할까? → A: 승인하고 구현 시작
+- Q6: 대상 범위를 넓힐까? → A: 일본어 전 페이지 전부 반영
+- Q7: SPEC 2판(approval_digest sha256:5c9a5dffd24b3a8383c2f216d17ba420578be74f0223e92374d985ffcb26d1d9)을 승인할까? → A: 승인하고 구현
