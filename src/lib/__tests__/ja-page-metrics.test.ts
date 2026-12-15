@@ -12,6 +12,10 @@ const h = vi.hoisted(() => ({
   fetchJaPageMetrics: vi.fn(),
   cacheStore: new Map<string, { value: unknown; expiresAt: number }>(),
   cacheCalls: [] as { keyParts: string[]; options: unknown }[],
+  // Next's real behaviour for an expired entry: return the stale value and
+  // revalidate in the background, swallowing the error (unstable-cache.js).
+  staleWhileRevalidate: false,
+  pending: [] as Promise<unknown>[],
 }));
 
 vi.mock('@/lib/ga4', () => ({
@@ -27,6 +31,15 @@ vi.mock('next/cache', () => ({
       const key = JSON.stringify(keyParts);
       const hit = h.cacheStore.get(key);
       if (hit && hit.expiresAt > Date.now()) return hit.value as T;
+      if (hit && h.staleWhileRevalidate) {
+        h.pending.push(
+          fn().then(
+            (value) => h.cacheStore.set(key, { value, expiresAt: Date.now() + (options.revalidate ?? 0) * 1000 }),
+            () => undefined,
+          ),
+        );
+        return hit.value as T;
+      }
       const value = await fn(); // a throw stores nothing
       h.cacheStore.set(key, { value, expiresAt: Date.now() + (options.revalidate ?? 0) * 1000 });
       return value;
@@ -70,6 +83,8 @@ beforeEach(() => {
   h.fetchJaPageMetrics.mockReset();
   h.cacheStore.clear();
   h.cacheCalls.length = 0;
+  h.staleWhileRevalidate = false;
+  h.pending.length = 0;
   infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {});
   warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
   globalFetch = vi.fn();
@@ -222,5 +237,31 @@ describe('getJaPageMetrics failure cooldown (AC-6)', () => {
     const r = await getJaPageMetrics();
     expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(2);
     expect(r?.['/ja/blog/a']?.pv30).toBe(15);
+  });
+});
+
+describe('getJaPageMetrics cooldown on background revalidation (REQ-7)', () => {
+  it('does not call GA4 again within 5 minutes when a stale-entry revalidation fails', async () => {
+    const { getJaPageMetrics } = await load();
+    h.staleWhileRevalidate = true;
+    h.fetchJaPageMetrics.mockResolvedValueOnce(SAMPLE).mockRejectedValue(new Error('quota'));
+
+    expect(await getJaPageMetrics()).not.toBeNull();
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(61 * MIN);
+    await getJaPageMetrics(); // stale value, background revalidation fails
+    await Promise.all(h.pending);
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(2);
+
+    vi.advanceTimersByTime(MIN);
+    await getJaPageMetrics();
+    await Promise.all(h.pending);
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(2);
+
+    vi.advanceTimersByTime(5 * MIN);
+    await getJaPageMetrics();
+    await Promise.all(h.pending);
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(3);
   });
 });

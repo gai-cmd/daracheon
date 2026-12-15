@@ -85,20 +85,32 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
 }
 
+function inCooldown(): boolean {
+  return failedAt !== null && Date.now() - failedAt < FAILURE_COOLDOWN_MS;
+}
+
 async function loadUncached(): Promise<JaPageMetrics> {
   // 실패·타임아웃은 throw 해서 unstable_cache 가 저장하지 않게 한다 (db.ts blobReadRaw 와 같은 방식).
-  const report = await withTimeout(
-    fetchJaPageMetrics({ prefix: '/ja/', since: JA_METRICS_SINCE, aiSourcePattern: AI_SOURCE_PATTERN }),
-    FETCH_TIMEOUT_MS,
-  );
-  console.info('[ga4] ja page metrics fetched');
-  return toMetricMap(report);
+  // @cc:careful 쿨다운은 여기서도 검사·기록한다. 만료된 캐시 항목은 Next 가 백그라운드에서
+  // 이 함수를 다시 부르고 오류를 삼키므로, getJaPageMetrics 의 catch 만으로는 쿨다운이 걸리지 않는다.
+  if (inCooldown()) throw new Error('GA4 failure cooldown');
+  try {
+    const report = await withTimeout(
+      fetchJaPageMetrics({ prefix: '/ja/', since: JA_METRICS_SINCE, aiSourcePattern: AI_SOURCE_PATTERN }),
+      FETCH_TIMEOUT_MS,
+    );
+    console.info('[ga4] ja page metrics fetched');
+    return toMetricMap(report);
+  } catch (err) {
+    failedAt = Date.now();
+    throw err;
+  }
 }
 
 /** 경로별 지표. GA4 미설정·실패·타임아웃·쿨다운 중이면 null (throw 하지 않음). */
 export async function getJaPageMetrics(): Promise<JaPageMetrics | null> {
   if (!getGa4Config().ready) return null;
-  if (failedAt !== null && Date.now() - failedAt < FAILURE_COOLDOWN_MS) return null;
+  if (inCooldown()) return null;
   try {
     const cached = unstable_cache(loadUncached, CACHE_KEY, {
       revalidate: CACHE_REVALIDATE_S,
