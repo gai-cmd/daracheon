@@ -36,7 +36,11 @@ const notoSerifJp = Noto_Serif_JP({
 // /ja 에서만 normal 로 되돌리고 일본어 금칙 처리(line-break: strict)를 켠다. 이 규칙도 /ja 레이아웃과 함께 사라진다.
 const JA_FONT_CSS =
   `html:root{--font-sans:${notoSansJp.style.fontFamily};--font-serif:${notoSerifJp.style.fontFamily};}` +
-  'html:root *{word-break:normal!important;line-break:strict;}';
+  'html:root *{word-break:normal!important;line-break:strict;}' +
+  // 일본어 탭명은 길어서 데스크톱 탭바(StickyTabBar)의 큰 왼쪽 들여쓰기(본문 열 정렬) 때문에 두 줄로 넘친다.
+  // /ja 에서만 들여쓰기를 페이지 여백에 맞춰 한 줄에 들어가게 한다.
+  '@media (min-width:900px){#sticky-tab-bar>div{padding-left:28px;}#sticky-tab-bar [role=tab]{letter-spacing:0.14em;padding-left:14px;padding-right:14px;}}' +
+  '@media (min-width:1024px){#sticky-tab-bar>div{padding-left:64px;}}';
 
 // SPEC-20261215-ja-view-bar REQ-13: 모든 /ja 페이지에 그 페이지 자신의 지표를 띄운다.
 // 지표는 캐시된 경로별 맵(1시간)을 한 번 읽고, 현재 경로는 클라이언트(PageStat)가 고른다.
