@@ -9,7 +9,7 @@ import { authorDisplayName, BLOG_INDEX_HUBS, isBrandAuthor } from '@/lib/blog/po
 import { type BlogCategory, type BlogPost } from '@/types/blog';
 import BlogCard from './BlogCard';
 import { viewBarsByKey } from '@/app/ja/_components/view-metrics';
-import { getKoPageMetrics } from '@/lib/ja/page-metrics';
+import { getKoPageMetricsForAdmin } from '@/lib/ja/admin-metrics';
 import BlogPagination, { parseBlogPage } from './BlogPagination';
 
 const SITE_URL = 'https://zoellife.com';
@@ -68,7 +68,7 @@ export default async function BlogListPage({ searchParams }: BlogSearchParams) {
   const [posts, categories, pageMetrics] = await Promise.all([
     readPublishedPostListSafe(),
     readCategoriesCachedSafe(),
-    getKoPageMetrics(),
+    getKoPageMetricsForAdmin(),
   ]);
 
   const published = posts

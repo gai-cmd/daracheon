@@ -6,7 +6,7 @@ import ProductsPageClient from './ProductsPageClient';
 import styles from './page.module.css';
 import TopicLinks from '@/components/seo/TopicLinks';
 import { metricsByKey } from '@/app/ja/_components/view-metrics';
-import { getKoPageMetrics } from '@/lib/ja/page-metrics';
+import { getKoPageMetricsForAdmin } from '@/lib/ja/admin-metrics';
 
 export const dynamic = 'force-dynamic';
 
@@ -224,7 +224,7 @@ export default async function ProductsPage() {
     readDataSafe<Product>('products'),
     readDataSafe<ProductCategory>('productCategories'),
     readSingleSafe<{ products?: { hero?: ProductsHero } }>('pages'),
-    getKoPageMetrics(),
+    getKoPageMetricsForAdmin(),
   ]);
   const productsHero: ProductsHero = { ...DEFAULT_PRODUCTS_HERO, ...pagesData?.products?.hero };
 

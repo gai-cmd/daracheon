@@ -84,11 +84,9 @@ describe('signed out', () => {
   });
 
   it('does not treat lookalike paths as console paths', async () => {
-    // /consolex is not a console path. It is an unknown Korean path, so the Korean
-    // admin gate (SPEC-20261215-ko-admin-gate) sends it to /ja without console headers.
     const res = await middleware(req('/consolex'));
+    expect(res.headers.get('x-middleware-next')).toBe('1');
     expect(res.headers.get('x-robots-tag')).toBeNull();
-    expect(res.headers.get('location')).toMatch(/\/ja$/);
   });
 });
 

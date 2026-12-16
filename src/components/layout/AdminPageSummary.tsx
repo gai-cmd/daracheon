@@ -31,9 +31,19 @@ function store(): Storage | null {
   }
 }
 
-function deniedRecently(): boolean {
+/** Shared with KoPageStat: true while the tab is in the deny window after a 401. */
+export function deniedRecently(): boolean {
   const at = Number(store()?.getItem(DENIED_KEY) ?? 0);
   return at > 0 && Date.now() - at < DENY_TTL_MS;
+}
+
+/** Start the deny window (after a 401 from an admin metrics API). */
+export function markDenied(): void {
+  try {
+    store()?.setItem(DENIED_KEY, String(Date.now()));
+  } catch {
+    // storage full or blocked: just ask again next time
+  }
 }
 
 const loaded: Partial<Record<SummaryLocale, Promise<PageSummary | null>>> = {};
@@ -52,11 +62,7 @@ export function loadSummary(locale: SummaryLocale): Promise<PageSummary | null> 
   const p = fetch(`/api/admin/page-summary?locale=${locale}`, { cache: 'no-store' })
     .then(async (r) => {
       if (r.status === 401 || r.status === 403) {
-        try {
-          store()?.setItem(DENIED_KEY, String(Date.now()));
-        } catch {
-          // storage full or blocked: just ask again next time
-        }
+        markDenied();
         return null;
       }
       if (!r.ok) return null;

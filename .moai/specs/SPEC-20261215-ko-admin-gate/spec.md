@@ -72,3 +72,4 @@ approval: {by: user, at: 2026-12-15, basis: "한국어 사이트는 3번으로 �
 - 감사(moai-audit, `074b812c`): FAIL(B1, 기존 `src/lib/console/__tests__/middleware.test.ts`의 `/consolex` 기대값). 테스트 의도(콘솔 경로 아님)는 유지하고 기대값을 리다이렉트로 고쳤다. 함께 반영: 리다이렉트에 쿼리스트링 유지(N2, QR UTM), 관리자 세션 갱신(N1 일부).
 - 검증: console middleware 14, ko-gate-middleware 4(HEAD·쿼리 유지 포함), ko-gate 2 통과. typecheck exit 0.
 - 남은 비차단: N1 비밀번호 로그인 쿠키가 SameSite=Strict라 외부 링크(슬랙·메일)로 한국어 페이지를 열면 관리자도 /ja로 간다. N3 상세 페이지는 같은 상세가 아니라 섹션 첫 화면으로 간다(REQ-2). N6 검색엔진 소유 확인 메타가 있는 `/`가 302라 재확인 시 영향 가능(미확인).
+- 2026-12-16: 사용자 요청("한국어 복원해놔 / 일본어와 한국어 별개야")으로 SPEC-20261216-ko-public-restore가 이 게이트를 되돌렸다. 한국어 사이트는 다시 전체 공개.
