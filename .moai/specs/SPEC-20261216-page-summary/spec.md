@@ -2,10 +2,10 @@
 id: SPEC-20261216-page-summary
 title: "누적 PV 바로 표시 + 관리자 전용 페이지 합계·목록 패널"
 status: approved
-revision: 1
+revision: 2
 created: 2026-12-16
 branch: spec/page-summary-20261216
-approval: {by: user, at: 2026-12-16, basis: "누적 pv는 없네? / 2번으로 하고 우측 해당페이지는 그대로 두고 바로 위에 각 페이지 및 페이지 합계도 / 합계 줄 + 눌러서 페이지 목록 / 관리자만 / 따라다니면서 볼수 있도록", digest: "sha256:d6addbc9b482a552a84e0e1dba5ae3e5e27a21e669472b26792006cdb204c5fe"}
+approval: {by: user, at: 2026-12-16, basis: "누적 pv는 없네? / 우측 해당페이지 위에 각 페이지 및 합계 / 합계 줄 + 목록 / 관리자만 / 따라다니면서 / rev 2: 한국어 관리자 로그인 모두에서 우측 상세보기에 일본어 버전도 추가, 한국어/일본어 탭으로", digest: "sha256:6ceb618340ea78da82fba4b1b365bb120859653784c93888b9489ede88930851"}
 ---
 
 # 누적 PV 바로 표시 + 관리자 전용 페이지 합계·목록 패널
@@ -29,6 +29,7 @@ approval: {by: user, at: 2026-12-16, basis: "누적 pv는 없네? / 2번으로 �
 - REQ-2: When 관리자가 몰입형 경로가 아닌 페이지를 열면, 루트 레이아웃의 클라이언트 컴포넌트는 `/api/admin/page-summary`에서 그 언어판(`/ja` 아래면 ja, 아니면 ko)의 합계와 페이지별 목록을 받아 '이 페이지' 수치 바로 위에 화면 고정으로 shall 띄운다.
 - REQ-3 (REQ-2): IF 관리자 세션이 없으면, THEN `/api/admin/page-summary`는 합계·목록 없이 401만 shall 돌려준다(패널도 그려지지 않는다).
 - REQ-4: When 관리자가 합계 줄을 누르면, 패널은 30일 PV 내림차순 페이지 목록(상위 100개, 현재 페이지 강조)을 shall 펼친다(펼침 상태는 페이지를 옮겨도 유지). · failure: none — 이미 받은 데이터를 펼치기만 한다
+- REQ-7: When 관리자가 펼친 패널에서 한국어·일본어 탭을 누르면, 패널은 그 언어판의 합계와 페이지 목록으로 shall 바뀐다(처음 탭은 지금 페이지의 언어판). · failure: none — 401이나 실패면 이미 받은 탭을 그대로 보인다
 - REQ-5: Where 한국어판 합계이면, 서버는 `/ja`·`/admin`·`/api`·`/partner`·`/console` 경로를 합계와 목록에서 shall 뺀다.
 - REQ-6 (REQ-3): IF 401을 한 번 받으면, THEN 그 브라우저 탭은 10분 동안 합계 API를 다시 shall 부르지 않는다(공개 /ja 방문자의 반복 요청 방지).
 
@@ -38,6 +39,7 @@ approval: {by: user, at: 2026-12-16, basis: "누적 pv는 없네? / 2번으로 �
 - AC-2 (REQ-3): 세션 없으면 401, 관리자에게는 합계·목록을 준다. · verify: `npx vitest run src/lib/__tests__/page-summary.test.ts`
 - AC-3 (REQ-4, REQ-5): 합계는 대상 경로만 더하고 목록은 30일 PV 내림차순 100개다. · verify: `npx vitest run src/lib/__tests__/page-summary.test.ts`
 - AC-4 (REQ-2, REQ-6): 패널이 언어판을 고르고 401 뒤에는 다시 부르지 않는다. · verify: `npx vitest run src/lib/__tests__/page-summary.test.ts`
+- AC-6 (REQ-7): 탭 목록이 한국어·일본어 순이고 패널이 탭에 따라 언어판을 바꿔 받는다. · verify: `npx vitest run src/lib/__tests__/page-summary.test.ts`
 - AC-5 (REQ-2, REQ-4): 운영에서 관리자로 `/products`와 `/ja/products`를 열면 '이 페이지' 위에 합계 줄이 보이고, 눌러서 목록이 펼쳐지며 스크롤해도 따라온다. · verify: 관리자 브라우저 확인
 
 ## Scope
@@ -79,3 +81,4 @@ approval: {by: user, at: 2026-12-16, basis: "누적 pv는 없네? / 2번으로 �
 - Q1: 누적 PV를 어떻게 보이나? → A: 한국어·일본어 둘 다 바로. 우측 '이 페이지'는 그대로 두고 바로 위에 각 페이지 및 페이지 합계도 볼 수 있게.
 - Q2: 위쪽 패널 형태? → A: 합계 줄 + 눌러서 페이지 목록 (Recommended). 따라다니면서 볼 수 있도록(화면 고정).
 - Q3: 합계·목록 공개 범위? → A: 관리자만 (Recommended)
+- Q4: 다른 언어판도 볼까? → A: 한국어 관리자 로그인 모두에서는 우측 상세보기에 일본어 버전도 추가, 한국어/일본어 탭으로 나눠줘

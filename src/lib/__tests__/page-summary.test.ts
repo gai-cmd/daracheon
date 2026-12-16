@@ -16,7 +16,8 @@ vi.mock('@/lib/ja/page-metrics', async (orig) => ({
 import { GET } from '@/app/api/admin/page-summary/route';
 import { createSessionToken } from '@/lib/auth';
 import { SUMMARY_TOP, isSummaryPath, summarizePages } from '@/lib/ja/page-metrics';
-import { DENY_TTL_MS, loadSummary, resetSummaryCache, summaryLocale } from '@/components/layout/AdminPageSummary';
+import { DENY_TTL_MS, SUMMARY_TABS, loadSummary, resetSummaryCache, summaryLocale } from '@/components/layout/AdminPageSummary';
+import { readFileSync } from 'node:fs';
 
 const m = (pv30: number, pvAll: number, ai30 = 0, aiAll = 0) => ({ pv30, pvAll, ai30, aiAll });
 const KO = {
@@ -132,5 +133,20 @@ describe('panel loading (AC-4)', () => {
     expect((await loadSummary('ko'))?.total.pv30).toBe(50);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenLastCalledWith('/api/admin/page-summary?locale=ko', { cache: 'no-store' });
+  });
+});
+
+describe('language tabs (SPEC-20261216-page-summary AC-6)', () => {
+  it('offers both sites, Korean first', () => {
+    expect(SUMMARY_TABS).toEqual([
+      { locale: 'ko', label: '한국어' },
+      { locale: 'ja', label: '일본어' },
+    ]);
+  });
+  it('loads the chosen tab and starts on the page language', () => {
+    const s = readFileSync(new URL('../../components/layout/AdminPageSummary.tsx', import.meta.url), 'utf8');
+    expect(s).toContain('useState<SummaryLocale | null>(locale)');
+    expect(s).toContain('loadSummary(view)');
+    expect(s).toContain('onClick={() => setView(tab.locale)}');
   });
 });

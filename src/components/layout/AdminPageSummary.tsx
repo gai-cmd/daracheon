@@ -106,29 +106,43 @@ export function loadSummary(locale: SummaryLocale): Promise<PageSummary | null> 
   return p;
 }
 
+/** Panel tabs: both sites, so an admin on either one can see the other. */
+export const SUMMARY_TABS: { locale: SummaryLocale; label: string }[] = [
+  { locale: 'ko', label: '한국어' },
+  { locale: 'ja', label: '일본어' },
+];
+
 export default function AdminPageSummary() {
   const pathname = usePathname();
   const key = pathname ? pagePathKey(pathname) : null;
   const locale = key ? summaryLocale(key) : null;
-  const [summary, setSummary] = useState<PageSummary | null>(null);
+  // Tab shown in the panel: starts on the page's own site, the admin can switch to the other one.
+  const [view, setView] = useState<SummaryLocale | null>(locale);
+  const [summaries, setSummaries] = useState<Partial<Record<SummaryLocale, PageSummary>>>({});
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setView(locale);
+  }, [locale]);
 
   useEffect(() => {
     setOpen(store()?.getItem(OPEN_KEY) === '1');
   }, []);
 
   useEffect(() => {
-    if (!locale) return;
+    if (!view) return;
     let live = true;
-    loadSummary(locale).then((s) => {
-      if (live) setSummary(s);
+    loadSummary(view).then((s) => {
+      if (live && s) setSummaries((m) => ({ ...m, [view]: s }));
     });
     return () => {
       live = false;
     };
-  }, [locale]);
+  }, [view]);
 
-  if (!summary || summary.locale !== locale) return null;
+  // While the other tab loads, keep showing what is already there.
+  const summary = (view && summaries[view]) || (locale && summaries[locale]) || null;
+  if (!summary) return null;
   const t = summary.total;
   const toggle = () => {
     const next = !open;
@@ -144,6 +158,20 @@ export default function AdminPageSummary() {
     <div className="zl-page-summary" data-page-summary={summary.locale}>
       {open && (
         <div className="zl-ps-list" role="region" aria-label="페이지별 조회수">
+          <div className="zl-ps-tabs" role="tablist" aria-label="언어판">
+            {SUMMARY_TABS.map((tab) => (
+              <button
+                key={tab.locale}
+                type="button"
+                role="tab"
+                aria-selected={summary.locale === tab.locale}
+                className={summary.locale === tab.locale ? 'zl-ps-tab zl-ps-tab-on' : 'zl-ps-tab'}
+                onClick={() => setView(tab.locale)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
           <div className="zl-ps-row zl-ps-head">
             <span>페이지</span>
             <span>30일</span>
@@ -191,6 +219,11 @@ export default function AdminPageSummary() {
           padding-bottom:5px;margin-bottom:3px;}
         .zl-page-summary .zl-ps-cur{background:rgba(201,168,76,0.18);color:#c9a84c !important;}
         .zl-page-summary .zl-ps-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .zl-page-summary .zl-ps-tabs{display:flex;gap:4px;padding:2px 12px 6px;position:sticky;top:-6px;z-index:1;
+          background:rgb(10,11,16);}
+        .zl-page-summary .zl-ps-tab{flex:1;padding:4px 0;border-radius:6px;cursor:pointer;font:inherit;letter-spacing:inherit;
+          background:transparent;border:1px solid rgba(201,168,76,0.25);color:#9a9384 !important;}
+        .zl-page-summary .zl-ps-tab-on{background:rgba(201,168,76,0.18);border-color:rgba(201,168,76,0.6);color:#c9a84c !important;}
         .zl-page-summary .zl-ps-foot{padding:5px 12px 2px;color:#9a9384;border-top:1px solid rgba(201,168,76,0.2);
           margin-top:3px;}
       `}</style>
