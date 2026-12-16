@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import BodyImageClicks from '@/components/analytics/BodyImageClicks';
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
@@ -461,7 +463,7 @@ export default async function BlogPostPage({
             {/* Center — 커버 + 본문 + 태그 + 이전/다음 */}
             <div className={styles.main}>
               {post.coverImage && (
-                <div className={styles.cover}>
+                <div className={styles.cover} data-track-id={`ko:post:${post.slug}:cover`}>
                   {/* 커버는 글의 LCP 요소 — 우선 로드 힌트를 준다. (CLS 는 .cover img 의
                       aspect-ratio 16/9 로 이미 예약됨) */}
                   {coverOptimizable ? (
@@ -486,6 +488,7 @@ export default async function BlogPostPage({
                   )}
                 </div>
               )}
+              {post.coverImage && <ClickStat id={`ko:post:${post.slug}:cover`} />}
 
               {/* data-reading-surface: dark-theme.css 의 전역 !important 규칙
                   (table/th/td 아이보리 글자 강제 등)을 차단하는 제외 마커.
@@ -493,9 +496,11 @@ export default async function BlogPostPage({
                   경우가 있어 표 색상은 모듈 CSS 가 문맥별로 직접 관리한다. */}
               <div
                 className={styles.article}
+                data-track-body={`ko:post:${post.slug}:body`}
                 data-reading-surface
                 dangerouslySetInnerHTML={{ __html: bodyHtml }}
               />
+              <BodyImageClicks prefix={`ko:post:${post.slug}:body`} />
 
               {/* 참고 문헌 — 본문(데이터)과 분리된 템플릿 블록. 검증된 DOI 만 싣는다. */}
               {references.length > 0 && (
@@ -570,7 +575,7 @@ export default async function BlogPostPage({
                     <ul className={styles.postList}>
                       {popular.map((p, i) => (
                         <li key={p.id}>
-                          <Link href={`/blog/${p.slug}`} className={styles.postItem}>
+                          <Link href={`/blog/${p.slug}`} className={styles.postItem} data-track-id={`ko:post-rail:${p.slug}`}>
                             <span className={styles.rank}>
                               {String(i + 1).padStart(2, '0')}
                             </span>
@@ -579,6 +584,7 @@ export default async function BlogPostPage({
                               <span className={styles.postDate}>
                                 {formatShortDate(p.publishedAt ?? p.createdAt)}
                               </span>
+                              <ClickStat id={`ko:post-rail:${p.slug}`} />
                             </span>
                           </Link>
                         </li>
@@ -595,7 +601,7 @@ export default async function BlogPostPage({
                     <ul className={styles.postList}>
                       {relatedRail.map((p) => (
                         <li key={p.id}>
-                          <Link href={`/blog/${p.slug}`} className={styles.postItem}>
+                          <Link href={`/blog/${p.slug}`} className={styles.postItem} data-track-id={`ko:post-rail:${p.slug}`}>
                             {p.coverImage ? (
                               // 같은 링크 안에 제목 글자가 있으므로 장식 이미지로 둔다(alt="", WCAG H2) —
                               // alt 에 제목을 넣으면 화면 낭독기가 제목을 두 번 읽는다.
@@ -614,6 +620,7 @@ export default async function BlogPostPage({
                               <span className={styles.postDate}>
                                 {formatShortDate(p.publishedAt ?? p.createdAt)}
                               </span>
+                              <ClickStat id={`ko:post-rail:${p.slug}`} />
                             </span>
                           </Link>
                         </li>

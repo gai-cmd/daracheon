@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -130,6 +131,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
         <div className={styles.wrap} style={{ maxWidth: 980 }}>
           {item.image && (
             <div
+              data-track-id={`ja:media-item:${item.id}`}
               style={{
                 aspectRatio: item.type === 'photo' ? '4/3' : '16/9',
                 position: 'relative',
@@ -149,6 +151,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
               />
             </div>
           )}
+          {item.image && <ClickStat id={`ja:media-item:${item.id}`} />}
 
           {/* 본문 영역 — excerpt 가 짧으면 안내문 + 외부 링크 */}
           <div
@@ -207,6 +210,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
               {related.map((r) => (
                 <Link
                   key={r.id}
+                  data-track-id={`ja:media-related:${r.id}`}
                   href={jaHref(`/media/${r.id}`)}
                   style={{
                     textDecoration: 'none',
@@ -236,6 +240,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
                       {r.source} · {r.date}
                     </div>
                     <div style={{ fontSize: '0.96rem', color: '#fff', lineHeight: 1.55 }}>{r.title}</div>
+                    <ClickStat id={`ja:media-related:${r.id}`} />
                   </div>
                 </Link>
               ))}

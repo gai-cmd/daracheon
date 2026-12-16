@@ -16,6 +16,7 @@ vi.mock('next/headers', () => ({
   cookies: async () => ({ get: () => (h.cookie ? { value: h.cookie } : undefined) }),
 }));
 
+import { tagBodyImages } from '@/components/analytics/BodyImageClicks';
 import { clickLabel } from '@/components/analytics/ClickStat';
 import ClickTracker, { MAX_TRACK_ID, normTrackId, sendClick, trackId } from '@/components/analytics/ClickTracker';
 import { CLICK_CONTENT_TYPE, CLICK_EVENT_NAME, fetchContentClicks } from '@/lib/ga4';
@@ -216,6 +217,45 @@ describe('tagged surfaces (AC-3)', () => {
       expect(s).toContain(`data-track-id={\`${loc}:${surface}:`);
       expect(s).toContain(`<ClickStat id={\`${loc}:${surface}:`);
     }
+  });
+  it.each([
+    ['../../app/products/[slug]/ImageGallery.tsx', ['${trackKey}:main', '${trackKey}:img:${idx + 1}']],
+    ['../../app/ja/products/_components/ImageGallery.tsx', ['${trackKey}:main', '${trackKey}:img:${idx + 1}']],
+  ])('%s tags the main image and every gallery thumb (REQ-7)', (file, ids) => {
+    const s = src(file);
+    for (const id of ids) {
+      expect(s).toContain(`data-track-id={trackKey ? \`${id}\` : undefined}`);
+      expect(s).toContain(`<ClickStat id={\`${id}\`}`);
+    }
+  });
+  it.each([
+    ['../../app/products/[slug]/page.tsx', 'ko', ['product-related']],
+    ['../../app/ja/products/[slug]/page.tsx', 'ja', ['product-related']],
+    ['../../app/blog/[slug]/page.tsx', 'ko', ['post-rail']],
+    ['../../app/ja/blog/[slug]/page.tsx', 'ja', ['post-rail']],
+    ['../../app/media/[id]/page.tsx', 'ko', ['media-item', 'media-related']],
+    ['../../app/ja/media/[id]/page.tsx', 'ja', ['media-item', 'media-related']],
+  ])('%s tags its detail images (REQ-7)', (file, loc, surfaces) => {
+    const s = src(file);
+    for (const surface of surfaces) {
+      expect(s).toContain(`data-track-id={\`${loc}:${surface}:`);
+      expect(s).toContain(`<ClickStat id={\`${loc}:${surface}:`);
+    }
+    if (file.includes('/products/')) expect(s).toContain(`trackKey={\`${loc}:product:\${product.slug}\`}`);
+    if (file.includes('/blog/')) {
+      expect(s).toContain(`data-track-id={\`${loc}:post:\${post.slug}:cover\`}`);
+      expect(s).toContain(`data-track-body={\`${loc}:post:\${post.slug}:body\`}`);
+      expect(s).toContain(`<BodyImageClicks prefix={\`${loc}:post:\${post.slug}:body\`} />`);
+    }
+  });
+  it('numbers body images in page order and keeps existing ids', () => {
+    document.body.innerHTML = '<div id="b"><p><img src="a.jpg"></p><img src="b.jpg" data-track-id="keep"><img src="c.jpg"></div>';
+    expect(tagBodyImages(document.getElementById('b')!, 'ko:post:x:body')).toEqual([
+      'ko:post:x:body:1',
+      'keep',
+      'ko:post:x:body:3',
+    ]);
+    expect(document.querySelector('img')!.getAttribute('data-track-id')).toBe('ko:post:x:body:1');
   });
   it('mounts the tracker in the root layout', () => {
     expect(src('../../app/layout.tsx')).toContain('<ClickTracker />');

@@ -54,7 +54,20 @@ export function clickLabel(id: string, m: ClickMetric): string {
     : `클릭 30일 ${fmt(m.c30)} · 누적 ${fmt(m.cAll)}`;
 }
 
-export default function ClickStat({ id }: { id: string }) {
+/** Shared look of the admin click line (also used by BodyImageClicks for body images). */
+export const CLICK_STAT_STYLE = {
+  display: 'block',
+  marginTop: 4,
+  fontSize: 11,
+  lineHeight: 1.4,
+  letterSpacing: '0.02em',
+  color: '#c9a84c',
+  fontVariantNumeric: 'tabular-nums',
+  whiteSpace: 'nowrap',
+} as const;
+
+/** compact: numbers only (30-day · cumulative), full label in the tooltip — for small gallery thumbs. */
+export default function ClickStat({ id, compact = false }: { id: string; compact?: boolean }) {
   const [map, setMap] = useState<ClickMap | null>(null);
   useEffect(() => {
     let live = true;
@@ -67,20 +80,12 @@ export default function ClickStat({ id }: { id: string }) {
   }, []);
   if (!map) return null;
   const m = map[normTrackId(id)] ?? { c30: 0, cAll: 0 };
-  return (
-    <span
-      data-click-stat={id}
-      style={{
-        display: 'block',
-        marginTop: 4,
-        fontSize: 11,
-        lineHeight: 1.4,
-        letterSpacing: '0.02em',
-        color: '#c9a84c',
-        fontVariantNumeric: 'tabular-nums',
-        whiteSpace: 'nowrap',
-      }}
-    >
+  return compact ? (
+    <span data-click-stat={id} title={clickLabel(id, m)} style={{ ...CLICK_STAT_STYLE, textAlign: 'center' }}>
+      {fmt(m.c30)} · {fmt(m.cAll)}
+    </span>
+  ) : (
+    <span data-click-stat={id} style={CLICK_STAT_STYLE}>
       {clickLabel(id, m)}
     </span>
   );

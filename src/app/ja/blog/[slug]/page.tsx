@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import BodyImageClicks from '@/components/analytics/BodyImageClicks';
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -336,7 +338,7 @@ export default async function JaBlogPostPage({
 
             <div className={styles.main}>
               {post.coverImage && (
-                <div className={styles.cover}>
+                <div className={styles.cover} data-track-id={`ja:post:${post.slug}:cover`}>
                   {coverOptimizable ? (
                     <Image
                       src={post.coverImage}
@@ -358,12 +360,15 @@ export default async function JaBlogPostPage({
                   )}
                 </div>
               )}
+              {post.coverImage && <ClickStat id={`ja:post:${post.slug}:cover`} />}
 
               <div
                 className={styles.article}
+                data-track-body={`ja:post:${post.slug}:body`}
                 data-reading-surface
                 dangerouslySetInnerHTML={{ __html: bodyHtml }}
               />
+              <BodyImageClicks prefix={`ja:post:${post.slug}:body`} />
 
               {references.length > 0 && (
                 <section className={styles.refs} aria-label="参考文献">
@@ -445,7 +450,7 @@ export default async function JaBlogPostPage({
                     <ul className={styles.postList}>
                       {popular.map((p, i) => (
                         <li key={p.id}>
-                          <Link href={`/ja/blog/${p.slug}`} className={styles.postItem}>
+                          <Link href={`/ja/blog/${p.slug}`} className={styles.postItem} data-track-id={`ja:post-rail:${p.slug}`}>
                             <span className={styles.rank}>
                               {String(i + 1).padStart(2, '0')}
                             </span>
@@ -454,6 +459,7 @@ export default async function JaBlogPostPage({
                               <span className={styles.postDate}>
                                 {formatShortDate(p.publishedAt ?? p.createdAt)}
                               </span>
+                              <ClickStat id={`ja:post-rail:${p.slug}`} />
                             </span>
                           </Link>
                           {popularBars.has(p.slug) && (
@@ -475,7 +481,7 @@ export default async function JaBlogPostPage({
                     <ul className={styles.postList}>
                       {relatedRail.map((p) => (
                         <li key={p.id}>
-                          <Link href={`/ja/blog/${p.slug}`} className={styles.postItem}>
+                          <Link href={`/ja/blog/${p.slug}`} className={styles.postItem} data-track-id={`ja:post-rail:${p.slug}`}>
                             {p.coverImage ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
@@ -492,6 +498,7 @@ export default async function JaBlogPostPage({
                               <span className={styles.postDate}>
                                 {formatShortDate(p.publishedAt ?? p.createdAt)}
                               </span>
+                              <ClickStat id={`ja:post-rail:${p.slug}`} />
                             </span>
                           </Link>
                           {railBars.has(p.slug) && (

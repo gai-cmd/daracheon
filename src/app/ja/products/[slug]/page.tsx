@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ClickStat from '@/components/analytics/ClickStat';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -218,6 +219,7 @@ export default async function JaProductDetailPage(
               categoryLabel={categoryLabel}
               badge={product.badge}
               outOfStock={!product.inStock}
+              trackKey={`ja:product:${product.slug}`}
             />
           </div>
 
@@ -374,7 +376,7 @@ export default async function JaProductDetailPage(
             </h2>
             <div className={styles.relatedGrid}>
               {related.map((p) => (
-                <Link key={p.id} href={jaHref(`/products/${canonicalProductSlug(p.slug)}`)} className={styles.relatedCard}>
+                <Link key={p.id} href={jaHref(`/products/${canonicalProductSlug(p.slug)}`)} className={styles.relatedCard} data-track-id={`ja:product-related:${p.slug}`}>
                   <div className={styles.relatedImg}>
                     {p.image && (
                       <Image
@@ -389,6 +391,7 @@ export default async function JaProductDetailPage(
                   <div className={styles.relatedBody}>
                     <div className={styles.relatedCat}>{p.categoryEn || categories.find((c) => c.id === p.category)?.label}</div>
                     <div className={styles.relatedTitle}>{p.name}</div>
+                    <ClickStat id={`ja:product-related:${p.slug}`} />
                   </div>
                 </Link>
               ))}

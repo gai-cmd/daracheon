@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ClickStat from '@/components/analytics/ClickStat';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -245,6 +246,7 @@ export default async function ProductDetailPage(
               categoryLabel={categoryLabel}
               badge={product.badge}
               outOfStock={!product.inStock}
+              trackKey={`ko:product:${product.slug}`}
             />
           </div>
 
@@ -402,7 +404,7 @@ export default async function ProductDetailPage(
             </h2>
             <div className={styles.relatedGrid}>
               {related.map((p) => (
-                <Link key={p.id} href={`/products/${canonicalProductSlug(p.slug)}`} className={styles.relatedCard}>
+                <Link key={p.id} href={`/products/${canonicalProductSlug(p.slug)}`} className={styles.relatedCard} data-track-id={`ko:product-related:${p.slug}`}>
                   <div className={styles.relatedImg}>
                     {p.image && (
                       <Image
@@ -416,6 +418,7 @@ export default async function ProductDetailPage(
                   <div className={styles.relatedBody}>
                     <div className={styles.relatedCat}>{p.categoryEn || p.category}</div>
                     <div className={styles.relatedTitle}>{p.name}</div>
+                    <ClickStat id={`ko:product-related:${p.slug}`} />
                   </div>
                 </Link>
               ))}

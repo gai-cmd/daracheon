@@ -1,10 +1,13 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import { useState } from 'react';
 import Image from 'next/image';
 import { jaProductImageAlt as productImageAlt } from '../_lib/ja-commerce';
 
 interface Props {
+  /** SPEC-20261216-thumb-clicks: GA4 content_id prefix for this product's images. */
+  trackKey?: string;
   primary: string;
   gallery?: string[];
   alt: string;
@@ -18,14 +21,17 @@ function isVideo(url: string): boolean {
   return /\.(mp4|webm|mov)(\?|$)/i.test(url);
 }
 
-export default function JaImageGallery({ primary, gallery, alt, categoryLabel, badge, outOfStock }: Props) {
+export default function JaImageGallery({ primary, gallery, alt, categoryLabel, badge, outOfStock, trackKey }: Props) {
   const allImages = [primary, ...(gallery ?? []).filter((url) => url && url !== primary)];
   const [activeIdx, setActiveIdx] = useState(0);
   const activeImage = allImages[activeIdx] ?? primary;
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div
+        className="relative aspect-square overflow-hidden bg-white"
+        data-track-id={trackKey ? `${trackKey}:main` : undefined}
+      >
         {activeImage ? (
           isVideo(activeImage) ? (
             <video
@@ -63,14 +69,17 @@ export default function JaImageGallery({ primary, gallery, alt, categoryLabel, b
         )}
       </div>
 
+      {trackKey && <ClickStat id={`${trackKey}:main`} />}
+
       {allImages.length > 1 && (
         <div className="mt-4 grid grid-cols-5 gap-2">
           {allImages.map((img, idx) => (
+            <div key={`${img}-${idx}`}>
             <button
-              key={`${img}-${idx}`}
+              data-track-id={trackKey ? `${trackKey}:img:${idx + 1}` : undefined}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`relative aspect-square overflow-hidden border-2 transition ${
+              className={`relative block aspect-square w-full overflow-hidden border-2 transition ${
                 idx === activeIdx ? 'border-gold-500' : 'border-neutral-200 hover:border-gold-300'
               }`}
             >
@@ -85,6 +94,8 @@ export default function JaImageGallery({ primary, gallery, alt, categoryLabel, b
                 <Image src={img} alt={productImageAlt(alt, categoryLabel, idx + 1)} fill sizes="120px" className="object-cover" />
               )}
             </button>
+            {trackKey && <ClickStat id={`${trackKey}:img:${idx + 1}`} compact />}
+            </div>
           ))}
         </div>
       )}
