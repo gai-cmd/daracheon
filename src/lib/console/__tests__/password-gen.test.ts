@@ -9,15 +9,20 @@ describe('generatePassword', () => {
   it('10,000번 모두 20자이고 소문자·대문자·숫자·기호가 1자 이상, 허용 문자 밖 문자 없음', () => {
     const allowed = new Set(PASSWORD_CHARSET);
     const symbols = new Set(PASSWORD_SYMBOLS);
+    // Check with plain conditions and assert once: ~300k expect() calls made this exceed the 5s timeout on slow CI runners.
+    const bad: string[] = [];
     for (let i = 0; i < 10_000; i++) {
       const pw = generatePassword();
-      expect(pw).toHaveLength(20);
-      expect(pw).toMatch(/[a-z]/);
-      expect(pw).toMatch(/[A-Z]/);
-      expect(pw).toMatch(/[0-9]/);
-      expect([...pw].some((c) => symbols.has(c))).toBe(true);
-      for (const c of pw) expect(allowed.has(c)).toBe(true);
+      const ok =
+        pw.length === 20 &&
+        /[a-z]/.test(pw) &&
+        /[A-Z]/.test(pw) &&
+        /[0-9]/.test(pw) &&
+        [...pw].some((c) => symbols.has(c)) &&
+        [...pw].every((c) => allowed.has(c));
+      if (!ok) bad.push(pw);
     }
+    expect(bad).toEqual([]);
   });
 
   it('난수원으로 crypto.getRandomValues 를 쓴다', () => {
