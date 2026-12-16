@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readSingleUncached, readDataSafe, readDataUncached } from '@/lib/db';
 import JsonLd from '@/components/ui/JsonLd';
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     '베트남 침향 농장 영상', '하띤 침향 영상',
     '침향 미디어', '침향 갤러리', '침향 보도자료',
   ],
-  alternates: { canonical: 'https://zoellife.com/media' },
+  alternates: withHreflang('https://zoellife.com/media'),
   openGraph: {
     type: 'website',
     url: 'https://zoellife.com/media',

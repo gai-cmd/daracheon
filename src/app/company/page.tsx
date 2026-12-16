@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { readDataSafe, readSingleSafe, readSingleUncached } from '@/lib/db';
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     '베트남 침향 회사', '하띤 침향 회사',
     '대라천 문의', '대라천 FAQ', '침향 문의',
   ],
-  alternates: { canonical: 'https://zoellife.com/company' },
+  alternates: withHreflang('https://zoellife.com/company'),
   openGraph: {
     type: 'website',
     title: '회사소개 — 조엘라이프(주) ZOEL LIFE',

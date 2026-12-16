@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readDataSafe } from '@/lib/db';
 import type { Product } from '@/data/products';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ['베트남 침향', '베트남산 침향', '베트남 침향 농장', '하띤 침향', '베트남 침향 구별', '아갈로차 침향', 'Aquilaria agallocha Roxburgh', '베트남 침향 가격'],
-  alternates: { canonical: `${SITE_URL}${VIETNAM_AGARWOOD.path}` },
+  alternates: withHreflang(`${SITE_URL}${VIETNAM_AGARWOOD.path}`),
   openGraph: pageOpenGraph({
     path: VIETNAM_AGARWOOD.path,
     title: `${TITLE} | 대라천 '참'침향`,

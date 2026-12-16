@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/ui/JsonLd';
 import styles from '@/app/naver-live/page.module.css';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: 'NAVERショッピングライブ',
   description:
     '大羅天沈香のNAVERショッピングライブ（韓国NAVERのライブコマース）定期放送の番組表です。毎回19時（韓国時間）、NAVERショッピングライブでお会いしましょう。',
-  alternates: { canonical: `${SITE_URL}/ja/naver-live` },
+  alternates: withHreflang(`${SITE_URL}/ja/naver-live`),
   openGraph: { locale: 'ja_JP', type: 'website', url: `${SITE_URL}/ja/naver-live`, title: 'NAVERショッピングライブ | 大羅天沈香' },
 };
 

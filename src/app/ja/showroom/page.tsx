@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     'ベトナム 沈香 展示館', 'ドンナイ 大羅天', 'アオザイ姿のガイド', '沈香 香り体験',
     'Daeracheon Agarwood Showroom', '大羅天 沈香 展示場', 'ショールーム',
   ],
-  alternates: { canonical: `${JA_SITE_URL}/showroom` },
+  alternates: withHreflang(`${JA_SITE_URL}/showroom`),
   openGraph: {
     type: 'article',
     title: '大羅天「眞」沈香ショールーム — 千年の香りを直接体験',

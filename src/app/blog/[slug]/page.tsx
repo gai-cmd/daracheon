@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import BodyImageClicks from '@/components/analytics/BodyImageClicks';
 import ClickStat from '@/components/analytics/ClickStat';
@@ -144,7 +145,7 @@ export async function generateMetadata({
     description,
     keywords: post.seoKeywords ?? post.tags,
     ...(allowDraft ? { robots: { index: false, follow: false } } : {}),
-    alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
+    alternates: withHreflang(`${SITE_URL}/blog/${post.slug}`),
     openGraph: {
       type: 'article',
       url: `${SITE_URL}/blog/${post.slug}`,

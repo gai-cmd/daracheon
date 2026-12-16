@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readDataSafe, readSingleSafe } from '@/lib/db';
 import type { Product } from '@/data/products';
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     '25년산 침향', '베트남 직영 침향', '정품 침향',
     'Aquilaria agallocha Roxburgh 제품',
   ],
-  alternates: { canonical: 'https://zoellife.com/products' },
+  alternates: withHreflang('https://zoellife.com/products'),
   openGraph: {
     type: 'website',
     title: '제품 소개 — 대라천 침향 제품 라인업',

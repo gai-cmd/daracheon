@@ -10,7 +10,10 @@ import { JA_PREFIX, jaHref } from './href';
 
 type Entry = MetadataRoute.Sitemap[number];
 
+let cachedJaPaths: Set<string> | null = null;
+
 function availableJaPaths(): Set<string> {
+  if (cachedJaPaths) return cachedJaPaths;
   const paths = new Set<string>();
   for (const p of jaProducts as Array<{ slug?: string; published?: boolean }>) {
     if (p.slug && p.published !== false) paths.add(`/products/${canonicalProductSlug(p.slug)}`);
@@ -21,22 +24,32 @@ function availableJaPaths(): Set<string> {
   for (const c of jaBlogCategories as Array<{ id?: string }>) {
     if (c.id) paths.add(`/blog/category/${c.id}`);
   }
+  cachedJaPaths = paths;
   return paths;
 }
 
 // 동적 세그먼트가 있는 접두사 — 개별 항목이 일본어 데이터에 있을 때만 대응 URL 로 본다.
 const DYNAMIC_PREFIXES = ['/products/', '/blog/'];
 
+/**
+ * The /ja path of a Korean path, or null when there is no Japanese version.
+ * Shared by the sitemap and the per-page hreflang links so both always pair the same pages.
+ */
+export function japanesePathOf(koPath: string): string | null {
+  const jaPath = jaHref(koPath);
+  if (!jaPath.startsWith(JA_PREFIX)) return null;
+  if (DYNAMIC_PREFIXES.some((p) => koPath.startsWith(p)) && !availableJaPaths().has(koPath)) return null;
+  return jaPath;
+}
+
 export function withJapaneseAlternates(entries: MetadataRoute.Sitemap, baseUrl: string): MetadataRoute.Sitemap {
-  const dynamicAvailable = availableJaPaths();
   const jaEntries: Entry[] = [];
 
   const out = entries.map((entry) => {
     if (!entry.url.startsWith(baseUrl)) return entry;
     const path = entry.url.slice(baseUrl.length) || '/';
-    const jaPath = jaHref(path);
-    if (!jaPath.startsWith(JA_PREFIX)) return entry;
-    if (DYNAMIC_PREFIXES.some((p) => path.startsWith(p)) && !dynamicAvailable.has(path)) return entry;
+    const jaPath = japanesePathOf(path);
+    if (!jaPath) return entry;
 
     const jaUrl = `${baseUrl}${jaPath}`;
     const alternates = {

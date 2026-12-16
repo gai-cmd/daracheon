@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readSingleUncached } from '@/lib/db';
 import JsonLd from '@/components/ui/JsonLd';
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     '침향 수지 유도 시기', '성숙 침향나무', '아갈로차 수지 축적',
     '확인 가능한 침향', '추적 가능한 침향', '침향 이력 관리',
   ],
-  alternates: { canonical: 'https://zoellife.com/brand-story' },
+  alternates: withHreflang('https://zoellife.com/brand-story'),
   openGraph: {
     type: 'article',
     title: BRAND_HUB_OG_TITLE,

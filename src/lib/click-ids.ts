@@ -26,6 +26,7 @@ export const SURFACE_LABELS: Record<string, string> = {
   'home-yt': '홈 · 유튜브',
   'home-ch': '홈 · 공식 채널 영상',
   'home-ig': '홈 · 인스타그램',
+  'home-prod': '홈 · 대표 제품',
   products: '제품 목록',
   product: '제품 상세',
   'product-related': '제품 상세 · 관련 제품',
@@ -66,6 +67,7 @@ export function describeClickId(id: string): ClickIdInfo {
     case 'home':
       if (a === 'yt') return out('home-yt', b, '', yt(b));
       if (a === 'ch') return out('home-ch', b, '', yt(b));
+      if (a === 'prod') return out('home-prod', b, '', `${pre}/products/${b}`);
       return out('home-ig', b);
     case 'products':
       return out('products', a, '', `${pre}/products/${a}`);

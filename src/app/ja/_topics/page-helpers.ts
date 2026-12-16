@@ -1,4 +1,5 @@
 // 일본어 허브 페이지 공용 — 제품 매핑과 메타데이터(og:locale ja_JP, /ja canonical).
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import type { Product } from '@/data/products';
 import type { TopicProduct } from '@/components/seo/TopicHub';
@@ -36,7 +37,7 @@ export function jaTopicMetadata(input: {
     title: { absolute: input.title },
     description: input.description,
     keywords: input.keywords,
-    alternates: { canonical: `${SITE_URL}${path}` },
+    alternates: withHreflang(`${SITE_URL}${path}`),
     openGraph: {
       ...pageOpenGraph({ path, title: input.ogTitle, description: input.description, image: input.image }),
       siteName: '大羅天 ZOEL LIFE',

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
@@ -102,7 +103,7 @@ export const metadata: Metadata = {
     'テレビショッピング 番組表', '沈香 放送スケジュール', '沈香 見逃し配信',
     '沈香 ライブ放送', '沈香 生放送',
   ],
-  alternates: { canonical: `${SITE_URL}/ja/home-shopping` },
+  alternates: withHreflang(`${SITE_URL}/ja/home-shopping`),
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/ja/home-shopping`,

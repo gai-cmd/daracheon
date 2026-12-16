@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,7 +20,7 @@ const GUIDE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: '製品詳細 · お召し上がり方ガイド | 大羅天「眞」沈香' },
   description: GUIDE_DESCRIPTION,
-  alternates: { canonical: `${JA_SITE_URL}/guide` },
+  alternates: withHreflang(`${JA_SITE_URL}/guide`),
   openGraph: {
     type: 'website',
     url: `${JA_SITE_URL}/guide`,

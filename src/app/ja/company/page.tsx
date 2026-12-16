@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     'ベトナム沈香 会社', 'ハティン 沈香 会社',
     '大羅天 お問い合わせ', '大羅天 FAQ', '沈香 お問い合わせ',
   ],
-  alternates: { canonical: `${SITE_URL}/ja/company` },
+  alternates: withHreflang(`${SITE_URL}/ja/company`),
   openGraph: {
     type: 'website',
     title: '会社概要 — 株式会社 ZOEL LIFE',

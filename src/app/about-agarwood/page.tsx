@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readSingleUncached } from '@/lib/db';
 import JsonLd from '@/components/ui/JsonLd';
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     // 브랜드
     '대라천', 'ZOEL LIFE', '조엘라이프',
   ],
-  alternates: { canonical: 'https://zoellife.com/about-agarwood' },
+  alternates: withHreflang('https://zoellife.com/about-agarwood'),
   openGraph: {
     type: 'article',
     // og:title 은 템플릿이 적용되지 않는다 — 40자 이내(네이버 가이드).

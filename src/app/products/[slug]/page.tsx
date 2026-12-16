@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import Image from 'next/image';
 import ClickStat from '@/components/analytics/ClickStat';
 import Link from 'next/link';
@@ -82,7 +83,7 @@ export async function generateMetadata(
     description,
     // self-canonical — 없으면 상위 products/layout·루트 canonical 을 상속해
     // 모든 제품 상세가 목록/홈으로 정규화되어 색인에서 탈락한다.
-    alternates: { canonical: url },
+    alternates: withHreflang(url),
     // 루트 openGraph 는 deep-merge 되지 않고 통째로 대체되므로 url/type/siteName/locale 을 명시.
     openGraph: {
       type: 'website',

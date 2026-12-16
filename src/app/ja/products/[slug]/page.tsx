@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import Image from 'next/image';
 import ClickStat from '@/components/analytics/ClickStat';
 import Link from 'next/link';
@@ -82,7 +83,7 @@ export async function generateMetadata(
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: withHreflang(url),
     openGraph: {
       type: 'website',
       url,

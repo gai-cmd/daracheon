@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -43,7 +44,7 @@ function buildMetadata(canonical: string, pageSuffix: string): Metadata {
     '침향 농장',
     '침향 지식',
   ],
-  alternates: { canonical },
+  alternates: withHreflang(canonical),
   openGraph: {
     type: 'website',
     url: canonical,

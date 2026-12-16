@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   INDEXNOW_ENDPOINT,
+  INDEXNOW_SHARED_ENDPOINT,
   INDEXNOW_HOST,
   INDEXNOW_KEY,
   INDEXNOW_MAX_URLS,
@@ -96,16 +97,18 @@ describe('notifyIndexNow', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('production 에서는 네이버 엔드포인트로 JSON 을 POST 한다', async () => {
+  it('production 에서는 네이버와 IndexNow 공용 엔드포인트로 같은 JSON 을 POST 한다', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.stubEnv('VERCEL_ENV', 'production');
     await notifyIndexNow(['/blog/a', '/blog']);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe(INDEXNOW_ENDPOINT);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls.map(([u]) => u)).toEqual([INDEXNOW_ENDPOINT, INDEXNOW_SHARED_ENDPOINT]);
     expect(INDEXNOW_ENDPOINT).toBe('https://searchadvisor.naver.com/indexnow');
+    expect(INDEXNOW_SHARED_ENDPOINT).toBe('https://api.indexnow.org/indexnow');
+    expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body);
+    const [, init] = fetchMock.mock.calls[0];
     expect(init.method).toBe('POST');
     expect(init.headers['Content-Type']).toBe('application/json; charset=utf-8');
     expect(init.signal).toBeInstanceOf(AbortSignal);
@@ -122,7 +125,7 @@ describe('notifyIndexNow', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.stubEnv('VERCEL_ENV', 'production');
     await expect(notifyIndexNow(['/blog/a'])).resolves.toBeUndefined();
-    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledTimes(2);
   });
 
   it('4xx 응답에도 예외를 던지지 않는다', async () => {
@@ -130,6 +133,6 @@ describe('notifyIndexNow', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.stubEnv('VERCEL_ENV', 'production');
     await expect(notifyIndexNow(['/blog/a'])).resolves.toBeUndefined();
-    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledTimes(2);
   });
 });

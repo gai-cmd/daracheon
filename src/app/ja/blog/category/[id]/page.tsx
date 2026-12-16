@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -49,7 +50,7 @@ export async function generateMetadata({
   return {
     title: { absolute: `${title}${JA_BRAND_SUFFIX}` },
     description,
-    alternates: { canonical },
+    alternates: withHreflang(canonical),
     ...(isEmpty ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: 'website',

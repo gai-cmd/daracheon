@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { pageOpenGraph } from '@/lib/seo/og';
 import JaLegalPage from './_components/JaLegalPage';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: '利用規約 | 大羅天「眞」沈香' },
   description:
     '株式会社 ZOEL LIFE（大羅天 ZOEL LIFE）が運営する zoellife.com の利用規約です。サービスの利用条件、利用者の義務、会社の義務、免責事項などをご案内します。',
-  alternates: { canonical: 'https://zoellife.com/ja/terms' },
+  alternates: withHreflang('https://zoellife.com/ja/terms'),
   openGraph: {
     ...pageOpenGraph({
       path: '/ja/terms',

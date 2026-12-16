@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     '沈香 樹脂誘導の時期', '成熟した沈香樹', 'アガロチャ 樹脂蓄積',
     '確認できる沈香', '追跡できる沈香', '沈香 履歴管理',
   ],
-  alternates: { canonical: `${SITE_URL}/ja/brand-story` },
+  alternates: withHreflang(`${SITE_URL}/ja/brand-story`),
   openGraph: {
     type: 'article',
     title: BRAND_HUB_OG_TITLE,

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readSingleUncached } from '@/lib/db';
 import JsonLd from '@/components/ui/JsonLd';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     '베트남 침향 전시관', '동나이 대라천', 'Áo dài 도슨트', '침향 시향',
     'Daeracheon Agarwood Showroom', '大羅天 沈香 展示場', '쇼룸',
   ],
-  alternates: { canonical: 'https://zoellife.com/showroom' },
+  alternates: withHreflang('https://zoellife.com/showroom'),
   openGraph: {
     type: 'article',
     title: "대라천 '참'침향 전시장 — 천년의 향기를 직접 체험",

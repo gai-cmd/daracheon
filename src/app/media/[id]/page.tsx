@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
@@ -34,7 +35,7 @@ export async function generateMetadata(
     title: `${item.title} — ${item.source}`,
     description: item.excerpt ?? `${item.source} (${item.date})`,
     robots,
-    alternates: { canonical: `https://zoellife.com/media/${id}` },
+    alternates: withHreflang(`https://zoellife.com/media/${id}`),
     openGraph: item.image ? { images: [item.image] } : undefined,
   };
 }

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readDataSafe } from '@/lib/db';
 import type { Product } from '@/data/products';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ['침향환', '침향단', '침향 환', '침향단 함량', '침향단 먹는법', '침향환 고르는 법', '기보단', '아갈로차 침향'],
-  alternates: { canonical: `${SITE_URL}${AGARWOOD_HWAN.path}` },
+  alternates: withHreflang(`${SITE_URL}${AGARWOOD_HWAN.path}`),
   openGraph: pageOpenGraph({
     path: AGARWOOD_HWAN.path,
     title: OG_TITLE,

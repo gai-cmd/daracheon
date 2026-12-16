@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     '沈香オイル 口コミ', '沈香カプセル 口コミ', '沈香丸 口コミ',
     '沈香丹 口コミ', '沈香線香 口コミ', '沈香水 口コミ', '沈香茶 口コミ',
   ],
-  alternates: { canonical: `${JA_SITE_URL}/reviews` },
+  alternates: withHreflang(`${JA_SITE_URL}/reviews`),
   openGraph: {
     type: 'website',
     url: `${JA_SITE_URL}/reviews`,

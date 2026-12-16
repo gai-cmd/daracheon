@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/ui/JsonLd';
 import FaqSection from '@/components/seo/FaqSection';
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     '東医宝鑑 沈香', '本草綱目 沈香', '郷薬集成方 沈香',
     '大羅天', 'ZOEL LIFE',
   ],
-  alternates: { canonical: 'https://zoellife.com/ja/about-agarwood' },
+  alternates: withHreflang('https://zoellife.com/ja/about-agarwood'),
   openGraph: {
     type: 'article',
     title: TITLE,

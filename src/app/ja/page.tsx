@@ -1,3 +1,5 @@
+import { withHreflang } from '@/lib/ja/alternates';
+import ClickStat from '@/components/analytics/ClickStat';
 import { Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   // (긴 본문은 OG description / FAQ schema / 본문 카피로 보강.)
   description:
     'ベトナムにある5か所の直営農場で25年以上育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる沈香。沈香オイル・沈香丹・沈香水。',
-  alternates: { canonical: '/ja' },
+  alternates: withHreflang('/ja'),
   openGraph: {
     type: 'website',
     locale: 'ja_JP',
@@ -434,7 +436,12 @@ export default async function JaHomePage() {
                   {[0, 1].map((k) =>
                     products.map((p) => (
                       <li key={`${k}-${p.slug}`} className={styles.prodItem} aria-hidden={k === 1 ? true : undefined}>
-                        <Link href={jaHref(`/products/${p.slug}`)} className={styles.prodCard} tabIndex={k === 1 ? -1 : undefined}>
+                        <Link
+                          href={jaHref(`/products/${p.slug}`)}
+                          className={styles.prodCard}
+                          tabIndex={k === 1 ? -1 : undefined}
+                          data-track-id={`ja:home:prod:${p.slug}`}
+                        >
                           <span className={styles.prodThumb}>
                             {/* 이미지 검색(네이버·구글) 노출용으로 제품명을 alt 에 싣는다. 복제 트랙(k=1)은 aria-hidden 이라 중복 낭독 없음 */}
                             <Image
@@ -448,6 +455,7 @@ export default async function JaHomePage() {
                           {productBars?.[p.slug] && <ViewBar {...productBars[p.slug]} />}
                           {p.category && <span className={styles.cardSub}>{jaCategoryLabel(p.category)}</span>}
                           <span className={styles.prodName}>{p.name}</span>
+                          <ClickStat id={`ja:home:prod:${p.slug}`} />
                         </Link>
                       </li>
                     )),

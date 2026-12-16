@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import TopicHub from '@/components/seo/TopicHub';
 import { AGARWOOD_BENEFITS } from '@/content/topics/agarwood-benefits';
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ['침향 효능', '침향효능', '침향의 효과', '침향 효능 논문', '침향 동의보감', '침향 부작용', '침향 주의사항', '아갈로차 침향'],
-  alternates: { canonical: `${SITE_URL}${AGARWOOD_BENEFITS.path}` },
+  alternates: withHreflang(`${SITE_URL}${AGARWOOD_BENEFITS.path}`),
   openGraph: pageOpenGraph({
     path: AGARWOOD_BENEFITS.path,
     title: OG_TITLE,

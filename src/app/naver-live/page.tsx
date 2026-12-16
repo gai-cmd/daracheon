@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/ui/JsonLd';
 import { NAVER_LIVE_SESSIONS, NAVER_LIVE_URL, formatSessionKst } from '@/lib/naver-live';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: '네이버 쇼핑라이브',
   description:
     '대라천 침향 네이버 쇼핑라이브 정규 방송 편성표입니다. 매회 19시, 네이버 쇼핑라이브에서 만나보세요.',
-  alternates: { canonical: `${SITE_URL}/naver-live` },
+  alternates: withHreflang(`${SITE_URL}/naver-live`),
 };
 
 export default function NaverLivePage() {

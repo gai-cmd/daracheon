@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import { Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -23,6 +24,10 @@ import {
   LatestVideo,
   NewsFeed,
 } from './BentoClient';
+import ClickStat from '@/components/analytics/ClickStat';
+import ViewBar from '@/app/ja/_components/ViewBar';
+import { viewBarsByKey } from '@/app/ja/_components/view-metrics';
+import { getKoPageMetricsForAdmin } from '@/lib/ja/admin-metrics';
 import styles from './page.module.css';
 
 /**
@@ -51,7 +56,7 @@ export const metadata: Metadata = {
   // (긴 본문은 OG description / FAQ schema / 본문 카피로 보강.)
   description:
     '베트남 5개 직영 농장에서 25년 이상 기른 학명 Aquilaria agallocha Roxburgh 침향. 침향 오일·침향단·침향수.',
-  alternates: { canonical: '/' },
+  alternates: withHreflang('/'),
 };
 
 // 구조화 데이터의 url 은 미리보기 도메인이 섞이지 않도록 정식 도메인으로 고정한다 (/products 와 동일).
@@ -170,13 +175,15 @@ function Go() {
 }
 
 export default async function HomePage() {
-  const [pagesData, productsRaw, posts, announcement, ytStore] = await Promise.all([
+  const [pagesData, productsRaw, posts, announcement, ytStore, koMetrics] = await Promise.all([
     readSingleSafe<{ aboutAgarwood?: { mediaTab?: MediaTabData }; homeMain?: unknown }>('pages'),
     readDataSafe<ProductLite>('products'),
     // 블로그 최신 발행글 5개 — '새로 올라온 소식' 통합 칸용. 본문은 읽지 않고, 2초 안에 답이 없으면 블로그 카드만 빠진다.
     readLatestPublishedPostsSafe(5),
     readSingleSafe<Partial<Announcement>>('announcement'),
     readSingleSafe<YoutubeStore>(YOUTUBE_STORE),
+    // 관리자 세션이 있을 때만 GA4 지표 (방문자는 null — 대표 제품 바가 그려지지 않는다).
+    getKoPageMetricsForAdmin(),
   ]);
 
   // 어드민 '메인 페이지'에서 저장한 문구·링크·미디어. 저장 전이면 전부 기본값.
@@ -202,6 +209,11 @@ export default async function HomePage() {
 
   // 어드민 제품 목록 순서를 그대로 따른다 — 앞의 5개가 대표 제품.
   const products = productsRaw.filter((p) => p.published !== false && isOwnAsset(p.image)).slice(0, 5);
+  // 대표 제품 타일의 조회수 바 — 관리자에게만, 이 5개 안의 최대 30일 조회수 기준 (일본어 홈과 같은 계산).
+  const productBars = viewBarsByKey(
+    products.map((p) => [p.slug, `/products/${p.slug}`] as const),
+    koMetrics,
+  );
   // 대표 제품 타일은 5개만 흐르므로, 공개 제품 전체를 이름 링크로 한 줄 더 둔다(어드민 순서 그대로).
   const allProductLinks = productNameLinks(productsRaw);
   // 기사 링크는 공지와 같은 검사(사이트 내부 경로·http(s))를 통과한 것만 싣는다.
@@ -373,7 +385,12 @@ export default async function HomePage() {
                   {[0, 1].map((k) =>
                     products.map((p) => (
                       <li key={`${k}-${p.slug}`} className={styles.prodItem} aria-hidden={k === 1 ? true : undefined}>
-                        <Link href={`/products/${p.slug}`} className={styles.prodCard} tabIndex={k === 1 ? -1 : undefined}>
+                        <Link
+                          href={`/products/${p.slug}`}
+                          className={styles.prodCard}
+                          tabIndex={k === 1 ? -1 : undefined}
+                          data-track-id={`ko:home:prod:${p.slug}`}
+                        >
                           <span className={styles.prodThumb}>
                             {/* 이미지 검색(네이버·구글) 노출용으로 제품명을 alt 에 싣는다. 복제 트랙(k=1)은 aria-hidden 이라 중복 낭독 없음 */}
                             <Image
@@ -384,8 +401,10 @@ export default async function HomePage() {
                               style={{ objectFit: 'cover' }}
                             />
                           </span>
+                          {productBars?.[p.slug] && <ViewBar {...productBars[p.slug]} locale="ko" />}
                           {p.category && <span className={styles.cardSub}>{p.category}</span>}
                           <span className={styles.prodName}>{p.name}</span>
+                          <ClickStat id={`ko:home:prod:${p.slug}`} />
                         </Link>
                       </li>
                     )),

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: '제품상세 · 복용 가이드',
   description: GUIDE_DESCRIPTION,
   // self-canonical — 없으면 루트 홈 canonical 을 상속해 홈 중복으로 색인된다.
-  alternates: { canonical: `${SITE_URL}/guide` },
+  alternates: withHreflang(`${SITE_URL}/guide`),
   openGraph: pageOpenGraph({
     path: '/guide',
     title: '제품상세 · 복용 가이드 | 대라천 침향',

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/ui/JsonLd';
 import { SITE_URL } from '@/lib/seo/image';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: '画像のご利用について | 大羅天「眞」沈香' },
   description:
     'zoellife.com に掲載している写真・動画などの画像の著作権の帰属、利用条件、使用許可のお問い合わせ方法をご案内します。',
-  alternates: { canonical: PAGE_URL },
+  alternates: withHreflang(PAGE_URL),
   openGraph: {
     ...pageOpenGraph({
       path: '/ja/image-license',

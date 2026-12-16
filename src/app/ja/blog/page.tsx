@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -32,7 +33,7 @@ export async function generateMetadata({ searchParams }: BlogSearchParams): Prom
     description:
       '大羅天 ZOEL LIFE の沈香ブログ（沈香コラム）。ベトナム・ハティンの直営農場の生産記録、沈香の効能と使い方、本物の沈香を見極めるための知識をまとめて公開しています。',
     keywords: ['大羅天 ブログ', 'ZOEL LIFE ブログ', '沈香 ブログ', '沈香 コラム', '沈香 効能', '沈香 農場', '沈香 知識'],
-    alternates: { canonical },
+    alternates: withHreflang(canonical),
     openGraph: {
       type: 'website',
       url: canonical,

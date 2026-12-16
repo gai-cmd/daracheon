@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readDataSafe, readDataUncached, readSingleSafe } from '@/lib/db';
 import TopicLinks, { type TopicLink } from '@/components/seo/TopicLinks';
@@ -100,7 +101,7 @@ export const metadata: Metadata = {
     '홈쇼핑 편성표', '침향 방송 편성표', '침향 다시보기',
     '침향 라이브 방송', '침향 생방송',
   ],
-  alternates: { canonical: 'https://zoellife.com/home-shopping' },
+  alternates: withHreflang('https://zoellife.com/home-shopping'),
   openGraph: {
     type: 'website',
     url: 'https://zoellife.com/home-shopping',

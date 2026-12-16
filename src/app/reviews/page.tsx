@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     '침향단 후기', '침향 선향 후기', '침향수 후기', '침향차 후기',
     '침향 추천 후기',
   ],
-  alternates: { canonical: 'https://zoellife.com/reviews' },
+  alternates: withHreflang('https://zoellife.com/reviews'),
   openGraph: {
     type: 'website',
     url: 'https://zoellife.com/reviews',

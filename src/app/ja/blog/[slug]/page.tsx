@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import BodyImageClicks from '@/components/analytics/BodyImageClicks';
 import ClickStat from '@/components/analytics/ClickStat';
@@ -89,7 +90,7 @@ export async function generateMetadata({
     title: jaBlogMetaTitle(post),
     description,
     keywords: post.seoKeywords ?? post.tags,
-    alternates: { canonical: url },
+    alternates: withHreflang(url),
     openGraph: {
       type: 'article',
       url,

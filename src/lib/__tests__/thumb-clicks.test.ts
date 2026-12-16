@@ -212,6 +212,8 @@ describe('tagged surfaces (AC-3)', () => {
     ['../../app/ja/media/_components/MediaGallery.tsx', 'ja', ['media:video']],
     ['../../app/media/FieldJournal.tsx', 'ko', ['media:field']],
     ['../../app/ja/media/_components/FieldJournal.tsx', 'ja', ['media:field']],
+    ['../../app/page.tsx', 'ko', ['home:prod']],
+    ['../../app/ja/page.tsx', 'ja', ['home:prod']],
   ])('%s tags its thumbnails and shows their clicks (REQ-6)', (file, loc, surfaces) => {
     const s = src(file);
     for (const surface of surfaces) {
@@ -271,6 +273,7 @@ describe('admin click list (AC-7)', () => {
     ['ko:feed:yt:abc', 'ko', 'feed', 'abc', '유튜브', 'https://www.youtube.com/watch?v=abc'],
     ['ja:feed:blog:my-post', 'ja', 'feed', 'my-post', '블로그', '/ja/blog/my-post'],
     ['ko:home:ig:123', 'ko', 'home-ig', '123', '', null],
+    ['ja:home:prod:oil', 'ja', 'home-prod', 'oil', '', '/ja/products/oil'],
     ['ko:products:oil', 'ko', 'products', 'oil', '', '/products/oil'],
     ['ja:product:oil:main', 'ja', 'product', 'oil', '대표 이미지', '/ja/products/oil'],
     ['ko:product:oil:img:3', 'ko', 'product', 'oil', '갤러리 3번', '/products/oil'],
@@ -289,5 +292,15 @@ describe('admin click list (AC-7)', () => {
     expect(page).toContain("fetch('/api/admin/click-stats'");
     expect(page).toContain('describeClickId');
     expect(src('../../components/admin/AdminSidebar.tsx')).toContain("href: '/admin/clicks'");
+  });
+});
+
+describe('home product rail view bars (AC-3)', () => {
+  const src = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+  it('the Korean home shows product view bars to admins only, like the Japanese home', () => {
+    const s = src('../../app/page.tsx');
+    expect(s).toContain('getKoPageMetricsForAdmin()');
+    expect(s).not.toContain('getKoPageMetrics(');
+    expect(s).toContain('<ViewBar {...productBars[p.slug]} locale="ko" />');
   });
 });

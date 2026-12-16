@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     '25年熟成 沈香', 'ベトナム 直営農場 沈香', '正規品 沈香',
     'Aquilaria agallocha Roxburgh',
   ],
-  alternates: { canonical: `${JA_SITE_URL}/products` },
+  alternates: withHreflang(`${JA_SITE_URL}/products`),
   openGraph: {
     type: 'website',
     title: '製品紹介 — 大羅天 沈香製品ラインアップ',

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { pageOpenGraph } from '@/lib/seo/og';
 import JaLegalPage from '../terms/_components/JaLegalPage';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: '個人情報保護方針 | 大羅天「眞」沈香' },
   description:
     '株式会社 ZOEL LIFE（大羅天 ZOEL LIFE）の個人情報保護方針です。zoellife.com 利用者の個人情報の収集・利用・保管・破棄についてご案内します。',
-  alternates: { canonical: 'https://zoellife.com/ja/privacy' },
+  alternates: withHreflang('https://zoellife.com/ja/privacy'),
   openGraph: {
     ...pageOpenGraph({
       path: '/ja/privacy',

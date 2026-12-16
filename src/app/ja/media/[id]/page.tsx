@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
@@ -31,7 +32,7 @@ export async function generateMetadata(
   return {
     title: `${item.title} — ${item.source}`,
     description: item.excerpt ?? `${item.source} (${item.date})`,
-    alternates: { canonical: `${SITE_URL}/ja/media/${id}` },
+    alternates: withHreflang(`${SITE_URL}/ja/media/${id}`),
     openGraph: { locale: 'ja_JP', type: 'article', ...(item.image ? { images: [item.image] } : {}) },
   };
 }

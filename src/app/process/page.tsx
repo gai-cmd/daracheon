@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { readSingleSafe } from '@/lib/db';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     '대라천 농장', 'ZOEL LIFE 농장',
     '원산지 침향', 'CITES 침향', 'Aquilaria agallocha Roxburgh 농장',
   ],
-  alternates: { canonical: 'https://zoellife.com/process' },
+  alternates: withHreflang('https://zoellife.com/process'),
   openGraph: {
     type: 'article',
     url: 'https://zoellife.com/process',

@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readDataUncached } from '@/lib/db';
 import { readJaSingle, readJaList } from '@/lib/ja/data';
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     'ベトナム 沈香農場 動画', 'ハティン 沈香 動画',
     '沈香 メディア', '沈香 ギャラリー', '沈香 メディア掲載',
   ],
-  alternates: { canonical: `${SITE_URL}/ja/media` },
+  alternates: withHreflang(`${SITE_URL}/ja/media`),
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/ja/media`,

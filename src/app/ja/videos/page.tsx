@@ -1,3 +1,4 @@
+import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import { readSingleSafe } from '@/lib/db';
 import { resolveHomeMain } from '@/lib/home-main';
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${SITE_URL}/ja/videos` },
+  alternates: withHreflang(`${SITE_URL}/ja/videos`),
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/ja/videos`,
