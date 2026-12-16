@@ -170,3 +170,46 @@ export function getJaPageMetrics(): Promise<JaPageMetrics | null> {
 export function getKoPageMetrics(): Promise<JaPageMetrics | null> {
   return getPageMetrics(KO_SOURCE);
 }
+
+// ── SPEC-20261216-page-summary: admin-only site total and per-page list ──
+
+export type SummaryLocale = 'ja' | 'ko';
+
+export interface PageSummaryRow extends JaPageMetric {
+  path: string;
+}
+
+export interface PageSummary {
+  locale: SummaryLocale;
+  total: JaPageMetric;
+  pageCount: number;
+  pages: PageSummaryRow[];
+}
+
+const KO_SUMMARY_EXCLUDE = ['/ja', '/admin', '/api', '/partner', '/console'];
+export const SUMMARY_TOP = 100;
+
+const under = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+
+/** Which paths count toward a locale's total: /ja for ja; everything else but admin/internal areas for ko. */
+export function isSummaryPath(locale: SummaryLocale, path: string): boolean {
+  if (!path.startsWith('/')) return false;
+  if (locale === 'ja') return under(path, '/ja');
+  return !KO_SUMMARY_EXCLUDE.some((p) => under(path, p));
+}
+
+/** Sum every matching path and keep the top rows by 30-day views (then cumulative views, then path). */
+export function summarizePages(metrics: JaPageMetrics, locale: SummaryLocale, top = SUMMARY_TOP): PageSummary {
+  const total: JaPageMetric = { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 };
+  const rows: PageSummaryRow[] = [];
+  for (const [path, m] of Object.entries(metrics)) {
+    if (!isSummaryPath(locale, path)) continue;
+    total.pv30 += m.pv30;
+    total.ai30 += m.ai30;
+    total.pvAll += m.pvAll;
+    total.aiAll += m.aiAll;
+    rows.push({ path, ...m });
+  }
+  rows.sort((a, b) => b.pv30 - a.pv30 || b.pvAll - a.pvAll || a.path.localeCompare(b.path));
+  return { locale, total, pageCount: rows.length, pages: rows.slice(0, top) };
+}

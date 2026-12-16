@@ -54,7 +54,9 @@ export default function ViewBar({ ratio, pv30, ai30, pvAll, aiAll, locale = 'ja'
           letterSpacing: '0.02em',
         }}
       >
-        {ko ? `30일 ${fmt(pv30)} PV · AI 유입 ${fmt(ai30)}` : `30日 ${fmt(pv30)} PV · AI流入 ${fmt(ai30)}`}
+        {ko
+          ? `30일 ${fmt(pv30)} PV · 누적 ${fmt(pvAll)} · AI 유입 ${fmt(ai30)}`
+          : `30日 ${fmt(pv30)} PV · 累計 ${fmt(pvAll)} · AI流入 ${fmt(ai30)}`}
       </div>
     </div>
   );

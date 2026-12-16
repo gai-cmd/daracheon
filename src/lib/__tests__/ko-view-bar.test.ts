@@ -18,7 +18,7 @@ const M = { pv30: 1234, ai30: 5, pvAll: 9000, aiAll: 7 };
 describe('ViewBar locale ko (AC-2)', () => {
   it('uses Korean wording and the Korean since date', () => {
     const out = renderToStaticMarkup(createElement(ViewBar, { ratio: 0.5, ...M, locale: 'ko' }));
-    expect(out).toContain('30일 1,234 PV · AI 유입 5');
+    expect(out).toContain('30일 1,234 PV · 누적 9,000 · AI 유입 5');
     expect(out).toContain(`title="누적 9,000 PV · AI 유입 7 (${KO_METRICS_SINCE}~)"`);
     expect(out).toContain('width:50%');
   });
@@ -28,7 +28,7 @@ describe('Korean page stat pill (AC-3)', () => {
   it('uses Korean wording and stays off /ja', () => {
     const out = renderToStaticMarkup(createElement(PageStatPill, { m: M, locale: 'ko' }));
     expect(out).toContain('이 페이지');
-    expect(out).toContain('30일 1,234 PV · AI 유입 5');
+    expect(out).toContain('30일 1,234 PV · 누적 9,000 · AI 유입 5');
     expect(out).toContain(`(${KO_METRICS_SINCE}~)`);
     expect(isKoStatPath('/products')).toBe(true);
     expect(isKoStatPath('/japan')).toBe(true);
@@ -39,7 +39,7 @@ describe('Korean page stat pill (AC-3)', () => {
     nav.pathname = '/ja/products/';
     const out = renderToStaticMarkup(createElement(PageStat, { metrics: { '/ja/products': M } }));
     expect(out).toContain('このページ');
-    expect(out).toContain('30日 1,234 PV · AI流入 5');
+    expect(out).toContain('30日 1,234 PV · 累計 9,000 · AI流入 5');
   });
 });
 

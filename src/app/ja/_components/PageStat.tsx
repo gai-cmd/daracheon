@@ -43,11 +43,13 @@ export function PageStatPill({ m, locale = 'ja' }: { m: JaPageMetric; locale?: '
     >
       {ko ? (
         <>
-          <span style={{ color: '#c9a84c' }}>이 페이지</span> 30일 {fmt(m.pv30)} PV · AI 유입 {fmt(m.ai30)}
+          <span style={{ color: '#c9a84c' }}>이 페이지</span> 30일 {fmt(m.pv30)} PV · 누적 {fmt(m.pvAll)} · AI 유입{' '}
+          {fmt(m.ai30)}
         </>
       ) : (
         <>
-          <span style={{ color: '#c9a84c' }}>このページ</span> 30日 {fmt(m.pv30)} PV · AI流入 {fmt(m.ai30)}
+          <span style={{ color: '#c9a84c' }}>このページ</span> 30日 {fmt(m.pv30)} PV · 累計 {fmt(m.pvAll)} · AI流入{' '}
+          {fmt(m.ai30)}
         </>
       )}
       <style>{`

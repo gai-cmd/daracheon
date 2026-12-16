@@ -11,6 +11,7 @@ import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analytics/GoogleTagManager';
 import QrBeacon from '@/components/analytics/QrBeacon';
 import KoPageStat from '@/components/layout/KoPageStat';
+import AdminPageSummary from '@/components/layout/AdminPageSummary';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { readDataSafe, readSingleSafe } from '@/lib/db';
@@ -399,6 +400,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <NaverLivePopup />
           {/* SPEC-20261216-ko-view-bar: 관리자 세션일 때만 /api/admin/page-stat 이 현재 경로 1건을 돌려준다. */}
           <KoPageStat />
+          {/* SPEC-20261216-page-summary: 관리자에게만 언어판 전체 합계·페이지 목록을 '이 페이지' 위에 고정한다. */}
+          <AdminPageSummary />
         </ChromeGate>
         {/* Vercel Analytics + Speed Insights — 실제 사용자 LCP/CLS/INP 수집.
             DNT 자동 존중. 환경변수 없이도 동작 (Vercel 대시보드에서 확인). */}

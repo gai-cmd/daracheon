@@ -16,7 +16,7 @@ describe('ViewBar', () => {
     expect(out).toContain('data-view-bar');
     expect(out).toContain('width:50%');
     expect(out).toContain('#c9a84c');
-    expect(out).toContain('30日 5 PV · AI流入 2');
+    expect(out).toContain('30日 5 PV · 累計 8 · AI流入 2');
     expect(out).toContain(`title="累計 8 PV · AI流入 3（${JA_METRICS_SINCE}〜）"`);
   });
 
@@ -28,7 +28,7 @@ describe('ViewBar', () => {
     const big = renderToStaticMarkup(
       createElement(ViewBar, { ratio: 1, pv30: 1234, ai30: 12, pvAll: 2345, aiAll: 30 }),
     );
-    expect(big).toContain('30日 1,234 PV · AI流入 12');
+    expect(big).toContain('30日 1,234 PV · 累計 2,345 · AI流入 12');
     expect(big).toContain('width:100%');
   });
 });
