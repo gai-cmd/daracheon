@@ -297,7 +297,10 @@ export async function fetchJaPageMetrics(opts: {
   prefix: string;
   since: string;
   aiSourcePattern: string;
+  /** rows per report (path x date range). Default 1000. */
+  limit?: number;
 }): Promise<Ga4JaPageMetricsReport> {
+  const limit = opts.limit ?? 1000;
   // dateRanges 가 2개면 GA4 는 행마다 dateRange 차원(date_range_0, date_range_1)을 끝에 붙인다.
   const dateRanges: DateRange[] = [
     { startDate: '30daysAgo', endDate: 'yesterday' },
@@ -313,7 +316,7 @@ export async function fetchJaPageMetrics(opts: {
       metrics: [{ name: 'screenPageViews' }],
       dateRanges,
       dimensionFilter: beginsWith('pagePath'),
-      limit: 1000,
+      limit,
     }),
     runReport({
       dimensions: [{ name: 'landingPage' }],
@@ -332,7 +335,7 @@ export async function fetchJaPageMetrics(opts: {
           ],
         },
       },
-      limit: 1000,
+      limit,
     }),
   ]);
 

@@ -5,6 +5,8 @@ import JsonLd from '@/components/ui/JsonLd';
 import ProductsPageClient from './ProductsPageClient';
 import styles from './page.module.css';
 import TopicLinks from '@/components/seo/TopicLinks';
+import { metricsByKey } from '@/app/ja/_components/view-metrics';
+import { getKoPageMetrics } from '@/lib/ja/page-metrics';
 
 export const dynamic = 'force-dynamic';
 
@@ -218,10 +220,11 @@ export default async function ProductsPage() {
   // *Safe = unstable_cache(태그 db:<file>) + LKG/seed 폴백. admin 저장(재고/공개 토글
   // 포함)은 writeData 가 revalidateTag 를 동기 호출하므로 즉시 반영된다. 앱 외부 시드
   // 스크립트로 blob 을 직접 갱신한 경우에만 최대 300s 지연 → /api/admin/revalidate-pages.
-  const [dbProducts, dbCategories, pagesData] = await Promise.all([
+  const [dbProducts, dbCategories, pagesData, pageMetrics] = await Promise.all([
     readDataSafe<Product>('products'),
     readDataSafe<ProductCategory>('productCategories'),
     readSingleSafe<{ products?: { hero?: ProductsHero } }>('pages'),
+    getKoPageMetrics(),
   ]);
   const productsHero: ProductsHero = { ...DEFAULT_PRODUCTS_HERO, ...pagesData?.products?.hero };
 
@@ -277,7 +280,15 @@ export default async function ProductsPage() {
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       {/* Hero(탭 포함) + 제품 그리드 — 클라이언트 컴포넌트 */}
-      <ProductsPageClient products={products} productCategories={productCategories} hero={productsHero} />
+      <ProductsPageClient
+        products={products}
+        productCategories={productCategories}
+        hero={productsHero}
+        viewMetrics={metricsByKey(
+          products.map((p) => [p.slug, `/products/${p.slug}`] as const),
+          pageMetrics,
+        )}
+      />
       <TopicLinks
         title="침향 제품, 고르기 전에 읽어 보세요"
         links={[

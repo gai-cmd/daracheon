@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import type { BlogCategory } from '@/types/blog';
 import type { BlogPostListItem } from '@/lib/blog/store';
+import ViewBar, { type ViewBarProps } from '@/app/ja/_components/ViewBar';
 
 interface BlogCardProps {
   // 카드는 본문을 쓰지 않는다 — 본문 없는 목록용 글도 받는다.
   post: BlogPostListItem;
   category?: BlogCategory;
+  // GA4 지표가 있을 때만 넘긴다 (SPEC-20261216-ko-view-bar). 없으면 바를 그리지 않는다.
+  metrics?: ViewBarProps;
 }
 
-export default function BlogCard({ post, category }: BlogCardProps) {
+export default function BlogCard({ post, category, metrics }: BlogCardProps) {
   const date = post.publishedAt ?? post.createdAt;
   return (
     <Link
@@ -25,6 +28,11 @@ export default function BlogCard({ post, category }: BlogCardProps) {
         />
       ) : (
         <div className="aspect-[16/9] w-full bg-gradient-to-br from-luxury-slate to-luxury-bronze/40" />
+      )}
+      {metrics && (
+        <div className="px-5">
+          <ViewBar {...metrics} locale="ko" />
+        </div>
       )}
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center gap-2 text-xs text-luxury-gold">

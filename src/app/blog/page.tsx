@@ -8,6 +8,8 @@ import type { AdminUser } from '@/lib/admin-users';
 import { authorDisplayName, BLOG_INDEX_HUBS, isBrandAuthor } from '@/lib/blog/post-seo';
 import { type BlogCategory, type BlogPost } from '@/types/blog';
 import BlogCard from './BlogCard';
+import { viewBarsByKey } from '@/app/ja/_components/view-metrics';
+import { getKoPageMetrics } from '@/lib/ja/page-metrics';
 import BlogPagination, { parseBlogPage } from './BlogPagination';
 
 const SITE_URL = 'https://zoellife.com';
@@ -63,9 +65,10 @@ function buildMetadata(canonical: string, pageSuffix: string): Metadata {
 export default async function BlogListPage({ searchParams }: BlogSearchParams) {
   const page = parseBlogPage((await searchParams).page);
   // 본문 없는 발행 글 목록 + 카테고리 — 둘 다 캐시(어드민 저장 시 즉시 비워짐).
-  const [posts, categories] = await Promise.all([
+  const [posts, categories, pageMetrics] = await Promise.all([
     readPublishedPostListSafe(),
     readCategoriesCachedSafe(),
+    getKoPageMetrics(),
   ]);
 
   const published = posts
@@ -79,6 +82,10 @@ export default async function BlogListPage({ searchParams }: BlogSearchParams) {
   const totalPages = Math.max(1, Math.ceil(published.length / POSTS_PER_PAGE));
   if (page > totalPages) notFound();
   const pagePosts = published.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+  const viewMetrics = viewBarsByKey(
+    pagePosts.map((p) => [p.slug, `/blog/${p.slug}`] as const),
+    pageMetrics,
+  );
 
   const categoryMap = new Map(categories.map((c) => [c.id, c]));
   // 발행 글이 없는 카테고리는 탐색 줄에서 숨긴다. 글 읽기 실패(목록 읽기 → [])
@@ -201,7 +208,12 @@ export default async function BlogListPage({ searchParams }: BlogSearchParams) {
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {pagePosts.map((p) => (
-                  <BlogCard key={p.id} post={p} category={categoryMap.get(p.categoryId)} />
+                  <BlogCard
+                    key={p.id}
+                    post={p}
+                    category={categoryMap.get(p.categoryId)}
+                    metrics={viewMetrics?.[p.slug]}
+                  />
                 ))}
               </div>
             )}

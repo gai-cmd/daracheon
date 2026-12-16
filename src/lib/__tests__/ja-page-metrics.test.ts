@@ -160,6 +160,7 @@ describe('getJaPageMetrics cache (AC-4)', () => {
       prefix: '/ja/',
       since: JA_METRICS_SINCE,
       aiSourcePattern: AI_SOURCE_PATTERN,
+      limit: 1000,
     });
     expect(infoSpy).toHaveBeenCalledTimes(1);
     expect(infoSpy).toHaveBeenCalledWith('[ga4] ja page metrics fetched');
@@ -263,5 +264,32 @@ describe('getJaPageMetrics cooldown on background revalidation (REQ-7)', () => {
     await getJaPageMetrics();
     await Promise.all(h.pending);
     expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('getKoPageMetrics (SPEC-20261216-ko-view-bar AC-1)', () => {
+  it('reads every path from KO_METRICS_SINCE under its own cache key, apart from /ja', async () => {
+    const { getKoPageMetrics, getJaPageMetrics, AI_SOURCE_PATTERN, KO_METRICS_SINCE } = await load();
+    h.fetchJaPageMetrics.mockResolvedValue(SAMPLE);
+    expect((await getKoPageMetrics())?.['/ja/blog/a']).toEqual({ pv30: 15, ai30: 2, pvAll: 30, aiAll: 3 });
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledWith({
+      prefix: '/',
+      since: KO_METRICS_SINCE,
+      aiSourcePattern: AI_SOURCE_PATTERN,
+      limit: 20000,
+    });
+    expect(h.cacheCalls[0]).toEqual({
+      keyParts: ['ga4', 'ko-page-metrics', 'v1'],
+      options: { revalidate: 3600, tags: ['ga4:ko-page-metrics'] },
+    });
+    await getJaPageMetrics();
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(2);
+    expect(infoSpy).toHaveBeenCalledWith('[ga4] ko page metrics fetched');
+  });
+
+  it('returns null on GA4 failure', async () => {
+    const { getKoPageMetrics } = await load();
+    h.fetchJaPageMetrics.mockRejectedValue(new Error('HTTP 429'));
+    await expect(getKoPageMetrics()).resolves.toBeNull();
   });
 });

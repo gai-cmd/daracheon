@@ -16,8 +16,37 @@ export const AI_SOURCE_PATTERN =
 /** 일본어판 공개일 — 누적 기간의 시작. */
 export const JA_METRICS_SINCE = '2026-12-14';
 
-const CACHE_KEY = ['ga4', 'ja-page-metrics', 'v1'];
-const CACHE_TAG = 'ga4:ja-page-metrics';
+/** 한국어판 누적 기간의 시작 (SPEC-20261216-ko-view-bar). */
+export const KO_METRICS_SINCE = '2025-01-01';
+
+interface MetricsSource {
+  label: string;
+  cacheKey: string[];
+  cacheTag: string;
+  prefix: string;
+  since: string;
+  limit: number;
+}
+
+const JA_SOURCE: MetricsSource = {
+  label: 'ja',
+  cacheKey: ['ga4', 'ja-page-metrics', 'v1'],
+  cacheTag: 'ga4:ja-page-metrics',
+  prefix: '/ja/',
+  since: JA_METRICS_SINCE,
+  limit: 1000,
+};
+
+// 한국어판은 경로 접두사가 없어 '/' 전체를 받는다(/ja 행도 섞이지만 키가 달라 쓰이지 않는다).
+// 운영 기간이 길어 경로가 많으므로 행 한도를 넉넉히 둔다.
+const KO_SOURCE: MetricsSource = {
+  label: 'ko',
+  cacheKey: ['ga4', 'ko-page-metrics', 'v1'],
+  cacheTag: 'ga4:ko-page-metrics',
+  prefix: '/',
+  since: KO_METRICS_SINCE,
+  limit: 20000,
+};
 const CACHE_REVALIDATE_S = 3600;
 const FETCH_TIMEOUT_MS = 3000;
 const FAILURE_COOLDOWN_MS = 5 * 60 * 1000;
@@ -89,17 +118,22 @@ function inCooldown(): boolean {
   return failedAt !== null && Date.now() - failedAt < FAILURE_COOLDOWN_MS;
 }
 
-async function loadUncached(): Promise<JaPageMetrics> {
+async function loadUncached(src: MetricsSource): Promise<JaPageMetrics> {
   // 실패·타임아웃은 throw 해서 unstable_cache 가 저장하지 않게 한다 (db.ts blobReadRaw 와 같은 방식).
   // @cc:careful 쿨다운은 여기서도 검사·기록한다. 만료된 캐시 항목은 Next 가 백그라운드에서
   // 이 함수를 다시 부르고 오류를 삼키므로, getJaPageMetrics 의 catch 만으로는 쿨다운이 걸리지 않는다.
   if (inCooldown()) throw new Error('GA4 failure cooldown');
   try {
     const report = await withTimeout(
-      fetchJaPageMetrics({ prefix: '/ja/', since: JA_METRICS_SINCE, aiSourcePattern: AI_SOURCE_PATTERN }),
+      fetchJaPageMetrics({
+        prefix: src.prefix,
+        since: src.since,
+        aiSourcePattern: AI_SOURCE_PATTERN,
+        limit: src.limit,
+      }),
       FETCH_TIMEOUT_MS,
     );
-    console.info('[ga4] ja page metrics fetched');
+    console.info(`[ga4] ${src.label} page metrics fetched`);
     return toMetricMap(report);
   } catch (err) {
     failedAt = Date.now();
@@ -107,21 +141,30 @@ async function loadUncached(): Promise<JaPageMetrics> {
   }
 }
 
-/** 경로별 지표. GA4 미설정·실패·타임아웃·쿨다운 중이면 null (throw 하지 않음). */
-export async function getJaPageMetrics(): Promise<JaPageMetrics | null> {
+async function getPageMetrics(src: MetricsSource): Promise<JaPageMetrics | null> {
   if (!getGa4Config().ready) return null;
   if (inCooldown()) return null;
   try {
-    const cached = unstable_cache(loadUncached, CACHE_KEY, {
+    const cached = unstable_cache(() => loadUncached(src), src.cacheKey, {
       revalidate: CACHE_REVALIDATE_S,
-      tags: [CACHE_TAG],
+      tags: [src.cacheTag],
     });
     const metrics = await cached();
     failedAt = null;
     return metrics;
   } catch (err) {
     failedAt = Date.now();
-    console.warn('[ga4] ja page metrics unavailable:', err instanceof Error ? err.message : err);
+    console.warn(`[ga4] ${src.label} page metrics unavailable:`, err instanceof Error ? err.message : err);
     return null;
   }
+}
+
+/** /ja 경로별 지표. GA4 미설정·실패·타임아웃·쿨다운 중이면 null (throw 하지 않음). */
+export function getJaPageMetrics(): Promise<JaPageMetrics | null> {
+  return getPageMetrics(JA_SOURCE);
+}
+
+/** 한국어판 경로별 지표 (SPEC-20261216-ko-view-bar). 실패 처리는 getJaPageMetrics 와 같다. */
+export function getKoPageMetrics(): Promise<JaPageMetrics | null> {
+  return getPageMetrics(KO_SOURCE);
 }

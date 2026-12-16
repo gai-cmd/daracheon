@@ -6,7 +6,7 @@ import type { Product } from '@/data/products';
 import storyStyles from '@/styles/zoel/story-page.module.css';
 import StickyTabBar from '@/components/layout/StickyTabBar';
 import { useHashTab, setTabHash } from '@/lib/use-hash-tab';
-import ProductsClient from './ProductsClient';
+import ProductsClient, { type ProductViewMetrics } from './ProductsClient';
 import pageStyles from './page.module.css';
 
 interface ProductCategory {
@@ -27,9 +27,10 @@ interface Props {
   products: Product[];
   productCategories: ProductCategory[];
   hero: ProductsHero;
+  viewMetrics?: ProductViewMetrics;
 }
 
-export default function ProductsPageClient({ products, productCategories, hero }: Props) {
+export default function ProductsPageClient({ products, productCategories, hero, viewMetrics }: Props) {
   const [activeCategory, setActiveCategory] = useState('all');
 
   const validIds = productCategories.map((c) => c.id);
@@ -91,6 +92,7 @@ export default function ProductsPageClient({ products, productCategories, hero }
         productCategories={productCategories}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
+        viewMetrics={viewMetrics}
       />
     </>
   );

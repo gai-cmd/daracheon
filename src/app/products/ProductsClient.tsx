@@ -1,6 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+// 타입만 가져온다 — page-metrics 는 서버 전용이라 값 import 를 하면 클라이언트 번들로 끌려온다.
+import type { JaPageMetric } from '@/lib/ja/page-metrics';
+import ViewBar from '@/app/ja/_components/ViewBar';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { Product } from '@/data/products';
@@ -51,16 +54,20 @@ interface ProductCategory {
   labelEn: string;
 }
 
+/** slug 별 조회수·AI 유입 지표 (SPEC-20261216-ko-view-bar). 없으면 바를 그리지 않는다. */
+export type ProductViewMetrics = Record<string, JaPageMetric>;
+
 interface ProductsClientProps {
   products: Product[];
   productCategories: ProductCategory[];
   activeCategory?: string;
   onCategoryChange?: (cat: string) => void;
+  viewMetrics?: ProductViewMetrics;
 }
 
 type SortMode = 'featured' | 'new' | 'price-asc' | 'price-desc';
 
-export default function ProductsClient({ products, productCategories, activeCategory: controlledCategory, onCategoryChange }: ProductsClientProps) {
+export default function ProductsClient({ products, productCategories, activeCategory: controlledCategory, onCategoryChange, viewMetrics }: ProductsClientProps) {
   const [internalCategory, setInternalCategory] = useState('all');
   const [sortMode, setSortMode] = useState<SortMode>('featured');
   const isControlled = controlledCategory !== undefined;
@@ -75,6 +82,12 @@ export default function ProductsClient({ products, productCategories, activeCate
     // 'new' 정렬은 Product 타입에 date 필드 없어 featured와 동일 동작 (TODO: CMS에 createdAt 추가 시 활성화)
     return sorted;
   }, [activeCategory, sortMode, products]);
+
+  // 바 길이: 현재 걸러진 목록 안 최대 30일 조회수 대비 비율.
+  const maxPv30 = useMemo(
+    () => (viewMetrics ? Math.max(0, ...filtered.map((p) => viewMetrics[p.slug]?.pv30 ?? 0)) : 0),
+    [filtered, viewMetrics],
+  );
 
   return (
     <>
@@ -190,6 +203,13 @@ export default function ProductsClient({ products, productCategories, activeCate
                         </div>
                       )}
                     </div>
+                    {viewMetrics?.[product.slug] && (
+                      <ViewBar
+                        locale="ko"
+                        ratio={maxPv30 > 0 ? Math.max(0, viewMetrics[product.slug].pv30) / maxPv30 : 0}
+                        {...viewMetrics[product.slug]}
+                      />
+                    )}
                     <div className={styles.prodBody}>
                       <div className={styles.prodCat}>{product.categoryEn}</div>
                       <h3 className={styles.prodTitle}>{product.name}</h3>
