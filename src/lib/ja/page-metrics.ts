@@ -193,7 +193,8 @@ const under = (path: string, prefix: string) => path === prefix || path.startsWi
 
 /** Which paths count toward a locale's total: /ja for ja; everything else but admin/internal areas for ko. */
 export function isSummaryPath(locale: SummaryLocale, path: string): boolean {
-  if (!path.startsWith('/')) return false;
+  // '//host' would be a protocol-relative link to another site in the admin list.
+  if (!path.startsWith('/') || path.startsWith('//')) return false;
   if (locale === 'ja') return under(path, '/ja');
   return !KO_SUMMARY_EXCLUDE.some((p) => under(path, p));
 }

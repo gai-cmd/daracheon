@@ -15,7 +15,7 @@ vi.mock('@/lib/ja/page-metrics', async (orig) => ({
 
 import { GET } from '@/app/api/admin/page-summary/route';
 import { createSessionToken } from '@/lib/auth';
-import { isSummaryPath, summarizePages } from '@/lib/ja/page-metrics';
+import { SUMMARY_TOP, isSummaryPath, summarizePages } from '@/lib/ja/page-metrics';
 import { DENY_TTL_MS, loadSummary, resetSummaryCache, summaryLocale } from '@/components/layout/AdminPageSummary';
 
 const m = (pv30: number, pvAll: number, ai30 = 0, aiAll = 0) => ({ pv30, pvAll, ai30, aiAll });
@@ -46,6 +46,9 @@ describe('summarizePages (AC-3)', () => {
     expect(isSummaryPath('ko', '/japan')).toBe(true);
     expect(isSummaryPath('ko', '/administrator')).toBe(true);
     expect(isSummaryPath('ja', '/japan')).toBe(false);
+    expect(isSummaryPath('ko', '//evil.example')).toBe(false);
+    expect(isSummaryPath('ja', '//ja/x')).toBe(false);
+    expect(SUMMARY_TOP).toBe(100);
   });
 });
 
