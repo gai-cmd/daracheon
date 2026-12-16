@@ -1,0 +1,191 @@
+// @vitest-environment jsdom
+import crypto from 'crypto';
+import { readFileSync } from 'node:fs';
+import { act } from 'react';
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+/** SPEC-20261216-thumb-clicks: click tracking, the admin-only click API and the tagged surfaces. */
+
+const h = vi.hoisted(() => ({ cookie: undefined as string | undefined, clicks: null as unknown }));
+vi.mock('next/cache', () => ({
+  unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,
+}));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({ get: () => (h.cookie ? { value: h.cookie } : undefined) }),
+}));
+
+import { clickLabel } from '@/components/analytics/ClickStat';
+import ClickTracker, { sendClick, trackId } from '@/components/analytics/ClickTracker';
+import { CLICK_CONTENT_TYPE, CLICK_EVENT_NAME, fetchContentClicks } from '@/lib/ga4';
+import { CLICK_METRICS_SINCE, toClickMap } from '@/lib/ja/page-metrics';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.body.innerHTML = '';
+});
+
+describe('click tracker (AC-1)', () => {
+  it('finds the nearest data-track-id and ignores untracked clicks', () => {
+    document.body.innerHTML = '<button data-track-id="ko:feed:yt:abc"><span id="in">x</span></button><p id="out">y</p>';
+    expect(trackId(document.getElementById('in'))).toBe('ko:feed:yt:abc');
+    expect(trackId(document.getElementById('out'))).toBeNull();
+    expect(trackId(null)).toBeNull();
+  });
+
+  it('sends select_content on click and on a tagged video play, and nothing without gtag', async () => {
+    expect(() => sendClick('x')).not.toThrow();
+    const gtag = vi.fn();
+    vi.stubGlobal('gtag', gtag);
+    document.body.innerHTML =
+      '<div id="root"></div><button data-track-id="ko:naver-live:scene:a"><i id="in"></i></button><p id="out"></p><video data-track-id="ko:naver-live:film"></video><video id="plain"></video>';
+    const root = createRoot(document.getElementById('root')!);
+    await act(async () => root.render(createElement(ClickTracker)));
+
+    document.getElementById('in')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document.getElementById('out')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document.querySelector('video[data-track-id]')!.dispatchEvent(new Event('play'));
+    document.getElementById('plain')!.dispatchEvent(new Event('play'));
+
+    expect(gtag.mock.calls).toEqual([
+      ['event', 'select_content', { content_type: 'thumb', content_id: 'ko:naver-live:scene:a' }],
+      ['event', 'select_content', { content_type: 'thumb', content_id: 'ko:naver-live:film' }],
+    ]);
+    await act(async () => root.unmount());
+  });
+});
+
+describe('GA4 click report (AC-2)', () => {
+  const ENV = ['GA4_PROPERTY_ID', 'GA4_SERVICE_ACCOUNT_EMAIL', 'GA4_PRIVATE_KEY', 'GA4_IMPERSONATE_SUBJECT'] as const;
+  const saved: Partial<Record<(typeof ENV)[number], string | undefined>> = {};
+  const { privateKey } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    publicKeyEncoding: { type: 'spki', format: 'pem' },
+  });
+  beforeEach(() => {
+    for (const k of ENV) saved[k] = process.env[k];
+    process.env.GA4_PROPERTY_ID = '000000000';
+    process.env.GA4_SERVICE_ACCOUNT_EMAIL = 'test-sa@example.invalid';
+    process.env.GA4_PRIVATE_KEY = privateKey;
+    delete process.env.GA4_IMPERSONATE_SUBJECT;
+  });
+  afterEach(() => {
+    for (const k of ENV) {
+      if (saved[k] === undefined) delete process.env[k];
+      else process.env[k] = saved[k];
+    }
+  });
+
+  it('asks for select_content/thumb eventCount by contentId over 30 days and since launch', async () => {
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: string | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.startsWith('https://oauth2.googleapis.com/token')) {
+          return new Response(JSON.stringify({ access_token: 't' }), { status: 200 });
+        }
+        bodies.push(JSON.parse(String(init?.body)));
+        const r = (id: string, range: string, v: string) => ({
+          dimensionValues: [{ value: id }, { value: range }],
+          metricValues: [{ value: v }],
+        });
+        return new Response(
+          JSON.stringify({ rows: [r('ko:a', 'date_range_0', '3'), r('ko:a', 'date_range_1', '5'), r('(not set)', 'date_range_0', '9')] }),
+          { status: 200 },
+        );
+      }),
+    );
+    const report = await fetchContentClicks({ since: CLICK_METRICS_SINCE });
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0]).toMatchObject({
+      dimensions: [{ name: 'contentId' }],
+      metrics: [{ name: 'eventCount' }],
+      dateRanges: [
+        { startDate: '30daysAgo', endDate: 'today' },
+        { startDate: CLICK_METRICS_SINCE, endDate: 'today' },
+      ],
+      dimensionFilter: {
+        andGroup: {
+          expressions: [
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: CLICK_EVENT_NAME } } },
+            { filter: { fieldName: 'contentType', stringFilter: { matchType: 'EXACT', value: CLICK_CONTENT_TYPE } } },
+          ],
+        },
+      },
+    });
+    expect(toClickMap(report)).toEqual({ 'ko:a': { c30: 3, cAll: 5 } });
+    // The tracker's client-side constants must match the server query.
+    expect([CLICK_EVENT_NAME, CLICK_CONTENT_TYPE]).toEqual(['select_content', 'thumb']);
+  });
+});
+
+describe('admin click API (AC-2)', () => {
+  beforeEach(() => {
+    h.cookie = undefined;
+    h.clicks = { 'ko:a': { c30: 1, cAll: 2 } };
+  });
+
+  async function call() {
+    vi.resetModules();
+    vi.doMock('@/lib/ja/page-metrics', async (orig) => ({
+      ...(await orig<typeof import('@/lib/ja/page-metrics')>()),
+      getClickMetrics: async () => h.clicks,
+    }));
+    const { GET } = await import('@/app/api/admin/click-stats/route');
+    return GET();
+  }
+
+  it('refuses without an admin session', async () => {
+    const res = await call();
+    expect(res.status).toBe(401);
+    expect(await res.text()).not.toContain('c30');
+  });
+  it('gives an admin the click map, or null when GA4 is unavailable', async () => {
+    const { createSessionToken } = await import('@/lib/auth');
+    h.cookie = await createSessionToken({ email: 'a@example.invalid', role: 'admin' });
+    const res = await call();
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toContain('no-store');
+    expect(await res.json()).toEqual({ success: true, clicks: { 'ko:a': { c30: 1, cAll: 2 } } });
+    h.clicks = null;
+    expect(await (await call()).json()).toEqual({ success: true, clicks: null });
+  });
+});
+
+describe('click label (AC-3)', () => {
+  it('speaks the page language', () => {
+    expect(clickLabel('ko:feed:yt:a', { c30: 1200, cAll: 3400 })).toBe('클릭 30일 1,200 · 누적 3,400');
+    expect(clickLabel('ja:feed:yt:a', { c30: 1, cAll: 2 })).toBe('クリック 30日 1 · 累計 2');
+  });
+});
+
+describe('tagged surfaces (AC-3)', () => {
+  const src = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+  it.each([
+    ['../../app/naver-live/PromoFilm.tsx', 'ko'],
+    ['../../app/ja/naver-live/_components/PromoFilm.tsx', 'ja'],
+  ])('%s tags the film and each scene', (file, loc) => {
+    const s = src(file);
+    expect(s).toContain(`data-track-id="${loc}:naver-live:film"`);
+    expect(s).toContain(`\`${loc}:naver-live:scene:`);
+    expect(s).toContain('data-track-id={sceneId(s.src)}');
+    expect(s).toContain('<ClickStat id={sceneId(s.src)} />');
+  });
+  it.each([
+    ['../../app/BentoClient.tsx', 'ko'],
+    ['../../app/ja/_home/BentoClientJa.tsx', 'ja'],
+  ])('%s tags every news card', (file, loc) => {
+    const s = src(file);
+    expect(s).toContain(`\`${loc}:feed:`);
+    expect(s.match(/data-track-id=\{trackId\}/g)).toHaveLength(2);
+    expect(s).toContain('<ClickStat id={trackId} />');
+  });
+  it('mounts the tracker in the root layout', () => {
+    expect(src('../../app/layout.tsx')).toContain('<ClickTracker />');
+  });
+});

@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import {
   createContext,
   useCallback,
@@ -310,6 +311,8 @@ export function NewsFeed({ items, limit = 5, head }: { items: FeedItem[]; limit?
   const shown = pickFeed(items, filter, limit);
 
   const card = (it: FeedItem) => {
+    // SPEC-20261216-thumb-clicks: GA4 content_id for this card.
+    const trackId = `ko:feed:${it.kind === 'video' ? 'yt' : 'blog'}:${it.key}`;
     const body = (
       <>
         <span className={styles.feedThumb}>
@@ -330,14 +333,19 @@ export function NewsFeed({ items, limit = 5, head }: { items: FeedItem[]; limit?
           {it.date}
           {it.source ? ` · ${it.source}` : ''}
         </span>
+        <ClickStat id={trackId} />
       </>
     );
     return it.kind === 'video' ? (
-      <button type="button" className={styles.feedCard} onClick={() => open(it.videoIndex ?? 0)} aria-label={`${it.title} 재생`}>
+      <button
+        type="button"
+        className={styles.feedCard}
+        data-track-id={trackId}
+        onClick={() => open(it.videoIndex ?? 0)} aria-label={`${it.title} 재생`}>
         {body}
       </button>
     ) : (
-      <Link href={it.href ?? '/blog'} className={styles.feedCard}>
+      <Link href={it.href ?? '/blog'} className={styles.feedCard} data-track-id={trackId}>
         {body}
       </Link>
     );

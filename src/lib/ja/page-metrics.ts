@@ -1,5 +1,11 @@
 import { unstable_cache } from 'next/cache';
-import { fetchJaPageMetrics, getGa4Config, type Ga4JaPageMetricsReport, type Ga4PathValue } from '@/lib/ga4';
+import {
+  fetchContentClicks,
+  fetchJaPageMetrics,
+  getGa4Config,
+  type Ga4JaPageMetricsReport,
+  type Ga4PathValue,
+} from '@/lib/ga4';
 
 /**
  * 일본어판 목록 카드의 조회수·AI 유입 지표 (SPEC-20261215-ja-view-bar).
@@ -213,4 +219,65 @@ export function summarizePages(metrics: JaPageMetrics, locale: SummaryLocale, to
   }
   rows.sort((a, b) => b.pv30 - a.pv30 || b.pvAll - a.pvAll || a.path.localeCompare(b.path));
   return { locale, total, pageCount: rows.length, pages: rows.slice(0, top) };
+}
+
+// ── SPEC-20261216-thumb-clicks: thumbnail clicks and video plays by content_id ──
+
+/** The day the click tracker went live: start of the cumulative count. */
+export const CLICK_METRICS_SINCE = '2026-12-16';
+const CLICK_LABEL = 'click';
+const CLICK_REVALIDATE_S = 600;
+
+export interface ClickMetric {
+  c30: number;
+  cAll: number;
+}
+
+export type ClickMetrics = Record<string, ClickMetric>;
+
+/** Merge the two GA4 ranges into one map keyed by content_id. */
+export function toClickMap(report: { last30: Ga4PathValue[]; sinceLaunch: Ga4PathValue[] }): ClickMetrics {
+  const out: ClickMetrics = {};
+  const add = (rows: Ga4PathValue[], field: keyof ClickMetric) => {
+    for (const { path: id, value } of rows) {
+      if (!id || id === '(not set)') continue;
+      (out[id] ??= { c30: 0, cAll: 0 })[field] += value;
+    }
+  };
+  add(report.last30, 'c30');
+  add(report.sinceLaunch, 'cAll');
+  return out;
+}
+
+async function loadClicksUncached(): Promise<ClickMetrics> {
+  const at = failedAt.get(CLICK_LABEL);
+  if (at !== undefined && Date.now() - at < FAILURE_COOLDOWN_MS) throw new Error('GA4 failure cooldown');
+  try {
+    const report = await withTimeout(fetchContentClicks({ since: CLICK_METRICS_SINCE }), FETCH_TIMEOUT_MS);
+    console.info('[ga4] click metrics fetched');
+    return toClickMap(report);
+  } catch (err) {
+    failedAt.set(CLICK_LABEL, Date.now());
+    throw err;
+  }
+}
+
+/** Clicks per content_id. null when GA4 is not set up, fails, times out or is cooling down. */
+export async function getClickMetrics(): Promise<ClickMetrics | null> {
+  if (!getGa4Config().ready) return null;
+  const at = failedAt.get(CLICK_LABEL);
+  if (at !== undefined && Date.now() - at < FAILURE_COOLDOWN_MS) return null;
+  try {
+    const cached = unstable_cache(loadClicksUncached, ['ga4', 'click-metrics', 'v1'], {
+      revalidate: CLICK_REVALIDATE_S,
+      tags: ['ga4:click-metrics'],
+    });
+    const m = await cached();
+    failedAt.delete(CLICK_LABEL);
+    return m;
+  } catch (err) {
+    failedAt.set(CLICK_LABEL, Date.now());
+    console.warn('[ga4] click metrics unavailable:', err instanceof Error ? err.message : err);
+    return null;
+  }
 }

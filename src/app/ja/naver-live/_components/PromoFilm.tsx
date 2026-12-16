@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import ClickStat from '@/components/analytics/ClickStat';
 import { NAVER_LIVE_URL } from '@/lib/naver-live';
 import { PROMO_CHAPTERS_JA, PROMO_VIDEO_JA, type PromoScene } from '../_lib/promo-ja';
 import styles from '@/app/naver-live/PromoFilm.module.css';
@@ -19,6 +20,9 @@ function keepClosingParen(text: string) {
     ),
   );
 }
+
+// SPEC-20261216-thumb-clicks: stable GA4 content_id per scene (file name without extension).
+const sceneId = (src: string) => `ja:naver-live:scene:${(src.split('/').pop() ?? src).replace(/\.[a-z0-9]+$/i, '')}`;
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -50,6 +54,7 @@ export default function PromoFilm() {
       <div className={styles.player}>
         <video
           ref={videoRef}
+          data-track-id="ja:naver-live:film"
           className={styles.video}
           src={PROMO_VIDEO_JA.src}
           poster={PROMO_VIDEO_JA.poster}
@@ -76,6 +81,7 @@ export default function PromoFilm() {
                   type="button"
                   className={`${styles.scene} ${active === s.src ? styles.sceneActive : ''}`}
                   onClick={() => seek(s)}
+                  data-track-id={sceneId(s.src)}
                   aria-label={`「${s.caption}」の場面から再生（${mmss(s.at)}）`}
                 >
                   <span className={styles.thumb}>
@@ -89,6 +95,7 @@ export default function PromoFilm() {
                     <span className={styles.time}>▶ {mmss(s.at)}</span>
                   </span>
                   <span className={styles.caption}>{s.caption}</span>
+                  <ClickStat id={sceneId(s.src)} />
                 </button>
               ))}
             </div>

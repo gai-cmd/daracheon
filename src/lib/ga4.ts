@@ -356,3 +356,35 @@ function splitByDateRange(rows?: ReportRow[]): Ga4RangedPathValues {
   }
   return out;
 }
+
+/* ───────── SPEC-20261216-thumb-clicks: select_content counts by content_id ───────── */
+
+/** Event name and content_type the click tracker sends (src/components/analytics/ClickTracker.tsx). */
+export const CLICK_EVENT_NAME = 'select_content';
+export const CLICK_CONTENT_TYPE = 'thumb';
+
+export interface Ga4ContentClicksReport {
+  last30: Ga4PathValue[];
+  sinceLaunch: Ga4PathValue[];
+}
+
+/** eventCount per contentId for select_content/thumb, last 30 days and since `since` (both up to today). */
+export async function fetchContentClicks(opts: { since: string; limit?: number }): Promise<Ga4ContentClicksReport> {
+  const exact = (fieldName: string, value: string): FilterExpression => ({
+    filter: { fieldName, stringFilter: { matchType: 'EXACT', value } },
+  });
+  const res = await runReport({
+    dimensions: [{ name: 'contentId' }],
+    metrics: [{ name: 'eventCount' }],
+    dateRanges: [
+      { startDate: '30daysAgo', endDate: 'today' },
+      { startDate: opts.since, endDate: 'today' },
+    ],
+    dimensionFilter: {
+      andGroup: { expressions: [exact('eventName', CLICK_EVENT_NAME), exact('contentType', CLICK_CONTENT_TYPE)] },
+    },
+    orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
+    limit: opts.limit ?? 2000,
+  });
+  return splitByDateRange(res.rows);
+}

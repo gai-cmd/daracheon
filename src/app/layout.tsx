@@ -12,6 +12,7 @@ import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analyti
 import QrBeacon from '@/components/analytics/QrBeacon';
 import KoPageStat from '@/components/layout/KoPageStat';
 import AdminPageSummary, { MetricsDenyReset } from '@/components/layout/AdminPageSummary';
+import ClickTracker from '@/components/analytics/ClickTracker';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { readDataSafe, readSingleSafe } from '@/lib/db';
@@ -405,6 +406,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </ChromeGate>
         {/* SPEC-20261216-ko-public-restore: /admin 도착(로그인 직후) 시 지표 API 401 대기를 푼다. */}
         <MetricsDenyReset />
+        {/* SPEC-20261216-thumb-clicks: data-track-id 요소의 클릭·재생을 GA4 select_content 로 보낸다. */}
+        <ClickTracker />
         {/* Vercel Analytics + Speed Insights — 실제 사용자 LCP/CLS/INP 수집.
             DNT 자동 존중. 환경변수 없이도 동작 (Vercel 대시보드에서 확인). */}
         <VercelAnalytics />

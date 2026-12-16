@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import {
   createContext,
   useCallback,
@@ -330,6 +331,8 @@ export function NewsFeed({
     : 0;
 
   const card = (it: FeedItem) => {
+    // SPEC-20261216-thumb-clicks: GA4 content_id for this card.
+    const trackId = `ja:feed:${it.kind === 'video' ? 'yt' : 'blog'}:${it.key}`;
     const vm = it.kind === 'blog' ? viewMetrics?.[it.key] : undefined;
     const body = (
       <>
@@ -352,14 +355,19 @@ export function NewsFeed({
           {it.date}
           {it.source ? `・${it.source}` : ''}
         </span>
+        <ClickStat id={trackId} />
       </>
     );
     return it.kind === 'video' ? (
-      <button type="button" className={styles.feedCard} onClick={() => open(it.videoIndex ?? 0)} aria-label={`${it.title}を再生`}>
+      <button
+        type="button"
+        className={styles.feedCard}
+        data-track-id={trackId}
+        onClick={() => open(it.videoIndex ?? 0)} aria-label={`${it.title}を再生`}>
         {body}
       </button>
     ) : (
-      <Link href={jaHref(it.href ?? '/blog')} className={styles.feedCard}>
+      <Link href={jaHref(it.href ?? '/blog')} className={styles.feedCard} data-track-id={trackId}>
         {body}
       </Link>
     );
