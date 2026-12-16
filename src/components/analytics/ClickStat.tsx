@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { normTrackId } from '@/components/analytics/ClickTracker';
 import { deniedRecently, markDenied } from '@/components/layout/AdminPageSummary';
 
 /**
@@ -65,7 +66,7 @@ export default function ClickStat({ id }: { id: string }) {
     };
   }, []);
   if (!map) return null;
-  const m = map[id] ?? { c30: 0, cAll: 0 };
+  const m = map[normTrackId(id)] ?? { c30: 0, cAll: 0 };
   return (
     <span
       data-click-stat={id}
@@ -77,6 +78,7 @@ export default function ClickStat({ id }: { id: string }) {
         letterSpacing: '0.02em',
         color: '#c9a84c',
         fontVariantNumeric: 'tabular-nums',
+        whiteSpace: 'nowrap',
       }}
     >
       {clickLabel(id, m)}

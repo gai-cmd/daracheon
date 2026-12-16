@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 // 타입만 가져온다 — page-metrics 는 서버 전용이라 값 import 를 하면 클라이언트 번들로 끌려온다.
 import type { JaPageMetric } from '@/lib/ja/page-metrics';
@@ -149,7 +150,7 @@ export default function ProductsClient({ products, productCategories, activeCate
                       ? styles.prodTagNew
                       : '';
                 return (
-                  <Link key={product.id} href={`/products/${product.slug}`} className={styles.prod}>
+                  <Link key={product.id} href={`/products/${product.slug}`} className={styles.prod} data-track-id={`ko:products:${product.slug}`}>
                     <div className={styles.prodImg}>
                       {badge && (
                         <span className={`${styles.prodTag} ${badgeClass}`}>{badge}</span>
@@ -210,6 +211,7 @@ export default function ProductsClient({ products, productCategories, activeCate
                         {...viewMetrics[product.slug]}
                       />
                     )}
+                    <ClickStat id={`ko:products:${product.slug}`} />
                     <div className={styles.prodBody}>
                       <div className={styles.prodCat}>{product.categoryEn}</div>
                       <h3 className={styles.prodTitle}>{product.name}</h3>

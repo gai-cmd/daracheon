@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ClickStat from '@/components/analytics/ClickStat';
 import type { BlogCategory } from '@/types/blog';
 import type { BlogPostListItem } from '@/lib/blog/store';
 import ViewBar, { type ViewBarProps } from '@/app/ja/_components/ViewBar';
@@ -15,6 +16,7 @@ export default function BlogCard({ post, category, metrics }: BlogCardProps) {
   const date = post.publishedAt ?? post.createdAt;
   return (
     <Link
+      data-track-id={`ko:blog:${post.slug}`}
       href={`/blog/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-lg border border-luxury-bronze/30 bg-luxury-ink/60 transition hover:border-luxury-gold/60"
     >
@@ -34,6 +36,9 @@ export default function BlogCard({ post, category, metrics }: BlogCardProps) {
           <ViewBar {...metrics} locale="ko" />
         </div>
       )}
+      <div className="px-5">
+        <ClickStat id={`ko:blog:${post.slug}`} />
+      </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center gap-2 text-xs text-luxury-gold">
           {category && <span>{category.name}</span>}

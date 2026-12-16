@@ -14,6 +14,18 @@ const CONTENT_TYPE = 'thumb';
 
 type Gtag = (command: 'event', name: string, params: Record<string, string>) => void;
 
+/** GA4 keeps at most 100 characters of a parameter value. */
+export const MAX_TRACK_ID = 100;
+
+/**
+ * Fit an id into GA4's limit. Long ids (e.g. media items keyed by a file URL) keep their
+ * start (language and surface) and their end (the file name), which is what tells them apart.
+ */
+export function normTrackId(id: string): string {
+  if (id.length <= MAX_TRACK_ID) return id;
+  return `${id.slice(0, 40)}~${id.slice(id.length - (MAX_TRACK_ID - 41))}`;
+}
+
 export function trackId(target: EventTarget | null): string | null {
   const el = target instanceof Element ? target.closest('[data-track-id]') : null;
   const id = el?.getAttribute('data-track-id');
@@ -23,7 +35,7 @@ export function trackId(target: EventTarget | null): string | null {
 export function sendClick(id: string): void {
   const gtag = (globalThis as { gtag?: Gtag }).gtag;
   if (typeof gtag !== 'function') return;
-  gtag('event', EVENT, { content_type: CONTENT_TYPE, content_id: id });
+  gtag('event', EVENT, { content_type: CONTENT_TYPE, content_id: normTrackId(id) });
 }
 
 export default function ClickTracker() {

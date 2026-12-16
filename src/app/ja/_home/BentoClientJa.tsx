@@ -235,7 +235,9 @@ export function LatestVideo() {
         </span>
       </div>
 
-      <button type="button" className={styles.ytFrame} onClick={() => open(idx)} aria-label={`${v.title}を再生`}>
+      <button type="button" className={styles.ytFrame}
+        data-track-id={`ja:home:yt:${v.id}`}
+        onClick={() => open(idx)} aria-label={`${v.title}を再生`}>
         {videos.map((s, i) => (
           <Image
             key={s.id}
@@ -260,6 +262,7 @@ export function LatestVideo() {
             {v.title}
           </span>
           <span className={styles.ytDate}>{v.date}</span>
+          <ClickStat id={`ja:home:yt:${v.id}`} />
         </div>
         {count > 1 && (
           <div className={styles.miniCtl}>
@@ -283,7 +286,9 @@ export function VideoThumb({ index }: { index: number }) {
   const v = videos[index];
   if (!v) return null;
   return (
-    <button type="button" className={styles.chThumb} onClick={() => open(index)} aria-label={`${v.title}を再生`}>
+    <button type="button" className={styles.chThumb}
+      data-track-id={`ja:home:ch:${v.id}`}
+      onClick={() => open(index)} aria-label={`${v.title}を再生`}>
       <span className={styles.chThumbImg}>
         <Image src={v.thumbnail} alt="" fill sizes="(max-width: 640px) 90vw, 360px" style={{ objectFit: 'cover' }} />
         <span className={styles.chPlay} aria-hidden="true">
@@ -294,6 +299,7 @@ export function VideoThumb({ index }: { index: number }) {
       </span>
       <span className={styles.chTitle}>{v.title}</span>
       <span className={styles.chDate}>{v.date}</span>
+      <ClickStat id={`ja:home:ch:${v.id}`} />
     </button>
   );
 }
@@ -469,6 +475,7 @@ export function IgReels({ posts }: { posts: ReelItem[] }) {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.igCard}
+              data-track-id={`ja:home:ig:${p.id}`}
               style={{ ['--off' as string]: off, ['--abs' as string]: Math.abs(off) }}
               data-center={off === 0 ? '' : undefined}
               aria-hidden={shown ? undefined : true}
@@ -489,6 +496,7 @@ export function IgReels({ posts }: { posts: ReelItem[] }) {
         <span className={styles.igCaption} key={posts[idx].id}>
           {posts[idx].caption}
         </span>
+        <ClickStat id={`ja:home:ig:${posts[idx].id}`} />
         <span className={styles.igDots}>
           {posts.map((p, i) => (
             <button

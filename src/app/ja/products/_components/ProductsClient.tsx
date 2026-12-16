@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -154,7 +155,7 @@ export default function JaProductsClient({ products, productCategories, activeCa
                       : '';
                 const vm = viewMetrics ? (viewMetrics[product.slug] ?? ZERO_METRIC) : null;
                 return (
-                  <Link key={product.id} href={jaHref(`/products/${product.slug}`)} className={styles.prod}>
+                  <Link key={product.id} href={jaHref(`/products/${product.slug}`)} className={styles.prod} data-track-id={`ja:products:${product.slug}`}>
                     <div className={styles.prodImg}>
                       {badge && (
                         <span className={`${styles.prodTag} ${badgeClass}`}>{badge}</span>
@@ -209,6 +210,7 @@ export default function JaProductsClient({ products, productCategories, activeCa
                       )}
                     </div>
                     {vm && <ViewBar ratio={maxPv30 > 0 ? Math.max(0, vm.pv30) / maxPv30 : 0} {...vm} />}
+                    <ClickStat id={`ja:products:${product.slug}`} />
                     <div className={styles.prodBody}>
                       <div className={styles.prodCat}>{product.categoryEn}</div>
                       <h3 className={styles.prodTitle}>{product.name}</h3>

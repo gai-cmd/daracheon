@@ -2,10 +2,10 @@
 id: SPEC-20261216-thumb-clicks
 title: "썸네일 클릭·영상 재생 측정 + 관리자용 클릭 수치"
 status: approved
-revision: 1
+revision: 2
 created: 2026-12-16
 branch: spec/page-summary-20261216
-approval: {by: user, at: 2026-12-16, basis: "이런 썸네일에도 클릭을 했는지 안했는지 파악은 안되건가 / 측정 + 관리자용 수치 표시 (Recommended)", digest: "sha256:bb1a1bf0fafae84ac655b186590d8f9becb42ac8b1e3191e9933b49da019d8e7"}
+approval: {by: user, at: 2026-12-16, basis: "측정 + 관리자용 수치 표시 (Recommended) / rev 2: 다른 썸네일에도 클릭 측정 넣어줘, 일본어판도 동일해", digest: "sha256:2bcdb1dab7fb3e8f66056d7506b6e8e42466f15cbafa3d684bab4091baef1d4e"}
 ---
 
 # 썸네일 클릭·영상 재생 측정 + 관리자용 클릭 수치
@@ -22,12 +22,13 @@ approval: {by: user, at: 2026-12-16, basis: "이런 썸네일에도 클릭을 �
 
 ## Non-goals
 
-- 과거 클릭(이벤트를 심기 전)은 없다. 다른 썸네일(유튜브 채널 섹션, 상품 카드 등)은 같은 표시로 나중에 늘린다. 관리자 본인 클릭 제외는 하지 않는다.
+- 과거 클릭(이벤트를 심기 전)은 없다. 상세 페이지 안 이미지 갤러리·본문 이미지는 대상이 아니다. 관리자 본인 클릭 제외는 하지 않는다.
 
 ## Requirements
 
 - REQ-1: When 방문자가 `data-track-id`가 붙은 요소를 누르거나 그 안의 영상이 재생되면, 루트 레이아웃의 클라이언트 컴포넌트는 GA4에 `select_content`(`content_type: 'thumb'`, `content_id`)를 shall 보낸다. · failure: none — gtag가 없으면 보내지 않고 끝낸다
 - REQ-2: Where 네이버 라이브 장면 클립·대표 영상과 홈 '새로 올라온 소식' 카드이면(ko·ja), 각 요소는 언어판 접두사가 붙은 고정 `content_id`를 shall 가진다.
+- REQ-6: Where 홈 유튜브 캐러셀·공식 채널 영상·인스타그램 릴스, 제품 목록 카드, 블로그 카드, 영상 모음, 미디어 영상·현장 일지 카드이면(ko·ja), 각 요소는 언어판 접두사가 붙은 고정 `content_id`와 관리자용 클릭 수치 자리를 shall 가진다.
 - REQ-3: When 관리자가 그 썸네일을 보면, 썸네일 아래에 관리자 전용 `/api/admin/click-stats`에서 받은 30일·누적 클릭 수를 shall 보인다.
 - REQ-4 (REQ-3): IF 관리자 세션이 없으면, THEN API는 401만 shall 돌려주고 수치는 그려지지 않는다(기존 10분 대기 공유).
 - REQ-5 (REQ-3): IF GA4 설정이 없거나 조회가 실패·지연되면, THEN 수치 없이 평소처럼 shall 렌더한다.
@@ -37,6 +38,7 @@ approval: {by: user, at: 2026-12-16, basis: "이런 썸네일에도 클릭을 �
 - AC-1 (REQ-1): 클릭·재생 시 `select_content`가 올바른 매개변수로 나가고, 추적 요소 밖 클릭은 보내지 않는다. · verify: `npx vitest run src/lib/__tests__/thumb-clicks.test.ts`
 - AC-2 (REQ-3, REQ-4, REQ-5): API가 세션 없으면 401, 관리자에게 클릭 맵, GA4 실패 시 null. 조회는 `eventName = select_content`, `contentType = thumb`, 30일·since 두 기간. · verify: `npx vitest run src/lib/__tests__/thumb-clicks.test.ts`
 - AC-3 (REQ-2): 네이버 라이브·홈 소식 카드(ko·ja)가 `data-track-id`와 클릭 수치 자리를 가진다. · verify: `npx vitest run src/lib/__tests__/thumb-clicks.test.ts`
+- AC-5 (REQ-6): 위 표면 12개 파일(ko·ja)이 `data-track-id`와 `<ClickStat>`을 가진다. · verify: `npx vitest run src/lib/__tests__/thumb-clicks.test.ts`
 - AC-4 (REQ-3): 운영에서 관리자로 `/naver-live`를 열고 장면을 누르면, 다음 날(GA4 집계 후) 썸네일 아래 클릭 수가 오른다. · verify: 관리자 브라우저 확인
 
 ## Scope
@@ -52,6 +54,16 @@ approval: {by: user, at: 2026-12-16, basis: "이런 썸네일에도 클릭을 �
 - write: `src/app/ja/naver-live/_components/PromoFilm.tsx`
 - write: `src/app/BentoClient.tsx`
 - write: `src/app/ja/_home/BentoClientJa.tsx`
+- write: `src/app/products/ProductsClient.tsx`
+- write: `src/app/ja/products/_components/ProductsClient.tsx`
+- write: `src/app/blog/BlogCard.tsx`
+- write: `src/app/ja/blog/_components/BlogCard.tsx`
+- write: `src/app/videos/VideoGrid.tsx`
+- write: `src/app/ja/videos/_components/VideoGrid.tsx`
+- write: `src/app/media/MediaGallery.tsx`
+- write: `src/app/ja/media/_components/MediaGallery.tsx`
+- write: `src/app/media/FieldJournal.tsx`
+- write: `src/app/ja/media/_components/FieldJournal.tsx`
 - write: `src/lib/__tests__/thumb-clicks.test.ts`
 
 ## Plan
@@ -78,3 +90,4 @@ approval: {by: user, at: 2026-12-16, basis: "이런 썸네일에도 클릭을 �
 ## Interview
 
 - Q1: 썸네일 클릭·재생을 어디까지 할까? → A: 측정 + 관리자용 수치 표시 (Recommended)
+- Q2: 다른 썸네일에도 넣을까? → A: 다른 썸네일에도 클릭 측정 넣어줘 / 일본어판도 동일해

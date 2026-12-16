@@ -17,7 +17,7 @@ vi.mock('next/headers', () => ({
 }));
 
 import { clickLabel } from '@/components/analytics/ClickStat';
-import ClickTracker, { sendClick, trackId } from '@/components/analytics/ClickTracker';
+import ClickTracker, { MAX_TRACK_ID, normTrackId, sendClick, trackId } from '@/components/analytics/ClickTracker';
 import { CLICK_CONTENT_TYPE, CLICK_EVENT_NAME, fetchContentClicks } from '@/lib/ga4';
 import { CLICK_METRICS_SINCE, toClickMap } from '@/lib/ja/page-metrics';
 
@@ -55,6 +55,18 @@ describe('click tracker (AC-1)', () => {
       ['event', 'select_content', { content_type: 'thumb', content_id: 'ko:naver-live:film' }],
     ]);
     await act(async () => root.unmount());
+  });
+});
+
+describe('long ids (AC-1)', () => {
+  it('fit GA4\'s 100-character limit and stay distinct by their file name', () => {
+    const base = 'ja:media:video:pv-0-https://example.invalid/uploads/factory-footage/';
+    const a = normTrackId(`${base}harvest-agarwood-aaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4`);
+    const b = normTrackId(`${base}harvest-agarwood-bbbbbbbbbbbbbbbbbbbbbbbbbbbb.mp4`);
+    expect(a.length).toBe(MAX_TRACK_ID);
+    expect(a.startsWith('ja:media:video:')).toBe(true);
+    expect(a).not.toBe(b);
+    expect(normTrackId('ko:feed:yt:abc')).toBe('ko:feed:yt:abc');
   });
 });
 
@@ -184,6 +196,26 @@ describe('tagged surfaces (AC-3)', () => {
     expect(s).toContain(`\`${loc}:feed:`);
     expect(s.match(/data-track-id=\{trackId\}/g)).toHaveLength(2);
     expect(s).toContain('<ClickStat id={trackId} />');
+  });
+  it.each([
+    ['../../app/BentoClient.tsx', 'ko', ['home:yt', 'home:ch', 'home:ig']],
+    ['../../app/ja/_home/BentoClientJa.tsx', 'ja', ['home:yt', 'home:ch', 'home:ig']],
+    ['../../app/products/ProductsClient.tsx', 'ko', ['products']],
+    ['../../app/ja/products/_components/ProductsClient.tsx', 'ja', ['products']],
+    ['../../app/blog/BlogCard.tsx', 'ko', ['blog']],
+    ['../../app/ja/blog/_components/BlogCard.tsx', 'ja', ['blog']],
+    ['../../app/videos/VideoGrid.tsx', 'ko', ['videos']],
+    ['../../app/ja/videos/_components/VideoGrid.tsx', 'ja', ['videos']],
+    ['../../app/media/MediaGallery.tsx', 'ko', ['media:video']],
+    ['../../app/ja/media/_components/MediaGallery.tsx', 'ja', ['media:video']],
+    ['../../app/media/FieldJournal.tsx', 'ko', ['media:field']],
+    ['../../app/ja/media/_components/FieldJournal.tsx', 'ja', ['media:field']],
+  ])('%s tags its thumbnails and shows their clicks (REQ-6)', (file, loc, surfaces) => {
+    const s = src(file);
+    for (const surface of surfaces) {
+      expect(s).toContain(`data-track-id={\`${loc}:${surface}:`);
+      expect(s).toContain(`<ClickStat id={\`${loc}:${surface}:`);
+    }
   });
   it('mounts the tracker in the root layout', () => {
     expect(src('../../app/layout.tsx')).toContain('<ClickTracker />');

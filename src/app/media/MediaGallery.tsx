@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import styles from '@/styles/zoel/story-page.module.css';
@@ -243,6 +244,7 @@ export default function MediaGallery({
                       key={item.id}
                       type="button"
                       onClick={() => setOpenVideo(item)}
+                      data-track-id={`ko:media:video:${item.id}`}
                       style={{
                         textAlign: 'left',
                         background: 'transparent',
@@ -329,6 +331,7 @@ export default function MediaGallery({
                             {item.excerpt}
                           </p>
                         )}
+                        <ClickStat id={`ko:media:video:${item.id}`} />
                       </div>
                     </button>
                     );

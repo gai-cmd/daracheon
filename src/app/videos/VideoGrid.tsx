@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import { useContext } from 'react';
 import Image from 'next/image';
 import { VideoContext } from '../BentoClient';
@@ -14,6 +15,7 @@ export default function VideoGrid({ sources }: { sources: string[] }) {
           <button
             type="button"
             onClick={() => open(i)}
+            data-track-id={`ko:videos:${v.id}`}
             aria-label={`${v.title} 재생`}
             className="group block w-full text-left"
           >
@@ -39,6 +41,7 @@ export default function VideoGrid({ sources }: { sources: string[] }) {
               {v.date}
               {sources[i] ? ` · ${sources[i]}` : ''}
             </span>
+            <ClickStat id={`ko:videos:${v.id}`} />
           </button>
         </li>
       ))}

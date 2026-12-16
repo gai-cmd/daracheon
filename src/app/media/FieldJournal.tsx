@@ -1,5 +1,6 @@
 'use client';
 
+import ClickStat from '@/components/analytics/ClickStat';
 import { useEffect, useState } from 'react';
 import styles from '@/styles/zoel/story-page.module.css';
 
@@ -150,6 +151,7 @@ function PostCard({ post, onOpen, active }: { post: FieldPost; onOpen: () => voi
     <button
       type="button"
       onClick={onOpen}
+      data-track-id={`ko:media:field:${post.id}`}
       style={{
         textAlign: 'left', background: 'transparent', padding: 0, border: 0,
         cursor: 'pointer', color: 'inherit', display: 'block', width: '100%',
@@ -194,6 +196,7 @@ function PostCard({ post, onOpen, active }: { post: FieldPost; onOpen: () => voi
           </p>
         )}
       </div>
+      <ClickStat id={`ko:media:field:${post.id}`} />
     </button>
   );
 }
