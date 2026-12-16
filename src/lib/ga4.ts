@@ -316,6 +316,8 @@ export async function fetchJaPageMetrics(opts: {
       metrics: [{ name: 'screenPageViews' }],
       dateRanges,
       dimensionFilter: beginsWith('pagePath'),
+      // limit 를 넘으면 조회수 적은 경로부터 빠지게 한다.
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
       limit,
     }),
     runReport({
@@ -335,6 +337,7 @@ export async function fetchJaPageMetrics(opts: {
           ],
         },
       },
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
       limit,
     }),
   ]);

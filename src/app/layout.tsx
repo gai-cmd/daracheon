@@ -10,8 +10,7 @@ import { imageObject } from '@/lib/seo/image';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analytics/GoogleTagManager';
 import QrBeacon from '@/components/analytics/QrBeacon';
-import PageStat from '@/app/ja/_components/PageStat';
-import { getKoPageMetrics } from '@/lib/ja/page-metrics';
+import KoPageStat from '@/components/layout/KoPageStat';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { readDataSafe, readSingleSafe } from '@/lib/db';
@@ -308,8 +307,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // *Safe = unstable_cache(태그 db:<file>) 경유 + LKG/seed 폴백. admin 저장 시
   // revalidateTag 로 즉시 무효화되므로 편집 반영은 유지된다. (앱 외부 스크립트가
   // blob 을 직접 수정한 경우에만 최대 300s 지연 — 그때는 /api/admin/revalidate-pages 호출.)
-  // SPEC-20261216-ko-view-bar: 한국어 페이지 자신의 지표(1시간 캐시). 한국어 페이지는 관리자만 들어온다.
-  const koMetricsPromise = getKoPageMetrics();
   const [nav, productCategoriesRaw, settings] = await Promise.all([
     readSingleSafe<NavigationData>('navigation'),
     readDataSafe<{ id: string; label: string }>('productCategories'),
@@ -330,7 +327,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       socialLinks?: Array<{ label: string; url: string }>;
     }>('company'),
   ]);
-  const koMetrics = await koMetricsPromise;
   const productCategories = productCategoriesRaw.map((c) => ({ id: c.id, label: c.label }));
   const rawMainNav = nav?.main ?? DEFAULT_MAIN_NAV;
   // 라벨 마이그레이션: '홈쇼핑 특별관' → 'On-Air 특별관' (URL 동일).
@@ -401,7 +397,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ChromeGate>
           <ShippingNoticePopup />
           <NaverLivePopup />
-          <PageStat metrics={koMetrics} locale="ko" />
+          {/* SPEC-20261216-ko-view-bar: 관리자 세션일 때만 /api/admin/page-stat 이 현재 경로 1건을 돌려준다. */}
+          <KoPageStat />
         </ChromeGate>
         {/* Vercel Analytics + Speed Insights — 실제 사용자 LCP/CLS/INP 수집.
             DNT 자동 존중. 환경변수 없이도 동작 (Vercel 대시보드에서 확인). */}

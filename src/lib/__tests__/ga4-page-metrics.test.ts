@@ -92,6 +92,7 @@ describe('fetchJaPageMetrics (SPEC-20261215-ja-view-bar AC-3)', () => {
       dimensionFilter: {
         filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/ja/' } },
       },
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
       limit: 1000,
     });
     expect(ai).toEqual({
@@ -111,6 +112,7 @@ describe('fetchJaPageMetrics (SPEC-20261215-ja-view-bar AC-3)', () => {
           ],
         },
       },
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
       limit: 1000,
     });
   });

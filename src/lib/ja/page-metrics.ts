@@ -104,7 +104,8 @@ export function rescale(values: Record<string, number>, keys: readonly string[])
   return toRatios(subset);
 }
 
-let failedAt: number | null = null;
+// 원천(ja·ko)별 실패 시각. 한 원천의 실패가 다른 원천의 지표를 끄지 않게 따로 둔다.
+const failedAt = new Map<string, number>();
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -114,15 +115,16 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
 }
 
-function inCooldown(): boolean {
-  return failedAt !== null && Date.now() - failedAt < FAILURE_COOLDOWN_MS;
+function inCooldown(src: MetricsSource): boolean {
+  const at = failedAt.get(src.label);
+  return at !== undefined && Date.now() - at < FAILURE_COOLDOWN_MS;
 }
 
 async function loadUncached(src: MetricsSource): Promise<JaPageMetrics> {
   // 실패·타임아웃은 throw 해서 unstable_cache 가 저장하지 않게 한다 (db.ts blobReadRaw 와 같은 방식).
   // @cc:careful 쿨다운은 여기서도 검사·기록한다. 만료된 캐시 항목은 Next 가 백그라운드에서
   // 이 함수를 다시 부르고 오류를 삼키므로, getJaPageMetrics 의 catch 만으로는 쿨다운이 걸리지 않는다.
-  if (inCooldown()) throw new Error('GA4 failure cooldown');
+  if (inCooldown(src)) throw new Error('GA4 failure cooldown');
   try {
     const report = await withTimeout(
       fetchJaPageMetrics({
@@ -136,24 +138,24 @@ async function loadUncached(src: MetricsSource): Promise<JaPageMetrics> {
     console.info(`[ga4] ${src.label} page metrics fetched`);
     return toMetricMap(report);
   } catch (err) {
-    failedAt = Date.now();
+    failedAt.set(src.label, Date.now());
     throw err;
   }
 }
 
 async function getPageMetrics(src: MetricsSource): Promise<JaPageMetrics | null> {
   if (!getGa4Config().ready) return null;
-  if (inCooldown()) return null;
+  if (inCooldown(src)) return null;
   try {
     const cached = unstable_cache(() => loadUncached(src), src.cacheKey, {
       revalidate: CACHE_REVALIDATE_S,
       tags: [src.cacheTag],
     });
     const metrics = await cached();
-    failedAt = null;
+    failedAt.delete(src.label);
     return metrics;
   } catch (err) {
-    failedAt = Date.now();
+    failedAt.set(src.label, Date.now());
     console.warn(`[ga4] ${src.label} page metrics unavailable:`, err instanceof Error ? err.message : err);
     return null;
   }

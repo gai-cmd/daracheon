@@ -287,6 +287,16 @@ describe('getKoPageMetrics (SPEC-20261216-ko-view-bar AC-1)', () => {
     expect(infoSpy).toHaveBeenCalledWith('[ga4] ko page metrics fetched');
   });
 
+  it('a Korean failure does not switch off the Japanese metrics (per-source cooldown)', async () => {
+    const { getKoPageMetrics, getJaPageMetrics } = await load();
+    h.fetchJaPageMetrics.mockResolvedValueOnce(SAMPLE); // ja warms its cache
+    expect(await getJaPageMetrics()).not.toBeNull();
+    h.fetchJaPageMetrics.mockRejectedValueOnce(new Error('ko timeout'));
+    expect(await getKoPageMetrics()).toBeNull();
+    expect(await getJaPageMetrics()).not.toBeNull();
+    expect(h.fetchJaPageMetrics).toHaveBeenCalledTimes(2);
+  });
+
   it('returns null on GA4 failure', async () => {
     const { getKoPageMetrics } = await load();
     h.fetchJaPageMetrics.mockRejectedValue(new Error('HTTP 429'));

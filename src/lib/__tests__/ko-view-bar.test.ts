@@ -9,7 +9,7 @@ const nav = vi.hoisted(() => ({ pathname: '/products' }));
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
 
 import ViewBar from '@/app/ja/_components/ViewBar';
-import PageStat, { isKoStatPath } from '@/app/ja/_components/PageStat';
+import PageStat, { PageStatPill, isKoStatPath } from '@/app/ja/_components/PageStat';
 import BlogCard from '@/app/blog/BlogCard';
 import { KO_METRICS_SINCE } from '@/lib/ja/page-metrics';
 
@@ -24,22 +24,22 @@ describe('ViewBar locale ko (AC-2)', () => {
   });
 });
 
-describe('PageStat locale ko (AC-3)', () => {
-  const metrics = { '/products': M };
-  it('shows the current Korean page and stays off /ja', () => {
-    nav.pathname = '/products/';
-    const out = renderToStaticMarkup(createElement(PageStat, { metrics, locale: 'ko' }));
+describe('Korean page stat pill (AC-3)', () => {
+  it('uses Korean wording and stays off /ja', () => {
+    const out = renderToStaticMarkup(createElement(PageStatPill, { m: M, locale: 'ko' }));
     expect(out).toContain('이 페이지');
     expect(out).toContain('30일 1,234 PV · AI 유입 5');
     expect(out).toContain(`(${KO_METRICS_SINCE}~)`);
-    nav.pathname = '/ja/products';
-    expect(renderToStaticMarkup(createElement(PageStat, { metrics, locale: 'ko' }))).toBe('');
+    expect(isKoStatPath('/products')).toBe(true);
     expect(isKoStatPath('/japan')).toBe(true);
     expect(isKoStatPath('/ja')).toBe(false);
+    expect(isKoStatPath('/ja/products')).toBe(false);
   });
-  it('renders nothing without metrics', () => {
-    nav.pathname = '/products';
-    expect(renderToStaticMarkup(createElement(PageStat, { metrics: null, locale: 'ko' }))).toBe('');
+  it('keeps the Japanese pill unchanged', () => {
+    nav.pathname = '/ja/products/';
+    const out = renderToStaticMarkup(createElement(PageStat, { metrics: { '/ja/products': M } }));
+    expect(out).toContain('このページ');
+    expect(out).toContain('30日 1,234 PV · AI流入 5');
   });
 });
 

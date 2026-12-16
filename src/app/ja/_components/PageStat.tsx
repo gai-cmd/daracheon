@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import type { JaPageMetrics } from '@/lib/ja/page-metrics';
+import type { JaPageMetric, JaPageMetrics } from '@/lib/ja/page-metrics';
 
 // SPEC-20261215-ja-view-bar REQ-13 — the current /ja page's own 30-day views and AI referrals.
 // @cc:careful Keep in step with JA_METRICS_SINCE in src/lib/ja/page-metrics.ts (client code must not import it).
@@ -28,19 +28,9 @@ export function isKoStatPath(key: string): boolean {
   return !(key === '/ja' || key.startsWith('/ja/'));
 }
 
-export default function PageStat({
-  metrics,
-  locale = 'ja',
-}: {
-  metrics: JaPageMetrics | null;
-  locale?: 'ja' | 'ko';
-}) {
-  const pathname = usePathname();
-  if (!metrics || !pathname) return null;
-  const key = pagePathKey(pathname);
+/** The fixed bottom-right pill. `locale` picks the wording and the since date. */
+export function PageStatPill({ m, locale = 'ja' }: { m: JaPageMetric; locale?: 'ja' | 'ko' }) {
   const ko = locale === 'ko';
-  if (ko && !isKoStatPath(key)) return null;
-  const m = metrics[key] ?? { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 };
   return (
     <div
       data-page-stat={locale}
@@ -69,4 +59,11 @@ export default function PageStat({
       `}</style>
     </div>
   );
+}
+
+export default function PageStat({ metrics }: { metrics: JaPageMetrics | null }) {
+  const pathname = usePathname();
+  if (!metrics || !pathname) return null;
+  const m = metrics[pagePathKey(pathname)] ?? { pv30: 0, ai30: 0, pvAll: 0, aiAll: 0 };
+  return <PageStatPill m={m} />;
 }
