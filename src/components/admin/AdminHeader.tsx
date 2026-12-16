@@ -13,6 +13,7 @@ const pageTitles: Record<string, string> = {
   '/admin/broadcasts': '홈쇼핑 방송',
   '/admin/faq': 'FAQ 관리',
   '/admin/settings': '설정',
+  '/admin/clicks': '클릭 현황',
 };
 
 const MODULE_LABELS: Record<string, string> = {

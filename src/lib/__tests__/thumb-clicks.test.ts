@@ -21,6 +21,7 @@ import { clickLabel } from '@/components/analytics/ClickStat';
 import ClickTracker, { MAX_TRACK_ID, normTrackId, sendClick, trackId } from '@/components/analytics/ClickTracker';
 import { CLICK_CONTENT_TYPE, CLICK_EVENT_NAME, fetchContentClicks } from '@/lib/ga4';
 import { CLICK_METRICS_SINCE, toClickMap } from '@/lib/ja/page-metrics';
+import { describeClickId } from '@/lib/click-ids';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -259,5 +260,34 @@ describe('tagged surfaces (AC-3)', () => {
   });
   it('mounts the tracker in the root layout', () => {
     expect(src('../../app/layout.tsx')).toContain('<ClickTracker />');
+  });
+});
+
+describe('admin click list (AC-7)', () => {
+  const src = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+  it.each([
+    ['ko:naver-live:scene:agallocha', 'ko', 'naver-live', 'agallocha', '장면', '/naver-live'],
+    ['ja:naver-live:film', 'ja', 'naver-live', '대표 영상', '', '/ja/naver-live'],
+    ['ko:feed:yt:abc', 'ko', 'feed', 'abc', '유튜브', 'https://www.youtube.com/watch?v=abc'],
+    ['ja:feed:blog:my-post', 'ja', 'feed', 'my-post', '블로그', '/ja/blog/my-post'],
+    ['ko:home:ig:123', 'ko', 'home-ig', '123', '', null],
+    ['ko:products:oil', 'ko', 'products', 'oil', '', '/products/oil'],
+    ['ja:product:oil:main', 'ja', 'product', 'oil', '대표 이미지', '/ja/products/oil'],
+    ['ko:product:oil:img:3', 'ko', 'product', 'oil', '갤러리 3번', '/products/oil'],
+    ['ko:post:my-post:body:2', 'ko', 'post', 'my-post', '본문 2번째 이미지', '/blog/my-post'],
+    ['ko:post:my-post:cover', 'ko', 'post', 'my-post', '커버', '/blog/my-post'],
+    ['ko:post-rail:other', 'ko', 'post-rail', 'other', '', '/blog/other'],
+    ['ja:videos:xyz', 'ja', 'videos', 'xyz', '', 'https://www.youtube.com/watch?v=xyz'],
+    ['ko:media:field:f1', 'ko', 'media-field', 'f1', '', null],
+    ['ko:media-related:m1', 'ko', 'media-related', 'm1', '', null],
+    ['weird', null, '기타', 'weird', '', null],
+  ])('%s', (id, locale, surface, item, part, href) => {
+    expect(describeClickId(id)).toMatchObject({ locale, surface, item, part, href });
+  });
+  it('is an admin screen linked from the sidebar, reading the admin-only API', () => {
+    const page = src('../../app/admin/(dashboard)/clicks/page.tsx');
+    expect(page).toContain("fetch('/api/admin/click-stats'");
+    expect(page).toContain('describeClickId');
+    expect(src('../../components/admin/AdminSidebar.tsx')).toContain("href: '/admin/clicks'");
   });
 });

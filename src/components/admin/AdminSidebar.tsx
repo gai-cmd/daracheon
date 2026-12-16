@@ -21,6 +21,7 @@ interface NotificationCounts {
 
 const navItems: NavItem[] = [
   { label: '대시보드', href: '/admin', icon: '◉' },
+  { label: '클릭 현황', href: '/admin/clicks', icon: '◔' },
   { label: '메인 페이지', href: '/admin/pages/home-main', icon: '⌂' },
   { label: '침향 이야기', href: '/admin/pages/about-agarwood', icon: '◎' },
   { label: '브랜드 이야기', href: '/admin/pages/brand-story', icon: '◈' },
