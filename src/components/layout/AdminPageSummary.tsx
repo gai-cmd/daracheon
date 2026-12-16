@@ -46,6 +46,34 @@ export function markDenied(): void {
   }
 }
 
+/** Lift the deny window (an admin just reached /admin, so the session exists now). */
+export function clearDenied(): void {
+  try {
+    store()?.removeItem(DENIED_KEY);
+  } catch {
+    // nothing to clear
+  }
+}
+
+/** True on signed-in admin screens: every /admin path except the login and reset pages. */
+export function isAdminScreen(key: string): boolean {
+  if (!(key === '/admin' || key.startsWith('/admin/'))) return false;
+  return !['/admin/login', '/admin/password-reset', '/admin/sso-handoff'].some((p) => key === p || key.startsWith(`${p}/`));
+}
+
+/**
+ * Mounted outside ChromeGate: an admin who got 401 on a public page before signing in
+ * reaches /admin after login, which clears the wait so metrics show right away.
+ */
+export function MetricsDenyReset() {
+  const pathname = usePathname();
+  const key = pathname ? pagePathKey(pathname) : null;
+  useEffect(() => {
+    if (key && isAdminScreen(key)) clearDenied();
+  }, [key]);
+  return null;
+}
+
 const loaded: Partial<Record<SummaryLocale, Promise<PageSummary | null>>> = {};
 
 /** For tests: forget the per-tab summaries. */
