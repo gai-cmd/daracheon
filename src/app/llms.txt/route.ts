@@ -8,6 +8,7 @@ import { readSingleSafe, readDataSafe } from '@/lib/db';
 import type { Product } from '@/data/products';
 import robots from '@/app/robots';
 import { llmsProductPath, llmsProductPriceAndStock, robotsCrawlerLine } from './llms-facts';
+import { KO_BRAND_NAME, KO_LEGAL_NAME, KO_PAGES, KO_TAX_ID, KO_TOPIC_HUBS } from './llms-ko';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 86400; // 1일
@@ -40,29 +41,28 @@ export async function GET() {
   lines.push('');
   lines.push('> 침향(沈香, Agarwood) 관련 브랜드 사이트.');
   lines.push('> 본 파일은 DB 에 저장된 등록값만 출력합니다. 미검증 주장·평가어 자동 추가 없음.');
+  lines.push(`> 전체 버전: ${SITE_URL}/llms-full.txt · 일본어판: ${SITE_URL}/ja/llms.txt`);
   lines.push('');
 
-  /* ── 회사 기본 정보 (DB 등록값만) ── */
-  const companyName = (company as { name?: string }).name;
+  /* ── 회사 기본 정보 ──
+   *  법인명·브랜드는 고정값(llms-ko.ts). 관리자 화면의 회사 이름에는 브랜드명 '대라천'이
+   *  들어 있어 법인 자리에 쓰지 않는다. 나머지는 DB 등록값만. */
   const companyDesc = (company as { description?: string }).description;
   const phone = (company as { phone?: string }).phone;
   const email = (company as { email?: string }).email;
   const address = (company as { address?: string }).address;
   const foundingDate = (company as { foundingDate?: string }).foundingDate;
 
-  if (
-    hasValue(companyName) || hasValue(companyDesc) || hasValue(phone) ||
-    hasValue(email) || hasValue(address) || hasValue(foundingDate)
-  ) {
-    lines.push('## 회사 정보');
-    if (hasValue(companyName)) lines.push(`- 법인: ${companyName}`);
-    if (hasValue(foundingDate)) lines.push(`- 설립일: ${foundingDate}`);
-    if (hasValue(companyDesc)) lines.push(`- 소개: ${companyDesc}`);
-    if (hasValue(address)) lines.push(`- 주소: ${address}`);
-    if (hasValue(phone)) lines.push(`- 전화: ${phone}`);
-    if (hasValue(email)) lines.push(`- 이메일: ${email}`);
-    lines.push('');
-  }
+  lines.push('## 회사 정보');
+  lines.push(`- 법인: ${KO_LEGAL_NAME}`);
+  lines.push(`- 브랜드: ${KO_BRAND_NAME}`);
+  lines.push(`- 사업자등록번호: ${KO_TAX_ID}`);
+  if (hasValue(foundingDate)) lines.push(`- 설립일: ${foundingDate}`);
+  if (hasValue(companyDesc)) lines.push(`- 소개: ${companyDesc}`);
+  if (hasValue(address)) lines.push(`- 주소: ${address}`);
+  if (hasValue(phone)) lines.push(`- 전화: ${phone}`);
+  if (hasValue(email)) lines.push(`- 이메일: ${email}`);
+  lines.push('');
 
   /* ── 공개된 제품 (실제 등록 데이터만) ── */
   if (visibleProducts.length > 0) {
@@ -121,21 +121,16 @@ export async function GET() {
   lines.push('- **GMP/HACCP**: 우수 제조 기준 / 식품 안전 관리 인증.');
   lines.push('');
 
+  /* ── 주제별 안내 (주제 허브 본문과 같은 출처) ── */
+  lines.push('## 주제별 안내');
+  for (const h of KO_TOPIC_HUBS) lines.push(`- **${h.headline}**: ${h.description} → ${SITE_URL}${h.path}`);
+  lines.push('');
+
   /* ── 페이지 인덱스 ── */
   lines.push('## 페이지');
-  lines.push(`- 홈: ${SITE_URL}`);
-  lines.push(`- 침향 이야기: ${SITE_URL}/about-agarwood`);
-  lines.push(`- 베트남 침향 (산지 문헌·학명·5개 직영 농장): ${SITE_URL}/vietnam-agarwood`);
-  lines.push(`- 침향 오일 (정의·72시간 증류 공정·고르는 법·사용법): ${SITE_URL}/agarwood-oil`);
-  lines.push(`- 브랜드 스토리: ${SITE_URL}/brand-story`);
-  lines.push(`- 제품 소개: ${SITE_URL}/products`);
-  lines.push(`- 회사소개: ${SITE_URL}/company`);
-  // /process 는 /media 로 영구 이동됐다 — 이동 전 주소를 적지 않는다.
-  lines.push(`- 검증 공정: ${SITE_URL}/media`);
-  lines.push(`- 고객 후기: ${SITE_URL}/reviews`);
-  lines.push(`- 홈쇼핑 편성: ${SITE_URL}/home-shopping`);
-  lines.push(`- 미디어 갤러리: ${SITE_URL}/media`);
-  lines.push(`- 고객 지원·FAQ: ${SITE_URL}/company#contact`);
+  for (const pg of KO_PAGES) lines.push(`- ${pg.label}: ${SITE_URL}${pg.path}`);
+  lines.push(`- RSS (블로그): ${SITE_URL}/rss.xml`);
+  lines.push(`- 사이트맵: ${SITE_URL}/sitemap.xml`);
   // 일본어판은 독립 안내 파일을 따로 둔다(src/app/ja/llms.txt).
   lines.push(`- 일본어판 (日本語版): ${SITE_URL}/ja — AI 안내: ${SITE_URL}/ja/llms.txt`);
   lines.push('');

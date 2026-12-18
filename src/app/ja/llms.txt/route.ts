@@ -12,7 +12,7 @@ import {
   jaProductPriceAndStock,
   jaVisibleProducts,
 } from '@/lib/ja/aeo';
-import { jaRobotsCrawlerLine, JA_CITATION_POLICY, JA_ONE_LINER } from '@/lib/ja/llms-shared';
+import { jaRobotsCrawlerLine, JA_CITATION_POLICY, JA_COMPANY_LINES, JA_ONE_LINER } from '@/lib/ja/llms-shared';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +23,10 @@ export function GET() {
   L.push(`> ${JA_ONE_LINER}`);
   L.push('> 本ファイルは日本語版サイト（/ja）の内容だけをまとめています。韓国語版は ' + `${JA_SITE}/llms.txt` + ' をご覧ください。');
   L.push(`> 全文版: ${JA_SITE}/ja/llms-full.txt`);
+  L.push('');
+
+  L.push('## 会社情報');
+  for (const line of JA_COMPANY_LINES) L.push(line);
   L.push('');
 
   L.push('## 製品');

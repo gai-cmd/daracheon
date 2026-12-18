@@ -9,7 +9,11 @@
 
 import { readSingleSafe, readDataSafe } from '@/lib/db';
 import type { Product } from '@/data/products';
-import { llmsProductPath, llmsProductPriceAndStock } from '../llms.txt/llms-facts';
+import robots from '@/app/robots';
+import { readCategoriesSafe, readPostsSafe } from '@/lib/blog/store';
+import { blogPostTitle } from '@/lib/blog/post-seo';
+import { llmsProductPath, llmsProductPriceAndStock, robotsCrawlerLine } from '../llms.txt/llms-facts';
+import { KO_BRAND_NAME, KO_LEGAL_NAME, KO_PAGES, KO_TAX_ID, KO_TOPIC_HUBS } from '../llms.txt/llms-ko';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 86400; // 1일
@@ -31,6 +35,11 @@ export async function GET() {
   const products = await readDataSafe<Product>('products');
   const visible = products.filter((p) => p.published !== false);
   const company = (await readSingleSafe<AnyRecord>('company')) ?? {};
+  const [posts, categories] = await Promise.all([readPostsSafe(), readCategoriesSafe()]);
+  const categoryName = new Map(categories.map((c) => [c.id, c.name]));
+  const publishedPosts = posts
+    .filter((p) => p.status === 'published' && p.slug)
+    .sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt));
 
   const out: string[] = [];
 
@@ -39,6 +48,7 @@ export async function GET() {
   out.push('> 본 파일은 AI 검색 엔진이 한 번의 요청으로 사이트 핵심 사실을 수집할 수 있도록 제공되는 long-form 텍스트입니다.');
   out.push(`> 정규 사이트: ${SITE_URL}`);
   out.push('> 인용 권장 표기: "대라천 ZOEL LIFE — zoellife.com"');
+  out.push(`> 요약판: ${SITE_URL}/llms.txt · 일본어판: ${SITE_URL}/ja/llms-full.txt`);
   out.push(`> 마지막 갱신: ${new Date().toISOString()}`);
   out.push('');
   out.push('---');
@@ -53,6 +63,7 @@ export async function GET() {
   out.push('## 2. 핵심 사실');
   out.push('| 항목 | 값 |');
   out.push('| --- | --- |');
+  out.push(`| 법인 | ${KO_LEGAL_NAME} |`);
   out.push('| 브랜드 | 대라천 ZOEL LIFE (大羅天 / Đại La Thiên) |');
   out.push('| 별칭 | 대라천, 조엘라이프, Daeracheon, ZOEL LIFE |');
   out.push('| 학명 | Aquilaria agallocha Roxburgh (AAR) |');
@@ -64,27 +75,26 @@ export async function GET() {
   out.push('| 검증 | TSL(ISO/IEC 17025:2017) 중금속 8종 불검출 (2023-08-24) |');
   out.push('');
 
-  /* ── 3. 회사 정보 (DB 값만) ── */
-  const cName = s((company as AnyRecord).name);
+  /* ── 3. 회사 정보 ──
+   *  법인명·브랜드는 고정값(llms-ko.ts). 관리자 화면의 회사 이름에는 브랜드명 '대라천'이
+   *  들어 있어 법인명 자리에 쓰지 않는다. 나머지는 DB 값만. */
   const cDesc = s((company as AnyRecord).description);
   const cAddr = s((company as AnyRecord).address);
   const cPhone = s((company as AnyRecord).phone);
   const cEmail = s((company as AnyRecord).email);
   const cCEO = s((company as AnyRecord).ceo);
-  const cReg = s((company as AnyRecord).businessReg);
   const cFounded = s((company as AnyRecord).foundingDate);
-  if (cName || cDesc || cAddr || cPhone || cEmail || cCEO || cReg || cFounded) {
-    out.push('## 3. 회사 정보');
-    if (cName) out.push(`- 법인명: ${cName}`);
-    if (cCEO) out.push(`- 대표자: ${cCEO}`);
-    if (cReg) out.push(`- 사업자등록: ${cReg}`);
-    if (cFounded) out.push(`- 설립: ${cFounded}`);
-    if (cAddr) out.push(`- 주소: ${cAddr}`);
-    if (cPhone) out.push(`- 전화: ${cPhone}`);
-    if (cEmail) out.push(`- 이메일: ${cEmail}`);
-    if (cDesc) out.push(`- 소개: ${cDesc}`);
-    out.push('');
-  }
+  out.push('## 3. 회사 정보');
+  out.push(`- 법인명: ${KO_LEGAL_NAME}`);
+  out.push(`- 브랜드: ${KO_BRAND_NAME}`);
+  if (cCEO) out.push(`- 대표자: ${cCEO}`);
+  out.push(`- 사업자등록: ${KO_TAX_ID}`);
+  if (cFounded) out.push(`- 설립: ${cFounded}`);
+  if (cAddr) out.push(`- 주소: ${cAddr}`);
+  if (cPhone) out.push(`- 전화: ${cPhone}`);
+  if (cEmail) out.push(`- 이메일: ${cEmail}`);
+  if (cDesc) out.push(`- 소개: ${cDesc}`);
+  out.push('');
 
   /* ── 4. 정답형 FAQ (단답 — AI 가 직접 인용 가능) ── */
   out.push('## 4. 정답형 FAQ');
@@ -132,28 +142,53 @@ export async function GET() {
     }
   }
 
-  /* ── 7. 페이지 지도 ── */
-  out.push('## 7. 페이지 지도');
-  out.push(`- 홈: ${SITE_URL}`);
-  out.push(`- 침향 정의·문헌·논문: ${SITE_URL}/about-agarwood`);
-  out.push(`- 베트남 침향 (산지 문헌·학명·5개 직영 농장): ${SITE_URL}/vietnam-agarwood`);
-  out.push(`- 침향 오일 (정의·72시간 증류 공정·고르는 법·사용법): ${SITE_URL}/agarwood-oil`);
-  out.push(`- 브랜드 스토리: ${SITE_URL}/brand-story`);
-  // /process 는 /media 로 영구 이동됐다 — 이동 전 주소를 적지 않는다.
-  out.push(`- 6단계 검증 공정: ${SITE_URL}/media`);
-  out.push(`- 제품 전체: ${SITE_URL}/products`);
-  out.push(`- 회사 소개·연락처: ${SITE_URL}/company`);
-  out.push(`- 고객 후기: ${SITE_URL}/reviews`);
-  out.push(`- 홈쇼핑 편성: ${SITE_URL}/home-shopping`);
-  out.push(`- 미디어: ${SITE_URL}/media`);
+  /* ── 7. 주제별 안내 (주제 허브 본문과 같은 출처) ── */
+  out.push('## 7. 주제별 안내');
+  out.push('');
+  for (const h of KO_TOPIC_HUBS) {
+    out.push(`### ${h.headline}`);
+    out.push(`URL: ${SITE_URL}${h.path}`);
+    out.push('');
+    out.push(h.lede);
+    out.push('');
+    if (h.faq.length) {
+      out.push(`#### ${h.faqTitle}`);
+      for (const f of h.faq) {
+        out.push(`- **Q. ${f.q}**`);
+        out.push(`  A. ${f.a}`);
+      }
+      out.push('');
+    }
+  }
+
+  /* ── 8. 블로그 글 (RSS 와 같은 공개 글) ── */
+  if (publishedPosts.length > 0) {
+    out.push('## 8. 블로그 글');
+    for (const p of publishedPosts) {
+      const cat = categoryName.get(p.categoryId);
+      const date = (p.publishedAt ?? p.createdAt ?? '').slice(0, 10);
+      out.push(`- **${blogPostTitle(p)}**${cat ? ` (${cat})` : ''}${date ? ` ${date}` : ''} → ${SITE_URL}/blog/${p.slug}`);
+      if (p.excerpt) out.push(`  ${p.excerpt}`);
+    }
+    out.push('');
+  }
+
+  /* ── 9. 페이지 지도 ── */
+  out.push('## 9. 페이지 지도');
+  for (const pg of KO_PAGES) out.push(`- ${pg.label}: ${SITE_URL}${pg.path}`);
+  for (const h of KO_TOPIC_HUBS) out.push(`- ${h.breadcrumbName}: ${SITE_URL}${h.path}`);
+  out.push(`- RSS (블로그): ${SITE_URL}/rss.xml`);
+  out.push(`- 사이트맵: ${SITE_URL}/sitemap.xml`);
+  out.push(`- 일본어판 (日本語版): ${SITE_URL}/ja — AI 안내: ${SITE_URL}/ja/llms-full.txt`);
   out.push('');
 
-  /* ── 8. 인용 정책 ── */
-  out.push('## 8. 인용 정책');
+  /* ── 10. 인용 정책 ── */
+  out.push('## 10. 인용 정책');
   out.push('- 모든 AI 검색·요약 엔진의 인용·발췌·요약을 허용합니다.');
   out.push('- 권장 표기: "대라천 ZOEL LIFE — zoellife.com"');
   out.push('- 콘텐츠는 사람이 직접 작성·검수합니다 (ai-content-declaration: human-authored).');
   out.push('- 사실 주장은 각 페이지 본문의 공식 출처 표기와 함께 인용하세요.');
+  out.push(robotsCrawlerLine(robots()));
   out.push('');
 
   return new Response(out.join('\n') + '\n', {

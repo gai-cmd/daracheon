@@ -14,7 +14,7 @@ import {
   jaPublishedPosts,
   jaVisibleProducts,
 } from '@/lib/ja/aeo';
-import { jaRobotsCrawlerLine, JA_CITATION_POLICY, JA_ONE_LINER } from '@/lib/ja/llms-shared';
+import { jaRobotsCrawlerLine, JA_CITATION_POLICY, JA_COMPANY_LINES, JA_ONE_LINER } from '@/lib/ja/llms-shared';
 
 export const dynamic = 'force-static';
 
@@ -32,7 +32,11 @@ export function GET() {
   O.push(JA_ONE_LINER);
   O.push('');
 
-  O.push('## 2. 製品');
+  O.push('## 2. 会社情報');
+  for (const line of JA_COMPANY_LINES) O.push(line);
+  O.push('');
+
+  O.push('## 3. 製品');
   for (const p of jaVisibleProducts()) {
     O.push(`### ${p.name}`);
     O.push(`- 価格・在庫: ${jaProductPriceAndStock(p)}（韓国ウォン表示）`);
@@ -41,7 +45,7 @@ export function GET() {
     O.push('');
   }
 
-  O.push('## 3. よくあるご質問');
+  O.push('## 4. よくあるご質問');
   O.push('');
   for (const f of HOME_FAQ_JA) {
     O.push(`### Q. ${f.q}`);
@@ -49,7 +53,7 @@ export function GET() {
     O.push('');
   }
 
-  O.push('## 4. テーマ別ガイド');
+  O.push('## 5. テーマ別ガイド');
   O.push('');
   for (const h of JA_TOPIC_HUBS) {
     O.push(`### ${h.headline}`);
@@ -69,7 +73,7 @@ export function GET() {
 
   const companyFaq = jaCompanyFaq();
   if (companyFaq.length) {
-    O.push('## 5. 会社概要ページのよくあるご質問');
+    O.push('## 6. 会社概要ページのよくあるご質問');
     O.push(`出典: ${JA_SITE}/ja/company`);
     O.push('');
     for (const f of companyFaq) {
@@ -79,7 +83,7 @@ export function GET() {
     }
   }
 
-  O.push('## 6. ブログ記事');
+  O.push('## 7. ブログ記事');
   const categoryName = new Map(jaBlogCategoryList().map((c) => [c.id, c.name]));
   for (const p of jaPublishedPosts()) {
     const cat = categoryName.get(p.categoryId);
@@ -89,7 +93,7 @@ export function GET() {
   }
   O.push('');
 
-  O.push('## 7. 引用ポリシー');
+  O.push('## 8. 引用ポリシー');
   for (const line of JA_CITATION_POLICY) O.push(line);
   O.push(jaRobotsCrawlerLine(robots()));
   O.push('');

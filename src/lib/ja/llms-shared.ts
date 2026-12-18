@@ -32,3 +32,11 @@ export function jaRobotsCrawlerLine(robots: MetadataRoute.Robots): string {
   if (blocked.length) parts.push(`拒否（Disallow）— ${blocked.join('・')}`);
   return `- robots.txt: ${parts.join(' / ')}。`;
 }
+
+/** 会社情報 — 法人とブランドを分けて書く（韓国語版 llms・サイト全体の Organization/Brand と同じ基準）。 */
+export const JA_COMPANY_LINES = [
+  '- 法人: 株式会社 ZOEL LIFE（ZOEL LIFE Co., Ltd.、韓国法人）',
+  '- ブランド: 大羅天 ZOEL LIFE（大羅天「眞」沈香）',
+  '- 事業者登録番号（韓国）: 749-86-03668',
+  `- 会社概要・お問い合わせ: ${JA_SITE}/ja/company`,
+];
