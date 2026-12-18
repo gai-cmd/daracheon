@@ -14,7 +14,7 @@ import { withJaVideoTitles } from '@/lib/ja/video-titles';
 import { YOUTUBE_STORE, type YoutubeStore } from '@/lib/youtube-sync';
 import { feedDateKey, feedDateLabel, type FeedItem } from '@/lib/home-feed';
 import JsonLd from '@/components/ui/JsonLd';
-import { imageObject } from '@/lib/seo/image';
+import { imageObjectJa } from '@/app/ja/blog/_lib/blog-ja';
 import { jaCategoryLabel } from '@/components/layout/ja/ja-labels';
 import { HOME_FAQ_JA as HOME_FAQ, faqPageNodeJa as faqPageNode } from './_home/home-faq-ja';
 import { resolveHomeMainJa as resolveHomeMain } from './_home/home-main-ja';
@@ -97,7 +97,7 @@ const homeJsonLd = {
       primaryImageOfPage: { '@id': `${PAGE_URL}#primary-image` },
       breadcrumb: { '@id': `${PAGE_URL}#breadcrumb-home` },
     },
-    imageObject({
+    imageObjectJa({
       id: `${PAGE_URL}#primary-image`,
       url: `${SITE_URL}/opengraph-image.jpg`,
       caption: '大羅天 ZOEL LIFE ― ベトナムで25年以上にわたり直営農場で育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる正規品の沈香',

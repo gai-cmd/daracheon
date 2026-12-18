@@ -66,6 +66,7 @@ export default function robots(): MetadataRoute.Robots {
       ...aiRules,
       ...TRAINING_CRAWLERS.map((ua) => ({ userAgent: ua, disallow: '/' })),
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    // 일본어판(/ja)은 독립 sitemap 을 따로 둔다(src/app/ja/sitemap.ts).
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/ja/sitemap.xml`],
   };
 }

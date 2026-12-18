@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
 import HtmlLang from './HtmlLang';
+import JsonLd from '@/components/ui/JsonLd';
+import { jaSiteJsonLd, JA_RSS_PATH, JA_RSS_TITLE } from '@/lib/ja/site-jsonld';
 import PageStat from './_components/PageStat';
 import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 
@@ -74,6 +76,10 @@ export default async function JaLayout({ children }: { children: ReactNode }) {
     <>
       <style dangerouslySetInnerHTML={{ __html: JA_FONT_CSS }} />
       <HtmlLang lang="ja" />
+      {/* 루트 layout 의 한국어 사이트 JSON-LD·RSS 링크는 /ja 에서 빠지고(KoOnly) 여기 일본어판이 대신 들어간다.
+          <link> 는 React 19 가 <head> 로 끌어올린다. */}
+      <link rel="alternate" type="application/rss+xml" title={JA_RSS_TITLE} href={`https://zoellife.com${JA_RSS_PATH}`} />
+      <JsonLd data={jaSiteJsonLd} />
       {children}
       <PageStat metrics={metrics} />
     </>

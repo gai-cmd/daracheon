@@ -4,7 +4,7 @@ import { readDataUncached } from '@/lib/db';
 import { readJaSingle, readJaList } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
 import JsonLd from '@/components/ui/JsonLd';
-import { imageObject } from '@/lib/seo/image';
+import { imageObjectJa } from '@/app/ja/blog/_lib/blog-ja';
 import { buildVideoObjects, type VideoCandidate } from '@/lib/seo/video';
 import MediaPageClient, { type FarmStoryData, type SceneSection } from './_components/MediaPageClient';
 import TopicLinks, { type TopicLink } from '@/components/seo/TopicLinks';
@@ -99,7 +99,7 @@ function buildMediaJsonLd(media: MediaItem[], videoCandidates: VideoCandidate[])
       image: photos
         .filter((p): p is typeof p & { image: string } => Boolean(p.image))
         .map((p) =>
-        imageObject({
+        imageObjectJa({
           url: p.image,
           name: p.title,
           caption: p.title,

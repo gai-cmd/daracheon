@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { readJaList } from '@/lib/ja/data';
 import JsonLd from '@/components/ui/JsonLd';
 import { jaHref } from '@/lib/ja/href';
-import { imageObject } from '@/lib/seo/image';
+import { imageObjectJa } from '@/app/ja/blog/_lib/blog-ja';
 import { toUploadDateTime } from '@/lib/seo/video';
 import styles from '@/styles/zoel/story-page.module.css';
 import type { MediaItem } from '../_components/MediaGallery';
@@ -74,7 +74,7 @@ export default async function MediaDetailPage({ params }: { params: Promise<{ id
         }
       : {
           '@context': 'https://schema.org',
-          ...imageObject({
+          ...imageObjectJa({
             // 이미지가 없는 레코드는 사이트 대표 OG 이미지로 폴백 —
             // contentUrl 없는 ImageObject 는 구조화 데이터로 무효.
             url: item.image ?? '/opengraph-image.jpg',

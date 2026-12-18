@@ -6,6 +6,7 @@ import ChromeGate from '@/components/layout/ChromeGate';
 import ShippingNoticePopup from '@/components/layout/ShippingNoticePopup';
 import NaverLivePopup from '@/components/layout/NaverLivePopup';
 import JsonLd from '@/components/ui/JsonLd';
+import KoOnly from '@/components/seo/KoOnly';
 import { imageObject } from '@/lib/seo/image';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analytics/GoogleTagManager';
@@ -382,8 +383,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* hreflang 는 metadata.alternates.languages 가 자동 생성 — 중복 선언 제거. */}
         {/* RSS 자동 발견 — metadata.alternates.types 는 홈(page.tsx)의 alternates 재정의에
             덮여 사라지므로 head 에 직접 선언. 피드 본체: src/app/rss.xml/route.ts */}
-        <link rel="alternate" type="application/rss+xml" title="대라천 ZOEL LIFE 침향 이야기" href={`${SITE_URL}/rss.xml`} />
-        <JsonLd data={siteJsonLd} />
+        {/* /ja 는 일본어판 RSS·사이트 JSON-LD 를 src/app/ja/layout.tsx 에서 넣으므로 한국어판은 빠진다. */}
+        <KoOnly>
+          <link rel="alternate" type="application/rss+xml" title="대라천 ZOEL LIFE 침향 이야기" href={`${SITE_URL}/rss.xml`} />
+          <JsonLd data={siteJsonLd} />
+        </KoOnly>
         <GoogleTagManager />
         <GoogleAnalytics />
       </head>

@@ -4,7 +4,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import FaqSection from '@/components/seo/FaqSection';
 import TopicLinks, { type TopicLink } from '@/components/seo/TopicLinks';
 import { faqPageNode, type FaqEntry } from '@/lib/seo/home-faq';
-import { imageObject } from '@/lib/seo/image';
+import { imageObjectJa } from '@/app/ja/blog/_lib/blog-ja';
 import { isStoredImageUrl } from '@/lib/blog/image-alt';
 import { pageDateModified } from '@/lib/seo/sitemap-pages';
 import { readJaSingle } from '@/lib/ja/data';
@@ -65,7 +65,7 @@ const ARTICLE_FALLBACK_IMAGE = `${SITE_URL}/opengraph-image.jpg`;
 function articleImage(heroImage: string | undefined) {
   const url = heroImage?.trim();
   if (!url || !isStoredImageUrl(url)) return ARTICLE_FALLBACK_IMAGE;
-  return imageObject({ url, caption: '沈香の物語 — MFDS告示の学名 Aquilaria agallocha Roxburgh' });
+  return imageObjectJa({ url, caption: '沈香の物語 — MFDS告示の学名 Aquilaria agallocha Roxburgh' });
 }
 
 const articleJsonLdBase = {

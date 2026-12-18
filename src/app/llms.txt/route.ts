@@ -136,6 +136,8 @@ export async function GET() {
   lines.push(`- 홈쇼핑 편성: ${SITE_URL}/home-shopping`);
   lines.push(`- 미디어 갤러리: ${SITE_URL}/media`);
   lines.push(`- 고객 지원·FAQ: ${SITE_URL}/company#contact`);
+  // 일본어판은 독립 안내 파일을 따로 둔다(src/app/ja/llms.txt).
+  lines.push(`- 일본어판 (日本語版): ${SITE_URL}/ja — AI 안내: ${SITE_URL}/ja/llms.txt`);
   lines.push('');
 
   /* ── 인용 정책 (AI Search 친화) ── */
