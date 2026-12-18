@@ -9,9 +9,33 @@ import { getJaPageMetrics } from '@/lib/ja/page-metrics';
 // 한국어↔일본어 hreflang 은 sitemap.xml(src/lib/ja/sitemap.ts)이 선언한다.
 // 페이지별 noindex(예: agarwood-edition)는 각 페이지 metadata 가 그대로 유지한다.
 // 루트 레이아웃의 title.template 은 한국어 브랜드명을 붙이므로 /ja 하위는 일본어 템플릿으로 바꾼다.
-// (metadata 는 키 단위로 얕게 병합되므로 title 만 넣는다 — openGraph 등을 여기 넣으면 루트 값이 통째로 사라진다.)
+// (metadata 는 키 단위로 얕게 병합된다 — openGraph 는 넣지 않는다. /ja 페이지마다 일본어 openGraph 를 직접 둔다.)
+// 작성자·발행처·키워드·twitter·citation 은 루트가 한국어로 채우므로 /ja 에서 일본어로 덮는다.
+// twitter·other 는 객체째 바뀌므로 루트의 나머지 키(card·images, ai-content-declaration·citation-url)도 함께 적는다.
+const JA_BRAND = '大羅天 ZOEL LIFE';
 export const metadata: Metadata = {
   title: { default: '大羅天「眞」沈香', template: '%s | 大羅天「眞」沈香' },
+  keywords: [
+    '沈香', '大羅天', '「眞」沈香', 'ZOEL LIFE', '沈香とは', '沈香オイル', '沈香オイルカプセル',
+    '沈香丸', '沈香丹', '沈香水', '沈香茶', '沈香線香', 'ベトナム沈香', '直営農場', '正規品の沈香',
+    'Aquilaria agallocha Roxburgh', 'アガロチャ',
+  ],
+  authors: [{ name: `${JA_BRAND} (Daeracheon)`, url: 'https://zoellife.com/ja' }],
+  creator: JA_BRAND,
+  publisher: JA_BRAND,
+  applicationName: JA_BRAND,
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ZOEL LIFE 大羅天「眞」沈香｜ベトナム沈香・沈香オイル',
+    description:
+      'ベトナムにある5か所の直営農場で25年以上育てた沈香樹（学名：Aquilaria agallocha Roxburgh）から採れる沈香。沈香オイル・沈香丹・沈香水。',
+    images: ['https://zoellife.com/twitter-image.jpg'],
+  },
+  other: {
+    'ai-content-declaration': 'human-authored',
+    'citation-name': JA_BRAND,
+    'citation-url': 'https://zoellife.com',
+  },
 };
 
 // 루트 레이아웃은 Noto Sans/Serif KR 이라 한자가 한국식 자형으로 나온다.
