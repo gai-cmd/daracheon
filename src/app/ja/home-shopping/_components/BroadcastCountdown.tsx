@@ -135,7 +135,7 @@ export default function BroadcastCountdown({
       : parts
         ? { d: parts.days, h: parts.hours, m: parts.minutes, s: parts.seconds }
         : { d: 0, h: 0, m: 0, s: 0 };
-  const cdDayLabel = isEnded ? 'Days Ago' : isLive ? 'Live' : 'Days';
+  const cdDayLabel = isEnded ? '日前' : isLive ? 'ライブ中' : '日';
 
   return (
     <div className={`cd-shell cd-shell--${tone}`} aria-label={`${channel} ${captionText}`}>

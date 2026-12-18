@@ -34,7 +34,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     {
       id: 'why',
       num: '01',
-      tag: 'Origin',
+      tag: '産地',
       title: 'ベトナム沈香が良質な沈香とされる理由',
       lead: '古文献に記された沈香の産地は、その多くが現在のベトナムです。',
       paragraphs: [
@@ -46,7 +46,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     {
       id: 'history',
       num: '02',
-      tag: 'Chronicle',
+      tag: '歴史',
       title: '時代ごとの文献に見るベトナム沈香',
       lead: '王朝が移り変わっても、沈香の主な産地として、現在のベトナムにあたる地域が記されています。',
       steps: [
@@ -63,7 +63,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     {
       id: 'species',
       num: '03',
-      tag: 'Species',
+      tag: '品種',
       title: 'ベトナム沈香の学名 — Aquilaria agallocha Roxburgh',
       lead: '韓国の生薬規格集に記載されている沈香樹の学名は、Aquilaria agallocha Roxburghです。',
       paragraphs: [
@@ -76,7 +76,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
           bullets: [
             '正式名：沈水香（沈香）、AQUILARIAE LIGNUM',
             '性状：黒褐色を帯び、樹脂を含み、平行な繊維質からなる',
-            '特徴：味は甘く苦く、水に沈むこと',
+            '特徴：味は甘みと苦みがあり、水に沈む',
             '基準：乾燥減量8.0%以下、灰分2.0%以下、希エタノールエキス18.0%以上',
           ],
         },
@@ -90,7 +90,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
       // 농장·수령: 이 파일 '농장' 섹션(식재 규모·푸꾸옥 고수령목).
       id: 'tree',
       num: '04',
-      tag: 'Tree',
+      tag: '沈香樹',
       title: '沈香樹とはどのような木ですか？',
       lead: 'ジンチョウゲ科のAquilaria属に属する樹木で、傷から身を守るために分泌した樹脂が長い年月をかけて蓄積し固まると、沈香になります。',
       paragraphs: [
@@ -106,7 +106,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     {
       id: 'farms',
       num: '05',
-      tag: 'Farms',
+      tag: '直営農場',
       title: '大羅天のベトナム5地域・直営沈香農場',
       lead: 'ハティン・ラムドン・フーコック・ニャチャン・ドンナイ — 約200haに400万本。',
       paragraphs: [
@@ -142,7 +142,7 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     {
       id: 'check',
       num: '06',
-      tag: 'Checklist',
+      tag: 'チェックリスト',
       title: 'ベトナム沈香を購入するときに確認したいこと',
       lead: '「ベトナム産」という表記だけでは十分ではありません。証明できることが大切です。',
       blocks: [
@@ -182,11 +182,11 @@ export const VIETNAM_AGARWOOD: TopicHubContent = {
     },
     {
       q: 'ベトナム産の沈香かどうかは、どのように確認できますか？',
-      a: '原産地証明書、CITES関連の許可書・証明書、正規輸入の証明書類、遺伝子検査の結果をご確認ください。購入前に、販売元がこうした証明書類や原料の履歴を公開しているかをご確認ください。',
+      a: '原産地証明書、CITES関連の許可書・証明書、正規輸入の証明書類、遺伝子検査の結果で確認できます。購入前に、販売元がこうした証明書類や原料の履歴を公開しているかをご確認ください。',
     },
     {
       q: 'インドネシア・マレーシア産の沈香とは何が違うのですか？',
-      a: '清代の記録によれば、インドネシア・マレーシア産は生臭さがあり刺激が強いとして低級品とみなされ、取引はほとんどありませんでした。また、MFDS発行の『韓薬材官能検査解説書』は、インドネシアがアガロチャとマラッケンシスを同一種とみなしてCITESの輸出許可を出している点を参考事項として記しており、原料の学名を確認することが重要です。',
+      a: '清代の記録によれば、インドネシア・マレーシア産は生臭さがあり刺激が強いとして低級品とみなされ、取引はほとんどありませんでした。また、MFDS発行の『韓薬材官能検査解説書』は、インドネシアがアガロチャとマラケンシスを同一種とみなしてCITESの輸出許可を出している点を参考事項として記しており、原料の学名を確認することが重要です。',
     },
   ],
   related: [

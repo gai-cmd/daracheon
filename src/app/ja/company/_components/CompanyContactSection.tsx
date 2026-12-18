@@ -137,7 +137,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
             <div className={storyStyles.chapterGrid}>
               <div>
                 <div className={storyStyles.chapterNum}>02</div>
-                <div className={storyStyles.chapterTag}>About</div>
+                <div className={storyStyles.chapterTag}>About · 会社情報</div>
               </div>
               <div className={storyStyles.chapterBody}>
                 <h2>
@@ -173,7 +173,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
                     <div className={styles.identityRow} style={{ marginTop: 24 }}>
                       {identityRows.length > 0 && (
                         <div className={styles.identityGroup}>
-                          <div className={styles.identityGroupLabel}>Identity</div>
+                          <div className={styles.identityGroupLabel}>基本情報</div>
                           <dl className={styles.identityDl}>
                             {identityRows.map((row, i) => (
                               <FragmentRow key={`id-${i}`} row={row} />
@@ -184,7 +184,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
 
                       {mapLabel && (
                         <div className={styles.identityGroup}>
-                          <div className={styles.identityGroupLabel}>Headquarters</div>
+                          <div className={styles.identityGroupLabel}>本社所在地</div>
                           <div className={styles.identityMap}>
                             <NaverMap title={mapLabel.title} address={mapLabel.address} />
                           </div>
@@ -205,7 +205,7 @@ export default function JaCompanyContactSection({ faqItems, supportData }: Compa
           <div className={storyStyles.chapterGrid}>
             <div>
               <div className={storyStyles.chapterNum}>03</div>
-              <div className={storyStyles.chapterTag}>General Inquiry</div>
+              <div className={storyStyles.chapterTag}>General Inquiry · お問い合わせ</div>
             </div>
             <div className={storyStyles.chapterBody}>
               <h2>

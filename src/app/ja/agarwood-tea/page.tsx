@@ -16,7 +16,7 @@ export const metadata: Metadata = jaTopicMetadata({
   title: `${OG_TITLE}${JA_BRAND_SUFFIX}`,
   ogTitle: OG_TITLE,
   description:
-    '「沈香パラミニャ茶」「沈香茶・沈香水セット」「沈香スティック」のお湯の量と3煎目までのお湯での淹れ方、内容量・構成・消費期限の比較、保管方法と注意事項。',
+    '「沈香パラミニャ茶」「沈香茶・沈香水セット」「沈香スティック」のお湯の量と3煎目までの淹れ方、内容量・構成・賞味期限の比較、保管方法と注意事項。',
   keywords: ['沈香茶', '沈香 お茶', '沈香茶 淹れ方', '沈香茶 飲み方', '沈香パラミニャ茶', '沈香茶 セット', '沈香スティック', '沈香茶 選び方'],
   image: AGARWOOD_TEA.heroImage?.src,
 });

@@ -7,6 +7,7 @@ import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { readJaList, readJaSingle } from '@/lib/ja/data';
 import { jaHref } from '@/lib/ja/href';
+import { jaCategoryLabel } from '@/components/layout/ja/ja-labels';
 import {
   buildProductOffers,
   pickRelatedProducts,
@@ -225,7 +226,7 @@ export default async function JaProductDetailPage(
           </div>
 
           <div>
-            <div className={styles.cat}>{product.categoryEn || categoryLabel}</div>
+            <div className={styles.cat}>{jaCategoryLabel(product.category, categoryLabel || product.categoryEn)}</div>
             <h1 className={styles.title}>{product.name}</h1>
             {product.nameEn && <p className={styles.titleSub}>{product.nameEn}</p>}
             <div className={styles.divider} />
@@ -390,7 +391,7 @@ export default async function JaProductDetailPage(
                   </div>
                   {relatedBars?.[p.id] && <ViewBar {...relatedBars[p.id]} />}
                   <div className={styles.relatedBody}>
-                    <div className={styles.relatedCat}>{p.categoryEn || categories.find((c) => c.id === p.category)?.label}</div>
+                    <div className={styles.relatedCat}>{jaCategoryLabel(p.category, categories.find((c) => c.id === p.category)?.label)}</div>
                     <div className={styles.relatedTitle}>{p.name}</div>
                     <ClickStat id={`ja:product-related:${p.slug}`} />
                   </div>

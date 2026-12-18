@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react';
 import type { Product } from '@/data/products';
 import styles from '@/app/products/page.module.css';
 import { jaHref } from '@/lib/ja/href';
+import { jaCategoryLabel } from '@/components/layout/ja/ja-labels';
 // 타입만 가져온다 — page-metrics 는 서버 전용(next/cache·crypto)이라 값 import 를 하면 클라이언트 번들로 끌려온다.
 import type { JaPageMetric } from '@/lib/ja/page-metrics';
 import ViewBar from '../../_components/ViewBar';
@@ -38,7 +39,7 @@ function getVariantDisplay(product: Product): {
   const source = inStockVariants.length > 0 ? inStockVariants : variants;
   const cheapest = source.reduce((a, b) => (a.price > 0 && a.price <= b.price ? a : b), source[0]);
   const minPrice = cheapest?.price ?? 0;
-  const badge = `${variants.length}種類から選択可能`;
+  const badge = `${variants.length}種類から選べます`;
   const priceLabel = minPrice > 0 ? `${formatJaPrice(minPrice)}〜` : jaPriceText(product.priceDisplay);
   return {
     badge,
@@ -146,7 +147,7 @@ export default function JaProductsClient({ products, productCategories, activeCa
                   product.inStock &&
                   effectivePrice > 0 &&
                   originalPrice > effectivePrice;
-                const badge = product.badge ?? (!product.inStock ? 'SOLD' : null);
+                const badge = product.badge ?? (!product.inStock ? '売り切れ' : null);
                 const badgeClass =
                   !product.inStock
                     ? styles.prodTagSold
@@ -203,7 +204,7 @@ export default function JaProductsClient({ products, productCategories, activeCa
                                 textTransform: 'uppercase',
                               }}
                             >
-                              Image · Coming Soon
+                              画像準備中
                             </div>
                           </div>
                         </div>
@@ -212,7 +213,7 @@ export default function JaProductsClient({ products, productCategories, activeCa
                     {vm && <ViewBar ratio={maxPv30 > 0 ? Math.max(0, vm.pv30) / maxPv30 : 0} {...vm} />}
                     <ClickStat id={`ja:products:${product.slug}`} />
                     <div className={styles.prodBody}>
-                      <div className={styles.prodCat}>{product.categoryEn}</div>
+                      <div className={styles.prodCat}>{jaCategoryLabel(product.category, product.categoryEn)}</div>
                       <h3 className={styles.prodTitle}>{product.name}</h3>
                       <p className={styles.prodSub}>{product.shortDescription}</p>
                       <div className={styles.prodMeta}>

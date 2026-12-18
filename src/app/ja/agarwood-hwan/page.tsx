@@ -7,14 +7,14 @@ import { inCategory, jaTopicMetadata, JA_BRAND_SUFFIX, toTopicProduct } from '..
 
 export const dynamic = 'force-dynamic';
 
-const OG_TITLE = '沈香丸の選び方 — 沈香丹の含有量・召し上がり方';
+const OG_TITLE = '沈香丸の選び方 — 沈香丹の含有量・お召し上がり方';
 
 export const metadata: Metadata = jaTopicMetadata({
   path: AGARWOOD_HWAN.path,
-  title: `沈香丸の選び方 — 沈香丹の含有量・召し上がり方まとめ${JA_BRAND_SUFFIX}`,
+  title: `沈香丸の選び方 — 沈香丹の含有量・お召し上がり方まとめ${JA_BRAND_SUFFIX}`,
   ogTitle: OG_TITLE,
   description:
-    '沈香丸（沈香丹）のラベルで沈香の含有量・1粒の重さを読み取る方法、原料の学名と証明書類の確認、沈香丹・気宝丹の召し上がり方と注意事項。',
+    '沈香丸（沈香丹）のラベルで沈香の含有量・1粒の重さを読み取る方法、原料の学名と証明書類の確認、沈香丹・気宝丹のお召し上がり方と注意事項。',
   keywords: ['沈香丸', '沈香丹', '沈香 丸薬', '沈香丹 含有量', '沈香丹 飲み方', '沈香丸 選び方', '気宝丹', 'アガロチャ沈香'],
   image: AGARWOOD_HWAN.heroImage?.src,
 });

@@ -145,7 +145,7 @@ export default function JaShowroomClient({ data }: Props) {
                 >
                   <Image
                     src={g.src}
-                    alt={g.alt ?? `大羅天 沈香ショールーム — Scene ${i + 1}`}
+                    alt={g.alt ?? `大羅天 沈香ショールーム — 写真 ${i + 1}`}
                     fill
                     sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, (max-width: 1380px) 33vw, 25vw"
                     style={{ objectFit: 'cover' }}
@@ -185,7 +185,7 @@ export default function JaShowroomClient({ data }: Props) {
             <div className={styles.lightboxImg}>
               <Image
                 src={active.src}
-                alt={active.alt ?? `大羅天 沈香ショールーム — Scene ${activeIdx + 1}`}
+                alt={active.alt ?? `大羅天 沈香ショールーム — 写真 ${activeIdx + 1}`}
                 fill
                 sizes="(max-width: 1280px) 100vw, 1280px"
                 style={{ objectFit: 'contain' }}

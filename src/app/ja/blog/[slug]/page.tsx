@@ -271,7 +271,7 @@ export default async function JaBlogPostPage({
         <header className={styles.header}>
           <div className={styles.shell}>
             <div className={styles.crumbs}>
-              <Link href="/ja/blog">BLOG</Link>
+              <Link href="/ja/blog">ブログ</Link>
               {category && (
                 <>
                   <span className={styles.sep}>›</span>

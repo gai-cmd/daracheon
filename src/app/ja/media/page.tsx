@@ -152,7 +152,7 @@ const DEFAULT_SCENE_SECTION: SceneSection = {
       image:
         'https://xpklzng0qyaecv6i.public.blob.vercel-storage.com/uploads/farms/scene-extras/01-phuquoc-old-growth.jpg',
       alt: 'フーコック農場の樹齢100年以上の沈香の古木',
-      body: 'フーコック農場の樹齢100年以上の沈香の古木は、長い歳月をかけて自然の中でゆっくりと樹脂が蓄積されて生まれた、貴重な資源です。長い年月をかけて樹脂が蓄積されているため、沈香の密度と香りの深みに優れ、希少性も高いことから、価値の高い沈香木として評価されています。',
+      body: 'フーコック農場の樹齢100年以上の沈香の古木は、長い歳月をかけて自然の中でゆっくりと樹脂が蓄積されて生まれた、貴重な資源です。そのため、沈香の密度と香りの深みに優れ、希少性も高いことから、価値の高い沈香木として評価されています。',
     },
     {
       image:
@@ -177,7 +177,7 @@ const DEFAULT_CHAPTERS: FarmStoryData['chapters'] = [
     num: '03',
     tag: 'Scale',
     title: '直営200ha · 約400万本',
-    body: '農場はCITES（絶滅のおそれのある野生動植物の種の国際取引に関する条約）番号VN-2008-AAR-003で登録された公式の植林地です。平均樹齢18年以上の成木400万本が樹脂が自然に蓄積される環境で育っており、年間の収穫本数は平均180本にとどまります。',
+    body: '農場はCITES（絶滅のおそれのある野生動植物の種の国際取引に関する条約）番号VN-2008-AAR-003で登録された公式の植林地です。平均樹齢18年以上の成木400万本が、樹脂の自然に蓄積される環境で育っており、年間の収穫本数は平均180本にとどまります。',
     stats: [
       { value: '200', label: 'ha' },
       { value: '4M', label: 'trees' },
@@ -244,7 +244,7 @@ const DEFAULT_MEDIA: MediaItem[] = [
   {
     id: 'v-default-1',
     type: 'video',
-    title: '大羅天沈香 — 有機栽培 · ベトナム政府認証の現場｜문경수（ムン・ギョンス）代表',
+    title: '大羅天沈香 — 有機栽培 · ベトナム政府認証の現場｜ムン・ギョンス代表',
     source: '大羅天公式',
     date: '2024-10-01',
     image: 'https://img.youtube.com/vi/LwKK8t6AyQA/hqdefault.jpg',
@@ -258,7 +258,7 @@ const DEFAULT_MEDIA: MediaItem[] = [
     source: 'NTV Việt Nam',
     date: '2024-10-08',
     image: 'https://img.youtube.com/vi/Wj9X0XYlbrw/hqdefault.jpg',
-    excerpt: 'ベトナムの現地放送局NTVとともに、大羅天沈香丹（チンヒャンダン）の製造工程を完全公開。原木の収穫から最終製品まで。',
+    excerpt: 'ベトナムの現地放送局NTVとともに、大羅天沈香丹（じんこうたん）の製造工程を完全公開。原木の収穫から最終製品まで。',
     url: 'https://www.youtube.com/watch?v=Wj9X0XYlbrw',
   },
   {
@@ -284,7 +284,7 @@ const DEFAULT_MEDIA: MediaItem[] = [
   {
     id: 'v-default-5',
     type: 'video',
-    title: 'ベトナムの沈香採取の現場 — 不思議な沈香樹を直接撮影',
+    title: 'ベトナムの沈香採取の現場 — 神秘的な沈香樹を間近で撮影',
     source: '薬草放送',
     date: '2023-09-19',
     image: 'https://img.youtube.com/vi/D13PLn15lH0/hqdefault.jpg',

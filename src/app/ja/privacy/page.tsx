@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function JaPrivacyPage() {
   return (
     <JaLegalPage
-      kicker="Privacy Policy"
+      kicker="プライバシーポリシー"
       title="個人情報保護方針"
       effectiveDate={DEFAULT_PRIVACY_JA.effectiveDate}
       content={DEFAULT_PRIVACY_JA.content}

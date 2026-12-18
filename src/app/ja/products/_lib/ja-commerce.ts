@@ -60,7 +60,7 @@ export const LABEL_MAKER = ['製造元', '製造者', '제조원'];
 const SPEC_LABEL_JA: Record<string, string> = {
   성분: '成分',
   중량: '重量',
-  소비기한: '消費期限',
+  소비기한: '賞味期限',
   음용법: '飲み方',
   보관방법: '保存方法',
   포장: '包装',

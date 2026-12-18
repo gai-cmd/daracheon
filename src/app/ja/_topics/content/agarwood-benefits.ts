@@ -47,7 +47,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     {
       id: 'what',
       num: '01',
-      tag: 'Definition',
+      tag: '定義',
       title: '沈香とは何ですか？',
       lead: '樹木が傷から身を守るために分泌した樹脂が、長い年月をかけて木の内部に蓄積した香木です。',
       paragraphs: [
@@ -59,7 +59,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     {
       id: 'classics',
       num: '02',
-      tag: 'Classics',
+      tag: '伝統文献',
       title: '伝統文献にはどのように記録されていますか？',
       lead: '韓国と中国の古い医書には、沈香の性質や用い方に関する記録が残されています。',
       paragraphs: [
@@ -89,7 +89,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     {
       id: 'research',
       num: '03',
-      tag: 'Research',
+      tag: '研究',
       title: '現代の研究では何が報告されていますか？',
       lead: '大半は細胞・動物段階の研究であり、ヒトを対象とした研究による科学的根拠はまだ限られています。',
       paragraphs: [
@@ -145,7 +145,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     {
       id: 'caution',
       num: '04',
-      tag: 'Caution',
+      tag: 'ご注意',
       title: '副作用・注意事項 — 該当する方はご確認ください',
       lead: '大羅天の製品表示に記載された、お召し上がりの際の注意事項です。',
       blocks: [
@@ -154,7 +154,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
           bullets: [
             '妊娠中または授乳中の方',
             '製品の成分に対して過敏症のある方、または敏感に反応する方',
-            '沈香丹（チンヒャンダン）など一部の製品は、12歳未満のお子さまにはおすすめしていません。',
+            '沈香丹（じんこうたん）など一部の製品は、12歳未満のお子さまにはおすすめしていません。',
           ],
         },
         {
@@ -172,7 +172,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     {
       id: 'notice',
       num: '05',
-      tag: 'Notice',
+      tag: 'お知らせ',
       title: '沈香食品は医薬品ではありません',
       lead: AGARWOOD_BENEFITS_NOTICE,
       paragraphs: [
@@ -199,8 +199,8 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
       a: '『本草綱目』など一部の文献に沈香に関する記録があり、沈香の精油成分であるベンジルアセトンについては、マウスの吸入実験で鎮静作用が報告されています。ただし動物実験や小規模な観察で得られた結果であり、ヒトに同じ結果が現れるという意味ではありません。',
     },
     {
-      q: '沈香を召し上がってはいけない方はいますか？',
-      a: '大羅天の製品表示によれば、妊娠中・授乳中の方、製品の成分に過敏症のある方はお召し上がりにならないでください。沈香丹（チンヒャンダン）など一部の製品は12歳未満のお子さまにはおすすめしておらず、特異体質・アレルギー体質の方は先に成分をご確認ください。',
+      q: '沈香をお召し上がりいただけない方はいますか？',
+      a: '大羅天の製品表示に基づき、妊娠中・授乳中の方、製品の成分に過敏症のある方はお召し上がりにならないでください。沈香丹（じんこうたん）など一部の製品は12歳未満のお子さまにはおすすめしておらず、特異体質・アレルギー体質の方は先に成分をご確認ください。',
     },
     {
       q: '研究に使われた沈香と市販の沈香は同じ品種ですか？',
@@ -215,7 +215,7 @@ export const AGARWOOD_BENEFITS: TopicHubContent = {
     { href: '/about-agarwood', label: '沈香とは？', desc: '学名・形成過程・文献・論文から見る沈香' },
     { href: '/agarwood-oil', label: '沈香オイル', desc: '72時間の蒸留でつくる沈香オイル、その選び方と使い方' },
     { href: '/vietnam-agarwood', label: 'ベトナムの沈香', desc: '古文献が記した沈香の主産地と5つの直営農場' },
-    { href: '/agarwood-hwan', label: '沈香丸・沈香丹', desc: 'ラベルで沈香の含有量を読み取る方法と召し上がり方' },
+    { href: '/agarwood-hwan', label: '沈香丸・沈香丹', desc: 'ラベルで沈香の含有量を読み取る方法とお召し上がり方' },
     { href: '/agarwood-tea', label: '沈香茶', desc: '沈香茶の淹れ方と選び方' },
   ],
 };

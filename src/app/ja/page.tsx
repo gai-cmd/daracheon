@@ -120,7 +120,7 @@ const TOPIC_LINKS = [
   { href: '/vietnam-agarwood', label: 'ベトナム沈香 ― 産地と歴史' },
   { href: '/agarwood-oil', label: '沈香オイル ― 蒸留と選び方' },
   { href: '/agarwood-benefits', label: '沈香の効能 ― 研究と伝統文献' },
-  { href: '/agarwood-hwan', label: '沈香丸（チンヒャンファン） ― 沈香丹（チンヒャンダン）の沈香含有量とお召し上がり方' },
+  { href: '/agarwood-hwan', label: '沈香丸（じんこうがん） ― 沈香丹（じんこうたん）の沈香含有量とお召し上がり方' },
   { href: '/agarwood-tea', label: '沈香茶 ― 淹れ方と選び方' },
   { href: '/about-agarwood#tab-1', label: '本物の沈香の見分け方' },
 ];
@@ -471,7 +471,7 @@ export default async function JaHomePage() {
               <div className={styles.tileHead}>
                 <span>
                   <span className={styles.cardTitle}>メディア掲載</span>
-                  <span className={styles.cardSub}>記事の原文にリンクします</span>
+                  <span className={styles.cardSub}>掲載記事の原文をご覧いただけます</span>
                 </span>
                 <Link href={jaHref('/about-agarwood#tab-5')} className={styles.more}>
                   もっと見る →

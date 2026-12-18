@@ -126,7 +126,7 @@ export default async function JaAgarwoodEditionLandingPage({
                 marginBottom: 14,
               }}
             >
-              Inside this Edition
+              収録内容
             </div>
             <ul
               style={{

@@ -234,7 +234,7 @@ const DEFAULT_SCRIPTURES: Scripture[] = [
       '薬師経にまつわる諸儀軌には、修行の前後に浄香として沈香を用いると記されています。供養を捧げる際には最上の香料として沈香を用い、心の清めや病気平癒を願う儀式に用いられました。香り高い沈香は修行者の心身を澄ませるものと考えられ、儀式のなかで浄化・治癒・瞑想の集中を助ける象徴的な香料として、とりわけ薬師如来信仰において重要な役割を担っています。',
   },
   {
-    title: '法華経 — 第19品 説法行者品',
+    title: '法華経 — 第19品 法師功徳品',
     author: '妙法蓮華経',
     year: '仏教経典',
     topic: '天香としての象徴',
@@ -626,7 +626,7 @@ export default function AboutAgarwoodClient({ data, definitionLead, authenticity
                                 marginBottom: 14,
                               }}
                             >
-                              {String(i + 1).padStart(2, '0')} — Reason
+                              {String(i + 1).padStart(2, '0')} — 理由
                             </div>
                             <h4 style={{ fontFamily: "var(--font-serif), serif", fontSize: '1.12rem', color: '#fff', marginBottom: 10, fontWeight: 400, lineHeight: 1.4 }}>
                               {card.title}

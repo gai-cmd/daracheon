@@ -98,10 +98,10 @@ const DEFAULT_USAGE: UsageTab = {
   items: [
     { product: '「眞」沈香オイルカプセル', instruction: '1日1回、1回1カプセルを十分な水と一緒にお召し上がりください。食事に関係なく、毎日同じ時間にお召し上がりいただくことをおすすめします（1カプセルに沈香オイル3mg）。' },
     { product: '沈香オイル（樹脂）', instruction: '外用の場合は、製品の表示に従い、1日1〜2回、手首や鼻の下、首の後ろに塗布してください。お召し上がりいただけるのは、食用と明記された製品に限ります。' },
-    { product: '沈香水（チンヒャンス）', instruction: '1日1回20mlずつお飲みいただくほか、対応する加湿器などで香りをお楽しみいただくこともできます。' },
+    { product: '沈香水（じんこうすい）', instruction: '1日1回20mlずつお飲みいただくほか、対応する加湿器などで香りをお楽しみいただくこともできます。' },
     { product: '沈香スティック', instruction: '少しずつ砕いて温熱プレートにのせ、香りをお楽しみください。香りを楽しんだ後は、お茶のようにお湯で抽出してお使いいただけます。' },
     { product: '沈香茶', instruction: '1日1回、25〜30片を熱湯で抽出してお飲みください。2煎目、3煎目もお楽しみいただけます（熱湯を注いだ瞬間に立ちのぼる香りも、ぜひお楽しみください）' },
-    { product: '沈香丹（チンヒャンダン）', instruction: '1日1回、夕食後に沈香丹をゆっくり噛んでお召し上がりください。' },
+    { product: '沈香丹（じんこうたん）', instruction: '1日1回、夕食後に沈香丹をゆっくり噛んでお召し上がりください。' },
     { product: '沈香線香', instruction: '香りを楽しむお部屋で線香を焚き、約30分後に入室して、瞑想しながら香りをお楽しみください。' },
   ],
 };
@@ -439,7 +439,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
             <div className={styles.chapterGrid}>
               <div>
                 <div className={styles.chapterNum}>01</div>
-                <div className={styles.chapterTag}>{brandStoryTab?.sourceTag ?? 'THE SOURCE'}</div>
+                <div className={styles.chapterTag}>{brandStoryTab?.sourceTag ?? 'THE SOURCE · 原料'}</div>
               </div>
               <div>
                 <h2 className={styles.chapterTitle}>
@@ -594,7 +594,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
             <div className={`${styles.chapterGrid} ${styles.subSectionDivider}`}>
               <div>
                 <div className={styles.chapterNum}>03</div>
-                <div className={styles.chapterTag}>{historyTab?.tag ?? 'HISTORY'}</div>
+                <div className={styles.chapterTag}>{historyTab?.tag ?? 'HISTORY · 沿革'}</div>
               </div>
               <div>
                 <h2 className={styles.chapterTitle}>{historyTab?.title ?? '大羅天 沈香の歴史'}</h2>
@@ -654,7 +654,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
               <div className={`${styles.chapterGrid} ${styles.subSectionDivider}`}>
                 <div>
                   <div className={styles.chapterNum}>04</div>
-                  <div className={styles.chapterTag}>SHOWROOM</div>
+                  <div className={styles.chapterTag}>SHOWROOM · ショールーム</div>
                 </div>
                 <div>
                   <h2 className={styles.chapterTitle}>
@@ -694,7 +694,7 @@ export default function JaBrandStoryClient({ data, showroom }: Props) {
               <div className={`${styles.chapterGrid} ${styles.subSectionDivider}`}>
                 <div>
                   <div className={styles.chapterNum}>{promoVideos.num ?? '05'}</div>
-                  <div className={styles.chapterTag}>{promoVideos.tag ?? 'VIDEOS'}</div>
+                  <div className={styles.chapterTag}>{promoVideos.tag ?? 'VIDEOS · 映像'}</div>
                 </div>
                 <div>
                   <h2 className={styles.chapterTitle}>

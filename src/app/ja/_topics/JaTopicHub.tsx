@@ -193,7 +193,7 @@ export default async function JaTopicHub({
           />
         )}
         <div className={story.wrap}>
-          <nav className={styles.crumbs} aria-label="現在の位置">
+          <nav className={styles.crumbs} aria-label="パンくずリスト">
             <Link href="/ja">ホーム</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{content.breadcrumbName}</span>

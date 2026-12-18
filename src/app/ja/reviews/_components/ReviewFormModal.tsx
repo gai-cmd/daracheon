@@ -93,7 +93,7 @@ export default function JaReviewFormModal() {
         // 실패 시 정적 목록 사용
         const fallback: ProductOption[] = [
           { id: 'p1', name: '「眞」沈香オイルカプセル' },
-          { id: 'p2', name: '沈香丹（チンヒャンダン）' },
+          { id: 'p2', name: '沈香丹（じんこうたん）' },
           { id: 'p3', name: '沈香線香' },
           { id: 'p4', name: '沈香水' },
           { id: 'p5', name: '沈香茶' },
