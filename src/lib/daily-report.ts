@@ -65,7 +65,7 @@ function topSourcesBlock(report: Ga4DailyReport): string {
   return report.topSources
     .map((s, i) => {
       const label = s.source === '(direct)' ? '(직접유입)' : s.source;
-      return `${i + 1}. ${escapeHtml(label)} <span>/${escapeHtml(s.medium)}</span> — <b>${fmtInt(s.sessions)}</b>`;
+      return `${i + 1}. ${escapeHtml(label)} <i>/${escapeHtml(s.medium)}</i> — <b>${fmtInt(s.sessions)}</b>`;
     })
     .join('\n');
 }

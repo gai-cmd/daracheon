@@ -47,9 +47,34 @@ function sql() {
       // Neon scale-to-zero 는 커넥션이 아니라 쿼리 활동으로 판단하므로
       // idle_timeout 은 비용에 영향 없음 — 서버리스 커넥션 회수용으로만 짧게.
       idle_timeout: 20,
+      // Give up on a connect after 10 s (library default 30 s) so a stuck attempt is retried below instead of holding the request.
+      connect_timeout: 10,
     });
   }
   return globalThis.__blog_sql;
+}
+
+// Neon occasionally drops a connect from Vercel (CONNECT_TIMEOUT / ECONNRESET in the runtime errors, 2026-11..12), and a woken
+// scale-to-zero compute can refuse the first attempt. Public reads retry once on a fresh client; anything else is not retried.
+const CONNECTION_ERRORS = new Set(['CONNECT_TIMEOUT', 'CONNECTION_CLOSED', 'CONNECTION_ENDED', 'CONNECTION_DESTROYED',
+  'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EPIPE']);
+
+function isConnectionError(err: unknown): boolean {
+  const code = (err as { code?: unknown } | null)?.code;
+  return typeof code === 'string' && CONNECTION_ERRORS.has(code);
+}
+
+async function withConnectionRetry<T>(read: () => Promise<T>): Promise<T> {
+  try {
+    return await read();
+  } catch (err) {
+    if (!isConnectionError(err) || !isNeonEnabled()) throw err;
+    console.warn('[blog:store] Neon connection failed, retrying once', (err as { code?: string }).code);
+    const old = globalThis.__blog_sql;
+    globalThis.__blog_sql = undefined;
+    old?.end({ timeout: 1 }).catch(() => {});
+    return read();
+  }
 }
 
 /* ──────────────────────────── row mapping ──────────────────────────── */
@@ -222,7 +247,7 @@ export async function readPostsForWrite(): Promise<BlogPost[]> {
 export async function readPostsSafe(): Promise<BlogPost[]> {
   if (!isNeonEnabled()) return readDataSafe<BlogPost>(BLOG_POSTS_FILE);
   try {
-    return await readPosts();
+    return await withConnectionRetry(() => readPosts());
   } catch (err) {
     console.error('[blog:store] Neon read failed on public path', err);
     return [];
@@ -280,7 +305,7 @@ const BLOG_PUBLIC_TTL = 3600;
 
 // 실패(throw)는 캐시되지 않고, 제한 시간에 걸려도 조회 자체는 끝까지 돌아 다음 요청용 캐시를 채운다.
 const readLatestPublishedPostsCached = unstable_cache(
-  (limit: number) => readLatestPublishedPosts(limit),
+  (limit: number) => withConnectionRetry(() => readLatestPublishedPosts(limit)),
   ['blog-latest-published-v2'],
   { revalidate: BLOG_PUBLIC_TTL, tags: [BLOG_LATEST_TAG] },
 );
@@ -357,19 +382,19 @@ async function readPublishedPostBySlug(slug: string): Promise<BlogPost | null> {
 }
 
 const readPublishedPostListCached = unstable_cache(
-  () => readPublishedPostList(),
+  () => withConnectionRetry(() => readPublishedPostList()),
   ['blog-published-list'],
   { revalidate: BLOG_PUBLIC_TTL, tags: [BLOG_LATEST_TAG] },
 );
 
 const readPublishedPostBySlugCached = unstable_cache(
-  (slug: string) => readPublishedPostBySlug(slug),
+  (slug: string) => withConnectionRetry(() => readPublishedPostBySlug(slug)),
   ['blog-published-post'],
   { revalidate: BLOG_PUBLIC_TTL, tags: [BLOG_LATEST_TAG] },
 );
 
 const readCategoriesCached = unstable_cache(
-  () => readCategories(),
+  () => withConnectionRetry(() => readCategories()),
   ['blog-categories'],
   { revalidate: BLOG_PUBLIC_TTL, tags: [BLOG_LATEST_TAG] },
 );
@@ -431,7 +456,7 @@ export async function readCategoriesForWrite(): Promise<BlogCategory[]> {
 export async function readCategoriesSafe(): Promise<BlogCategory[]> {
   if (!isNeonEnabled()) return readDataSafe<BlogCategory>(BLOG_CATEGORIES_FILE);
   try {
-    return await readCategories();
+    return await withConnectionRetry(() => readCategories());
   } catch (err) {
     console.error('[blog:store] Neon read failed on public path', err);
     return [];
