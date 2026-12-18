@@ -8,13 +8,22 @@ import LiveStatus from './_components/LiveStatus';
 import PromoFilm from './_components/PromoFilm';
 
 const SITE_URL = 'https://zoellife.com';
+const DESCRIPTION =
+  '大羅天沈香のNAVERショッピングライブ（韓国NAVERのライブコマース）定期放送の番組表です。毎回19時（韓国時間）、NAVERショッピングライブでお会いしましょう。';
 
 export const metadata: Metadata = {
   title: 'NAVERショッピングライブ',
-  description:
-    '大羅天沈香のNAVERショッピングライブ（韓国NAVERのライブコマース）定期放送の番組表です。毎回19時（韓国時間）、NAVERショッピングライブでお会いしましょう。',
+  description: DESCRIPTION,
   alternates: withHreflang(`${SITE_URL}/ja/naver-live`),
-  openGraph: { locale: 'ja_JP', type: 'website', url: `${SITE_URL}/ja/naver-live`, title: 'NAVERショッピングライブ | 大羅天沈香' },
+  openGraph: {
+    locale: 'ja_JP',
+    type: 'website',
+    url: `${SITE_URL}/ja/naver-live`,
+    siteName: '大羅天 ZOEL LIFE',
+    title: 'NAVERショッピングライブ | 大羅天沈香',
+    description: DESCRIPTION,
+    images: ['/opengraph-image.jpg'],
+  },
 };
 
 export default function NaverLivePage() {

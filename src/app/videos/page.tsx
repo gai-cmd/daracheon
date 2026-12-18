@@ -9,7 +9,8 @@ import VideoGrid from './VideoGrid';
 
 const SITE_URL = 'https://zoellife.com';
 const TITLE = '대라천 유튜브 — 침향 영상 모아 보기';
-const DESCRIPTION = '대라천 ZOEL LIFE 공식 유튜브 채널의 침향 영상을 최신순으로 한곳에 모았습니다.';
+const DESCRIPTION =
+  '대라천 ZOEL LIFE 공식 유튜브 채널의 침향 영상을 최신순으로 한곳에 모았습니다. 침향이 만들어지는 과정, 진짜와 가짜를 가리는 법, 침향 오일 연구를 영상으로 만나 보세요.';
 
 export const dynamic = 'force-dynamic';
 

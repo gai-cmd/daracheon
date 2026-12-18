@@ -10,7 +10,8 @@ import VideoGrid from './_components/VideoGrid';
 
 const SITE_URL = 'https://zoellife.com';
 const TITLE = '大羅天 YouTube — 沈香の動画一覧';
-const DESCRIPTION = '大羅天 ZOEL LIFE 公式YouTubeチャンネルの沈香の動画を、新しい順にまとめました。';
+const DESCRIPTION =
+  '大羅天 ZOEL LIFE 公式YouTubeチャンネルの沈香の動画を、新しい順にまとめました。沈香ができるまで、本物と偽物の見分け方、沈香オイルの研究を動画でご覧いただけます。';
 
 export const dynamic = 'force-dynamic';
 

@@ -12,6 +12,7 @@ import { readJaList } from '@/lib/ja/data';
 import type { AdminUser } from '@/lib/admin-users';
 import { normalizeArticleHtmlForDarkTheme } from '@/lib/blog/theme-normalize';
 import { stripEmptyFigcaptions } from '@/lib/blog/sanitize';
+import { normalizeArticleStructure } from '@/lib/blog/article-structure';
 import { isOptimizableBlobImage, optimizeBodyImages } from '@/lib/blog/image-optimize';
 import { rewriteSmartstoreLinks } from '@/data/store';
 import { type BlogCategory, type BlogPost } from '@/types/blog';
@@ -133,7 +134,7 @@ export default async function JaBlogPostPage({
   const cleanHtml = rewriteInternalHrefs(
     rewriteSmartstoreLinks(stripEmptyFigcaptions(normalizeArticleHtmlForDarkTheme(post.content))),
   );
-  const bodyHtml = optimizeBodyImages(cleanHtml);
+  const bodyHtml = optimizeBodyImages(normalizeArticleStructure(cleanHtml));
   const coverOptimizable = post.coverImage ? isOptimizableBlobImage(post.coverImage) : false;
 
   const published = posts

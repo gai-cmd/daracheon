@@ -1,3 +1,4 @@
+import { normalizeArticleStructure } from '@/lib/blog/article-structure';
 import { withHreflang } from '@/lib/ja/alternates';
 import type { Metadata } from 'next';
 import BodyImageClicks from '@/components/analytics/BodyImageClicks';
@@ -202,7 +203,8 @@ export default async function BlogPostPage({
   );
   // 본문 이미지: Blob 원본을 이미지 최적화기로 보내고 두 번째부터 지연 로드 — 렌더 시점 변환만,
   // 저장된 본문은 그대로. 인용 링크 추출(citationUrls)은 href 만 보므로 영향 없음.
-  const bodyHtml = optimizeBodyImages(cleanHtml);
+  // 본문 h1 → h2, 사진설명이 있는 사진의 빈 alt 채우기 — 렌더 시점만(lib/blog/article-structure).
+  const bodyHtml = optimizeBodyImages(normalizeArticleStructure(cleanHtml));
   // 커버: 우리 Blob 래스터만 next/image 로 최적화. 그 외 호스트·SVG 는 remotePatterns·
   // 최적화기 제약으로 깨질 수 있어 기존 <img> 를 유지한다.
   const coverOptimizable = post.coverImage ? isOptimizableBlobImage(post.coverImage) : false;
