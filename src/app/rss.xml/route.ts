@@ -105,7 +105,9 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=600, s-maxage=600',
+      // CDN keeps a full feed for an hour (2026-12-18, was 10 minutes): each miss reads all of blog_posts, bodies included, from
+      // Neon. An empty feed (the read failed) keeps the short life so the next fetch tries again soon.
+      'Cache-Control': items ? 'public, max-age=600, s-maxage=3600' : 'public, max-age=600, s-maxage=600',
     },
   });
 }

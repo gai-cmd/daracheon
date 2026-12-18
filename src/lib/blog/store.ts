@@ -273,11 +273,16 @@ async function readLatestPublishedPosts(limit: number): Promise<BlogPostSummary[
  */
 export const BLOG_LATEST_TAG = 'blog:latest';
 
+// Public blog cache lifetime (2026-12-18, was 300 s). Admin saves clear it at once through BLOG_LATEST_TAG, so the TTL only bounds
+// writes that skip the admin (direct DB edits, view_count). 5 minutes per slug kept crawler traffic reaching Neon every few
+// minutes, so its compute never scaled to zero; an hour lets it rest between bursts.
+const BLOG_PUBLIC_TTL = 3600;
+
 // 실패(throw)는 캐시되지 않고, 제한 시간에 걸려도 조회 자체는 끝까지 돌아 다음 요청용 캐시를 채운다.
 const readLatestPublishedPostsCached = unstable_cache(
   (limit: number) => readLatestPublishedPosts(limit),
   ['blog-latest-published-v2'],
-  { revalidate: 300, tags: [BLOG_LATEST_TAG] },
+  { revalidate: BLOG_PUBLIC_TTL, tags: [BLOG_LATEST_TAG] },
 );
 
 /**
@@ -310,7 +315,6 @@ export async function readLatestPublishedPostsSafe(limit = 3, timeoutMs = 2000):
  * 캐시 함수 안의 읽기는 실패 시 던진다 — 던진 결과는 캐시되지 않으므로 빈 목록이 굳지 않는다.
  * 전체 테이블을 한 항목으로 캐시하지 않는다(데이터 캐시 항목 2MB 제한).
  */
-const BLOG_PUBLIC_TTL = 300;
 
 /** 발행 글 목록(본문 제외, 최신순). 캐시 없음, 실패 시 던진다. */
 export async function readPublishedPostList(): Promise<BlogPostListItem[]> {
